@@ -1,0 +1,19 @@
+services:
+
+  app:
+    build:
+      context: ./typescriptdev
+      dockerfile: Dockerfile
+    networks:
+      - default
+    volumes:
+      # データ格納場所
+      - ../../:/workspace/
+      - node-modules:/workspace/source/node_modules
+
+volumes:
+  node-modules:
+
+
+networks:
+  default:
