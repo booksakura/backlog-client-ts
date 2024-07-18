@@ -7,6 +7,8 @@ RUN : \
 RUN : \
     && mkdir -p /workspace/source/node_modules \
     && chmod -R 777 /workspace/ \
+    && mkdir -p /home/node/.vscode-server \
+    && chmod -R 777 /home/node/.vscode-server \
     && :
 
 COPY src/entrypoint.sh /entrypoint.sh

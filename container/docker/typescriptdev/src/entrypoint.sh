@@ -1,23 +1,32 @@
-#!/bin/bash
+#!/usr/bin/env sh
 
-flg=0
+# stop_trap="${1:-SIGTERM}"
+stop_trap="${1:-15}"
 
-if [ ! -d "/workspace" ]; then
-  mkdir -p /workspace
-fi
+stop_flag=0
 
-kill_signal_handler() {
-  flg=1
+stop_signal_handler() {
+  stop_flag=1
 }
 
-trap kill_signal_handler SIGTERM
-
-main() {
-  while [[ $flg -eq 0 ]]
+loop() {
+  trap "stop_signal_handler" "$stop_trap"
+  while [ "$stop_flag" -eq 0 ]
   do
     sleep 1
   done
+}
+
+main() {
+  if [ ! -d "/workspace" ]; then
+    mkdir -p /workspace
+  fi
+
+  chown node:node /home/node/.vscode-server
+
+  loop
   exit 0
+
 }
 
 main

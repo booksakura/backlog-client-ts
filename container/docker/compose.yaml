@@ -10,9 +10,11 @@ services:
       # データ格納場所
       - ../../:/workspace/
       - node-modules:/workspace/source/node_modules
+      - vscode:/home/node/.vscode-server
 
 volumes:
   node-modules:
+  vscode:
 
 
 networks:
