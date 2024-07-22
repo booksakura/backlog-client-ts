@@ -5,8 +5,13 @@
       "es6"
     ],
     "module": "commonjs",
-    "rootDir": "src",
-    "baseUrl": "src",
+    "rootDir": "./src",
+    "baseUrl": ".",
+    "paths": {
+      // "@src/*": [
+      //   "src/*"
+      // ]
+    },
     "resolveJsonModule": true,
     "outDir": "dist",
     "esModuleInterop": true,
@@ -22,7 +27,9 @@
     "src/**/*"
   ],
   "exclude": [
-      "node_modules",
-      "src/**/*.test.ts"
+    "dist",
+    "node_modules",
+    "src/**/*.test.ts",
+    "tests",
   ]
 }

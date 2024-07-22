@@ -1,6 +1,6 @@
-import type { User } from "types/User";
-import type { BacklogResponse } from "contracts/BacklogResponse";
+import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { User } from "../entities/User";
 
-export interface BacklogApiClient{
-	getOwnUser() : Promise<BacklogResponse<User>>;
+export interface BacklogApiClient {
+	getOwnUser(): Promise<BacklogResponse<User>>;
 }

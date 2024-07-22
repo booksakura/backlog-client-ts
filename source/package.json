@@ -4,6 +4,8 @@
   "devDependencies": {
     "@biomejs/biome": "^1.8.3",
     "@types/node": "^20.14.10",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
     "typescript": "^5.5.3",
     "vitest": "^2.0.3"
   },
@@ -11,7 +13,8 @@
     "build": "npm run clean && npm run build:tsc",
     "build:tsc": "tsc --project tsconfig.json",
     "clean": "/bin/rm -rf dist",
-    "test": "vitest"
+    "test": "vitest --config ./vitest.config.ts",
+    "ts-node": "./node_modules/.bin/ts-node --require tsconfig-paths/register"
   },
   "keywords": [],
   "author": "",

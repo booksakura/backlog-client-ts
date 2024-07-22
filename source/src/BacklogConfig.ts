@@ -1,6 +1,6 @@
-import type { BacklogConfig as BacklogConfigContract } from "contracts/BacklogConfig";
+import type { BacklogConfig as BacklogConfigContract } from "./contracts/BacklogConfig";
 
-export class BacklogConfig  implements BacklogConfigContract{
+export class BacklogConfig implements BacklogConfigContract {
 	constructor(
 		private host: string | URL,
 		private apiKey: string,

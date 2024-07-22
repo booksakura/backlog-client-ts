@@ -1,14 +1,14 @@
-import type { RequestOption } from "./BacklogRequest";
+import type { BacklogRequestOption } from "./BacklogRequestOption";
 
 export interface RequestData {
 	url: URL;
-	options: RequestOption;
+	options: BacklogRequestOption;
 }
 
 export interface BacklogRequestResolver {
 	resolve(
 		path: string,
-		options: RequestOption,
+		options: BacklogRequestOption,
 		query?: URLSearchParams,
 	): RequestData;
 }

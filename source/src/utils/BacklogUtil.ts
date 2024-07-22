@@ -1,8 +1,124 @@
+import { resolve } from "./BacklogInstantiation";
+
 export function joinUrlPath(...pathnames: string[]): string {
 	// normalize slash
 	const path = pathnames
-		.map((v) => v.replace(/(^\/)|(\/$)/, ""))
+		.map((v) => v.replace(/(^\/)|(\/$)/g, ""))
 		.filter((v) => 0 < v.length)
 		.join("/");
 	return `/${path}`;
+}
+
+export function replaceUrlPath<T extends object>(
+	path: string,
+	replacements: T,
+): string {
+	return path.replace(/:[a-z0-9_]+/gi, (matched) => {
+		const key = matched.slice(1) as keyof T; // Remove the ':' prefix
+		return key in replacements
+			? encodeURIComponent((replacements[key] || "").toString())
+			: "";
+	});
+}
+
+export function parseHttpWWWAuthenticate(
+	http_www_authenticate_header: string | null | undefined,
+): {
+	scheme: string;
+	params: Map<string, string>;
+} {
+	const pattern = /(\w+)\s+(.*)/;
+	const match = (http_www_authenticate_header || "").match(pattern);
+
+	if (!match) {
+		return {
+			scheme: "",
+			params: new Map<string, string>(),
+		};
+	}
+
+	const scheme = match[1];
+	const params_string = match[2];
+
+	const params_pattern = /(\w+)="([^"]*)"/g;
+	const params = new Map<string, string>();
+
+	while (true) {
+		const param_match = params_pattern.exec(params_string);
+		if (param_match === null) {
+			break;
+		}
+		params.set(param_match[1], param_match[2]);
+	}
+
+	return {
+		scheme: scheme,
+		params: params,
+	};
+}
+
+export function parseHttpContentType(
+	http_content_type_header: string | null | undefined,
+): {
+	mediaType: string;
+	params: Map<string, string>;
+} {
+	// 正規表現パターン
+	const pattern = /^([^;]+)(?:;\s*(.*))?$/;
+	const match = (http_content_type_header || "").match(pattern);
+
+	if (!match) {
+		return {
+			mediaType: "",
+			params: new Map<string, string>(),
+		};
+	}
+
+	const mediaType = match[1].trim();
+	const params_string = match[2] ? match[2].trim() : "";
+
+	const params_pattern = /(\w+)=([^;]+)/g;
+	const params = new Map<string, string>();
+
+	while (true) {
+		const param_match = params_pattern.exec(params_string);
+		if (param_match === null) {
+			break;
+		}
+		params.set(param_match[1].trim(), param_match[2].trim());
+	}
+
+	return {
+		mediaType: mediaType,
+		params: params,
+	};
+}
+
+export function createURLSearchParams<T extends object>(
+	condition: T,
+	exclude?: string[],
+): URLSearchParams {
+	const param = new URLSearchParams();
+
+	const exclude_prop = exclude ?? [];
+
+	Object.keys(condition).forEach((key, _) => {
+		if (!exclude_prop.includes(key)) {
+			const value = condition[key as keyof T];
+			if (Array.isArray(value)) {
+				value.forEach((item, _) => param.append(`${key}[]`, item));
+			} else if (value !== undefined) {
+				param.append(key, String(value));
+			}
+		}
+	});
+
+	return param;
+}
+
+export function resolveContainer<T>(
+	className: string,
+	dependencies?: object,
+): T {
+	return resolve(className, dependencies);
 }

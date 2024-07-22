@@ -1,22 +1,22 @@
-import type { BacklogConfig } from "contracts/BacklogConfig";
-import type { RequestOption } from "contracts/BacklogRequest";
+import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
 import type {
 	BacklogRequestResolver as BacklogRequestResolverContract,
 	RequestData,
-} from "contracts/BacklogRequestResolver";
-import { joinUrlPath } from "utils/BacklogUtil";
+} from "../contracts/api/BacklogRequestResolver";
+import { joinUrlPath } from "../utils/BacklogUtil";
 
 export class BacklogRequestResolver implements BacklogRequestResolverContract {
-	constructor(private config: BacklogConfig) {}
+	constructor(private options: { config: BacklogConfig }) {}
 
 	resolve(
 		path: string,
-		options: RequestOption,
+		options: BacklogRequestOption,
 		query?: URLSearchParams,
 	): RequestData {
 		const q = query || new URLSearchParams();
 
-		q.append("apiKey", this.config.getApiKey());
+		q.append("apiKey", this.options.config.getApiKey());
 
 		return {
 			url: this.createUrl(path, q),
@@ -25,7 +25,7 @@ export class BacklogRequestResolver implements BacklogRequestResolverContract {
 	}
 
 	private createUrl(path: string, query?: URLSearchParams): URL {
-		const url = new URL(this.config.getBaseUrl().toString());
+		const url = new URL(this.options.config.getBaseUrl().toString());
 
 		url.pathname = joinUrlPath(url.pathname, path);
 

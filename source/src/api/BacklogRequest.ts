@@ -1,36 +1,81 @@
-import type { BacklogConfig } from "contracts/BacklogConfig";
-import type {
-	BacklogRequest as BacklogRequestContract,
-	RequestOption,
-} from "contracts/BacklogRequest";
-import type { BacklogRequestResolver } from "contracts/BacklogRequestResolver";
-import type { BacklogResponse } from "contracts/BacklogResponse";
-import { joinUrlPath } from "utils/BacklogUtil";
+import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
+import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
+import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
+import type { BacklogRequestResolver } from "../contracts/api/BacklogRequestResolver";
+import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { BacklogHttpFetcher } from "../contracts/utils/BacklogHttpFetcher";
+import {
+	BacklogApiAuthenticationError,
+	BacklogApiAuthenticationInvalidTokenError,
+	BacklogApiAuthenticationTokenExpiredError,
+} from "../error/BacklogApiAuthenticationError";
+import {
+	BacklogApiError,
+	type BacklogApiErrorDetailList,
+	BacklogApiTooManyRequestsError,
+	BacklogApiUnexpectedError,
+} from "../error/BacklogApiError";
+import { resolve } from "../utils/BacklogInstantiation";
+import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 
 export class BacklogRequest implements BacklogRequestContract {
+	private request_resolver: BacklogRequestResolver;
+	private fetcher: BacklogHttpFetcher;
 	constructor(
-		private context: {
+		private options: {
 			config: BacklogConfig;
-			request_resolver: BacklogRequestResolver;
+			request_resolver?: BacklogRequestResolver;
+			fetcher?: BacklogHttpFetcher;
 		},
-	) {}
+	) {
+		this.request_resolver =
+			this.options.request_resolver ??
+			resolve<BacklogRequestResolver>("BacklogRequestResolver", {
+				config: this.options.config,
+			});
+		this.fetcher =
+			this.options.fetcher ?? resolve<BacklogHttpFetcher>("BacklogHttpFetcher");
+	}
 
-	async get<T>(
+	async get<T extends object>(
 		path: string,
 		query?: URLSearchParams,
 	): Promise<BacklogResponse<T>> {
-		const res = await this.request("GET", path, query);
+		const { response, url, options } = await this.request("GET", path, query);
 
-		return this.context.config.getBaseUrl().hostname;
+		const t = await this.convertJson<T>(response);
+
+		return new BacklogResponseImpl({ url, options }, response, t);
 	}
 
-	async request(
+	private async convertJson<T extends object>(
+		res: BacklogHttpResponse,
+	): Promise<T> {
+		const content_type = res.getContentType();
+		if (content_type.mediaType !== "application/json") {
+			throw new BacklogApiUnexpectedError({ response: res });
+		}
+		return (await res.json()) as T;
+	}
+
+	async getFile(path: string): Promise<BacklogResponse<BacklogHttpResponse>> {
+		const { response, url, options } = await this.request("GET", path);
+
+		return new BacklogResponseImpl({ url, options }, response, response);
+	}
+
+	private async request(
 		method: string,
 		path: string,
 		query?: URLSearchParams,
 		body?: FormData,
-	): Promise<Response> {
-		const base_options: RequestOption = {
+	): Promise<{
+		response: BacklogHttpResponse;
+		url: URL;
+		options: BacklogRequestOption;
+	}> {
+		const base_options: BacklogRequestOption = {
 			method: method,
 			headers: new Headers(),
 		};
@@ -38,50 +83,107 @@ export class BacklogRequest implements BacklogRequestContract {
 			base_options.body = body;
 		}
 
-		const { url, options } = this.context.request_resolver.resolve(
+		const { url, options } = this.request_resolver.resolve(
 			path,
 			base_options,
 			query,
 		);
 
-		const res = await this.fetch(url, options);
+		const response = resolve<BacklogHttpResponse>("BacklogHttpResponse", {
+			response: await this.fetch(url, options),
+		});
 
-		await this.checkStatus(res);
+		await this.checkStatus(response);
 
-		return this.fetch(url, options);
+		return { response, url, options };
 	}
 
-	async fetch(url: string | URL, options: RequestOption): Promise<Response> {
-		return fetch(url, options);
+	private async fetch(
+		url: string | URL,
+		options: BacklogRequestOption,
+	): Promise<Response> {
+		const res = this.fetcher.fetch(url, options);
+		return res;
 	}
 
-	private async checkStatus(res: Response) {
-		if (200 <= res.status && res.status < 300) {
+	private async checkStatus(res: BacklogHttpResponse): Promise<void> {
+		if (200 <= res.getStatus() && res.getStatus() < 300) {
 			return;
 		}
-		if (
-			!res.headers
-				.get("Content-Type")
-				?.toLowerCase()
-				.includes("application/json")
-		) {
-			throw new Error("UnexpectedError");
+
+		const content_type = res.getContentType();
+
+		if (content_type.mediaType !== "application/json") {
+			throw new BacklogApiUnexpectedError({ response: res });
 		}
 
-		await res.json();
-	}
+		const data = await res.json();
 
-	private createUrl(path: string, query?: URLSearchParams): URL {
-		const url = new URL(this.context.config.getBaseUrl().toString());
+		if (!(data instanceof Object)) {
+			throw new BacklogApiUnexpectedError({ response: res });
+		}
 
-		url.pathname = joinUrlPath(url.pathname, path);
+		if (!("errors" in data)) {
+			throw new BacklogApiUnexpectedError({ response: res });
+		}
 
-		if (query) {
-			query.forEach((value, key) => {
-				url.searchParams.append(key, value);
+		if (!Array.isArray(data.errors)) {
+			throw new BacklogApiUnexpectedError({ response: res });
+		}
+
+		if (data.errors.length < 1) {
+			throw new BacklogApiUnexpectedError({ response: res });
+		}
+
+		const error_list = data.errors as BacklogApiErrorDetailList;
+
+		if (res.getStatus() === 401) {
+			this.throwAuthenticationError(res, error_list);
+		}
+
+		if (res.getStatus() === 429) {
+			throw new BacklogApiTooManyRequestsError({
+				response: res,
+				error_details: error_list,
 			});
 		}
 
-		return url;
+		throw new BacklogApiError({
+			response: res,
+			error_details: error_list,
+		});
+	}
+
+	private throwAuthenticationError(
+		res: BacklogHttpResponse,
+		error_list: BacklogApiErrorDetailList,
+	): never {
+		const { scheme, params } = res.getWWWAuthenticate();
+
+		if (
+			scheme.toLocaleLowerCase() === "bearer" &&
+			params.get("error")?.toLocaleLowerCase() === "invalid_token"
+		) {
+			const error_description = (
+				params.get("error_description") || ""
+			).toLocaleLowerCase();
+			if (error_description.includes("expired")) {
+				throw new BacklogApiAuthenticationTokenExpiredError({
+					response: res,
+					error_details: error_list,
+				});
+			}
+			if (error_description.includes("invalid")) {
+				throw new BacklogApiAuthenticationInvalidTokenError({
+					response: res,
+					error_details: error_list,
+				});
+			}
+		}
+
+		throw new BacklogApiAuthenticationError({
+			response: res,
+			error_details: error_list,
+		});
 	}
 }

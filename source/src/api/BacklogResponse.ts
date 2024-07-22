@@ -1,23 +1,20 @@
-import type { BacklogConfig } from "contracts/BacklogConfig";
-import type {
-	BacklogResponse as BacklogResponseContract
-} from "contracts/BacklogResponse";
-import type {
-	RequestOption
-} from "contracts/BacklogRequest";
+import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
+import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
+import type { BacklogResponse as BacklogResponseContract } from "../contracts/api/BacklogResponse";
 
-
-export class BacklogResponse<T> implements BacklogResponseContract<T> {
-
-	constructor(private context: { config: BacklogConfig },private request: {
-		url: string,
-		options: RequestOption
-	}, private response: T) {
-
-	}
+export class BacklogResponse<T extends object>
+	implements BacklogResponseContract<T>
+{
+	constructor(
+		private request: {
+			url: URL;
+			options: BacklogRequestOption;
+		},
+		private response: BacklogHttpResponse,
+		private data: T,
+	) {}
 
 	get(): T {
-		return this.response;
+		return this.data;
 	}
-
 }

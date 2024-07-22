@@ -1,6 +1,6 @@
-import type { Language } from "./Language";
+import type { Language } from "../types/Language";
+import type { RoleType } from "../types/RoleType";
 import type { NulabAccount } from "./NulabAccount";
-import type { RoleType } from "./RoleType";
 
 export interface User {
 	readonly id: number;
