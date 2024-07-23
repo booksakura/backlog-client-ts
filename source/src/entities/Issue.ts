@@ -1,3 +1,4 @@
+import { ExternalFileLinkServiceType } from "src/src/types/ExternalFileLinkServiceType";
 import type { Category } from "./Category";
 import type { IssueAttachmentFile } from "./IssueAttachmentFile";
 import type { IssueStatus } from "./IssueStatus";
@@ -9,6 +10,18 @@ import type { Star } from "./Star";
 import type { User } from "./User";
 import type { Version } from "./Version";
 
+
+export interface ExternalFileLink {
+	readonly id: number;
+	readonly serviceType: ExternalFileLinkServiceType;
+	readonly name: string;
+	readonly url: string;
+	readonly createdUser: User;
+	readonly created: string;
+	readonly updatedUser: User;
+	readonly updated: string;
+
+}
 export interface Issue {
 	readonly id: number;
 	readonly projectId: number;
@@ -33,8 +46,9 @@ export interface Issue {
 	readonly created: string;
 	readonly updatedUser: User;
 	readonly updated: string;
-	readonly customFields: [];
+	readonly customFields: []; // TODO: 
 	readonly attachments: IssueAttachmentFile[];
 	readonly sharedFiles: SharedFile[];
+	readonly externalFileLinks: ExternalFileLink[];
 	readonly stars: Star[];
 }

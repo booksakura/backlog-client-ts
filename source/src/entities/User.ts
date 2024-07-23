@@ -10,5 +10,6 @@ export interface User {
 	readonly lang: Language;
 	readonly nulabAccount: NulabAccount;
 	readonly mailAddress: string;
+	readonly keyword: string;
 	readonly lastLoginTime: string;
 }

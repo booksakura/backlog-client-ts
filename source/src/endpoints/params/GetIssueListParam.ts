@@ -90,9 +90,9 @@ export interface GetIssueListParam {
 	/** Due Date until (yyyy-MM-dd) 期限日 (yyyy-MM-dd) */
 	dueDateUntil?: string;
 	/** Issue ID 課題のID */
-	id: number[];
+	id?: number[];
 	/** Parent Issue ID 親課題のID */
-	parentIssueId: number[];
+	parentIssueId?: number[];
 	/** Keyword 検索キーワード */
 	keyword?: string;
 }

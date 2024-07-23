@@ -9,6 +9,6 @@ export interface SharedFile {
 	readonly size: number;
 	readonly createdUser: User;
 	readonly created: string;
-	readonly updatedUser: User;
+	readonly updatedUser?: User;
 	readonly updated: string;
 }
