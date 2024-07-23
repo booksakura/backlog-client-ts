@@ -1,17 +1,17 @@
-import type { BacklogConfig } from "../../contracts/BacklogConfig";
-import type { BacklogRequest } from "../../contracts/api/BacklogRequest";
-import type { BacklogResponse } from "../../contracts/api/BacklogResponse";
-import type { User } from "../../entities/User";
-import type { GetProjectUserListParams } from "../../types/params/GetProjectUserListParams";
-import { resolve } from "../../utils/BacklogInstantiation";
+import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogRequest } from "../contracts/api/BacklogRequest";
+import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { User } from "../entities/User";
+import { resolve } from "../utils/BacklogInstantiation";
+import type { GetProjectUserListParams } from "./params/GetProjectUserListParams";
 
-import type { BacklogHttpResponse } from "src/contracts/api/BacklogHttpResponse";
-import type { Issue } from "src/entities/Issue";
-import type { GetIssueListParam } from "src/types/params/GetIssueListParam";
-import type { Project } from "../../entities/Project";
-import type { Space } from "../../entities/Space";
-import type { GetProjectListParams } from "../../types/params/GetProjectListParams";
-import { createURLSearchParams, joinUrlPath } from "../../utils/BacklogUtil";
+import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
+import type { Issue } from "../entities/Issue";
+import type { Project } from "../entities/Project";
+import type { Space } from "../entities/Space";
+import { createURLSearchParams, joinUrlPath } from "../utils/BacklogUtil";
+import type { GetIssueListParam } from "./params/GetIssueListParam";
+import type { GetProjectListParams } from "./params/GetProjectListParams";
 
 function v2path(path: string): string {
 	return joinUrlPath("/api/v2/", path);

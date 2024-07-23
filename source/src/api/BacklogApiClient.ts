@@ -1,17 +1,7 @@
-import type { Issue } from "src/entities/Issue";
-import type { Project } from "src/entities/Project";
-import type { GetIssueListParam } from "src/types/params/GetIssueListParam";
-import type { GetProjectListParams } from "src/types/params/GetProjectListParams";
 import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/BacklogApiClient";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
-import type { BacklogRequest } from "../contracts/api/BacklogRequest";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { Space } from "../entities/Space";
-import type { User } from "../entities/User";
-import type { GetProjectUserListParams } from "../types/params/GetProjectUserListParams";
-import { resolve } from "../utils/BacklogInstantiation";
-import { createURLSearchParams, joinUrlPath } from "../utils/BacklogUtil";
 import {
 	getIssueList,
 	getOwnUser,
@@ -19,16 +9,19 @@ import {
 	getProjectUserList,
 	getSpace,
 	getUserIcon,
-} from "./endpoints/BacklogApiEndpoint";
+} from "../endpoints/BacklogApiEndpoint";
+import type { GetIssueListParam } from "../endpoints/params/GetIssueListParam";
+import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
+import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
+import type { Issue } from "../entities/Issue";
+import type { Project } from "../entities/Project";
+import type { Space } from "../entities/Space";
+import type { User } from "../entities/User";
 
 export class BacklogApiClient implements BacklogApiClientContract {
 	private readonly config: BacklogConfig;
-	private readonly request: BacklogRequest;
 	constructor(options: { readonly config: BacklogConfig }) {
 		this.config = options.config;
-		this.request = resolve<BacklogRequest>("BacklogRequest", {
-			config: options.config,
-		});
 	}
 
 	getSpace(): Promise<BacklogResponse<Space>> {

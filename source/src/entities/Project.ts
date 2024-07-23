@@ -1,4 +1,4 @@
-import type { TextFormattingRule } from "src/types/TextFormattingRule";
+import type { TextFormattingRule } from "../types/TextFormattingRule";
 
 export interface Project {
 	readonly spaceKey: string;

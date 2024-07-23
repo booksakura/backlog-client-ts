@@ -1,74 +1,13 @@
+import type { Category } from "./Category";
+import type { IssueAttachmentFile } from "./IssueAttachmentFile";
+import type { IssueStatus } from "./IssueStatus";
+import type { IssueType } from "./IssueType";
+import type { Priority } from "./Priority";
+import type { Resolution } from "./Resolution";
+import type { SharedFile } from "./SharedFile";
+import type { Star } from "./Star";
 import type { User } from "./User";
-
-export interface Version {
-	readonly id: number;
-	readonly projectId: number;
-	readonly name: string;
-	readonly description: string;
-	readonly startDate?: string;
-	readonly releaseDueDate?: string;
-	readonly archived: boolean;
-	readonly displayOrder: number;
-}
-
-export interface IssueStatus {
-	readonly id: number;
-	readonly projectId: number;
-	readonly name: string;
-	readonly color: string;
-	readonly displayOrder: number;
-}
-
-export interface IssueType {
-	readonly id: 2;
-	readonly projectId: number;
-	readonly name: string;
-	readonly color: string;
-	readonly displayOrder: number;
-}
-
-export interface Priority {
-	readonly id: number;
-	readonly name: string;
-}
-export interface Category {
-	readonly id: number;
-	readonly projectId: number;
-	readonly name: string;
-	readonly displayOrder: number;
-}
-export interface IssueAttachmentFile {
-	readonly id: number;
-	readonly name: string;
-	readonly size: number;
-}
-
-export interface SharedFile {
-	readonly id: number;
-	readonly projectId: number;
-	readonly type: string;
-	readonly dir: string;
-	readonly name: string;
-	readonly size: number;
-	readonly createdUser: User;
-	readonly created: string;
-	readonly updatedUser: User;
-	readonly updated: string;
-}
-
-export interface Resolution {
-	readonly id: number;
-	readonly name: string;
-}
-
-export interface Star {
-	readonly id: number;
-	readonly comment?: string;
-	readonly url: string;
-	readonly title: string;
-	readonly presenter: User;
-	readonly created: string;
-}
+import type { Version } from "./Version";
 
 export interface Issue {
 	readonly id: number;
