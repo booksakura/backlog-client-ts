@@ -5,3 +5,9 @@ export type BacklogRequestOption = {
 	mode?: "cors" | "no-cors" | "same-origin";
 	signal?: AbortSignal;
 };
+
+// export type BacklogRequestContext = {
+// 	headers?: Headers;
+// 	mode?: "cors" | "no-cors" | "same-origin";
+// 	signal?: AbortSignal;
+// };

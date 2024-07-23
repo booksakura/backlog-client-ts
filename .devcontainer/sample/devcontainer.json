@@ -1,0 +1,29 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/debian
+{
+	"name": "Backlog Client TS Sample",
+	"dockerComposeFile": [
+		"../../container/docker/compose.yaml"
+	],
+	"service": "sample",
+	"workspaceFolder": "/workspace/sample",
+	"remoteUser": "node",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"EditorConfig.EditorConfig",
+				"wmaurer.change-case",
+				"vitest.explorer",
+				"biomejs.biome",
+				"waderyan.gitblame",
+				"mhutchie.git-graph",
+				"donjayamanne.githistory",
+				"huizhou.githd",
+				"GitLab.gitlab-workflow",
+				"eamodio.gitlens",
+				"oderwat.indent-rainbow",
+				"humao.rest-client"
+			]
+		}
+	}
+}

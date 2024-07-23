@@ -15,9 +15,13 @@ export function replaceUrlPath<T extends object>(
 ): string {
 	return path.replace(/:[a-z0-9_]+/gi, (matched) => {
 		const key = matched.slice(1) as keyof T; // Remove the ':' prefix
-		return key in replacements
-			? encodeURIComponent((replacements[key] || "").toString())
-			: "";
+		if (key in replacements) {
+			const val = (replacements[key] || "").toString();
+			if (val !== "") {
+				return encodeURIComponent(val);
+			}
+		}
+		throw new Error(`Param ${String(key)} not found: ${path}`);
 	});
 }
 

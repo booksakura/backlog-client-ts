@@ -6,6 +6,7 @@ RUN : \
 
 RUN : \
     && mkdir -p /workspace/source/node_modules \
+    && mkdir -p /workspace/sample/node_modules \
     && chmod -R 777 /workspace/ \
     && mkdir -p /home/node/.vscode-server \
     && chmod -R 777 /home/node/.vscode-server \

@@ -6,6 +6,10 @@ interface Constructor<T> {
 	new (options?: unknown): T;
 }
 
+export function createContainer(): BacklogDIContainer{
+	return new BacklogContainer();
+}
+
 export interface BacklogDIContainer {
 	bind(
 		className: string,
@@ -60,5 +64,3 @@ class BacklogContainer implements BacklogDIContainer {
 		return new classRef(options) as T;
 	}
 }
-
-export const container: BacklogDIContainer = new BacklogContainer();

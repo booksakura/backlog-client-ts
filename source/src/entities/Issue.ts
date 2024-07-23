@@ -1,6 +1,6 @@
 import type { User } from "./User";
 
-export interface Milestone {
+export interface Version {
 	readonly id: number;
 	readonly projectId: number;
 	readonly name: string;
@@ -9,10 +9,6 @@ export interface Milestone {
 	readonly releaseDueDate?: string;
 	readonly archived: boolean;
 	readonly displayOrder: number;
-}
-
-export interface Version {
-	readonly id: number;
 }
 
 export interface IssueStatus {
@@ -41,7 +37,7 @@ export interface Category {
 	readonly name: string;
 	readonly displayOrder: number;
 }
-export interface IssueAttachment {
+export interface IssueAttachmentFile {
 	readonly id: number;
 	readonly name: string;
 	readonly size: number;
@@ -88,7 +84,7 @@ export interface Issue {
 	readonly assignee?: User;
 	readonly category: Category[];
 	readonly versions: Version[];
-	readonly milestone: Milestone[];
+	readonly milestone: Version[];
 	readonly startDate?: string;
 	readonly dueDate?: string;
 	readonly estimatedHours?: number;
@@ -99,7 +95,7 @@ export interface Issue {
 	readonly updatedUser: User;
 	readonly updated: string;
 	readonly customFields: [];
-	readonly attachments: IssueAttachment[];
+	readonly attachments: IssueAttachmentFile[];
 	readonly sharedFiles: SharedFile[];
 	readonly stars: Star[];
 }

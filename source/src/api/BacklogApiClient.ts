@@ -1,5 +1,7 @@
 import type { Issue } from "src/entities/Issue";
 import type { Project } from "src/entities/Project";
+import type { GetIssueListParam } from "src/types/params/GetIssueListParam";
+import type { GetProjectListParams } from "src/types/params/GetProjectListParams";
 import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/BacklogApiClient";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
@@ -9,74 +11,53 @@ import type { Space } from "../entities/Space";
 import type { User } from "../entities/User";
 import type { GetProjectUserListParams } from "../types/params/GetProjectUserListParams";
 import { resolve } from "../utils/BacklogInstantiation";
+import { createURLSearchParams, joinUrlPath } from "../utils/BacklogUtil";
 import {
-	createURLSearchParams,
-	joinUrlPath,
-	replaceUrlPath,
-} from "../utils/BacklogUtil";
+	getIssueList,
+	getOwnUser,
+	getProjectList,
+	getProjectUserList,
+	getSpace,
+	getUserIcon,
+} from "./endpoints/BacklogApiEndpoint";
 
 export class BacklogApiClient implements BacklogApiClientContract {
+	private readonly config: BacklogConfig;
 	private readonly request: BacklogRequest;
-	constructor(
-		private readonly config: BacklogConfig,
-		req?: BacklogRequest,
-	) {
-		if (req == null) {
-			this.request = resolve<BacklogRequest>("BacklogRequest", {
-				config: this.config,
-			});
-		} else {
-			this.request = req;
-		}
-	}
-
-	async getSpace(): Promise<BacklogResponse<Space>> {
-		return this.get("space");
-	}
-
-	async getProjectList(): Promise<BacklogResponse<Project>> {
-		return this.get("projects");
-	}
-
-	async getIssueList(): Promise<BacklogResponse<Issue>> {
-		return this.get("issues");
-	}
-
-	async getOwnUser(): Promise<BacklogResponse<User>> {
-		return this.get("users/myself");
-	}
-
-	async getProjectUserList(
-		params: GetProjectUserListParams,
-	): Promise<BacklogResponse<User[]>> {
-		return this.get(replaceUrlPath("projects/:projectIdOrKey/users", params), {
-			param: params,
-			exclude: ["projectIdOrKey"],
+	constructor(options: { readonly config: BacklogConfig }) {
+		this.config = options.config;
+		this.request = resolve<BacklogRequest>("BacklogRequest", {
+			config: options.config,
 		});
 	}
 
-	async getUserIcon(params: {
+	getSpace(): Promise<BacklogResponse<Space>> {
+		return getSpace(this.config);
+	}
+
+	getOwnUser(): Promise<BacklogResponse<User>> {
+		return getOwnUser(this.config);
+	}
+
+	getProjectUserList(
+		params: GetProjectUserListParams,
+	): Promise<BacklogResponse<User[]>> {
+		return getProjectUserList(this.config, params);
+	}
+
+	getUserIcon(params: {
 		userId: number;
 	}): Promise<BacklogResponse<BacklogHttpResponse>> {
-		return this.request.getFile(
-			this.v2(replaceUrlPath("users/:userId/icon", params)),
-		);
+		return getUserIcon(this.config, params);
 	}
 
-	private get<T extends object, U extends object>(
-		path: string,
-		params?: {
-			param: T;
-			exclude?: string[];
-		},
-	): Promise<BacklogResponse<U>> {
-		const param = params
-			? createURLSearchParams(params.param, params.exclude)
-			: undefined;
-		return this.request.get<U>(this.v2(path), param);
+	getProjectList(
+		params?: GetProjectListParams,
+	): Promise<BacklogResponse<Project[]>> {
+		return getProjectList(this.config, params);
 	}
 
-	private v2(path: string): string {
-		return joinUrlPath("/api/v2/", path);
+	getIssueList(params?: GetIssueListParam): Promise<BacklogResponse<Issue[]>> {
+		return getIssueList(this.config, params);
 	}
 }

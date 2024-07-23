@@ -1,8 +1,14 @@
 import { initBacklogService } from "../BacklogService";
-import { container } from "./di/BacklogDIContainer";
+import { BacklogDIContainer, createContainer } from "./di/BacklogDIContainer";
+
+const config: { container?: BacklogDIContainer } = {
+	container: undefined,
+};
 
 export function resolve<T>(className: string, dependencies?: unknown): T {
-	return container.resolve(className, dependencies);
+	if (!config.container) {
+		config.container = createContainer();
+		initBacklogService(config.container);
+	}
+	return config.container.resolve(className, dependencies);
 }
-
-initBacklogService();

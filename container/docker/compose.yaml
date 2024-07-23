@@ -12,10 +12,23 @@ services:
       - node-modules:/workspace/source/node_modules
       - vscode:/home/node/.vscode-server
 
+  sample:
+    build:
+      context: ./typescriptdev
+      dockerfile: Dockerfile
+    networks:
+      - default
+    volumes:
+      # データ格納場所
+      - ../../:/workspace/
+      - node-modules2:/workspace/sample/node_modules
+      - vscode2:/home/node/.vscode-server
+
 volumes:
   node-modules:
+  node-modules2:
   vscode:
-
+  vscode2:
 
 networks:
   default:
