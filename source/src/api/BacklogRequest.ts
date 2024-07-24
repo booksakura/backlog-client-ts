@@ -2,7 +2,7 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
-import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
+import type { BacklogRequestBody, BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
 import type { BacklogRequestResolver } from "../contracts/api/BacklogRequestResolver";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogHttpFetcher } from "../contracts/utils/BacklogHttpFetcher";
@@ -79,11 +79,30 @@ export class BacklogRequest implements BacklogRequestContract {
 		return new BacklogResponseImpl({ url, options }, response, response);
 	}
 
+	async post<T extends object>(
+		path: string,
+		query?: URLSearchParams,
+		body?: BacklogRequestBody,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<T>> {
+		const { response, url, options } = await this.request({
+			method: "POST",
+			path,
+			query,
+			body,
+			context,
+		});
+
+		const t = await this.convertJson<T>(response);
+
+		return new BacklogResponseImpl({ url, options }, response, t);
+	}
+
 	private async request(args: {
 		method: string;
 		path: string;
 		query?: URLSearchParams;
-		body?: FormData;
+		body?: BacklogRequestBody;
 		context?: BacklogApiContext;
 	}): Promise<{
 		response: BacklogHttpResponse;

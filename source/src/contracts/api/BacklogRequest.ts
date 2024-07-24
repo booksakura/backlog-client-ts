@@ -1,5 +1,6 @@
 import type { BacklogApiContext } from "../../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "./BacklogHttpResponse";
+import type { BacklogRequestBody } from "./BacklogRequestOption";
 import type { BacklogResponse } from "./BacklogResponse";
 
 export interface BacklogRequest {
@@ -7,12 +8,18 @@ export interface BacklogRequest {
 		path: string,
 		query?: URLSearchParams,
 		context?: BacklogApiContext,
-		// body?: FormData,
 	): Promise<BacklogResponse<T>>;
 
 	getFile(
 		path: string,
 		context?: BacklogApiContext,
-		// query?: URLSearchParams
 	): Promise<BacklogResponse<BacklogHttpResponse>>;
+
+	post<T extends object>(
+		path: string,
+		query?: URLSearchParams,
+		body?: BacklogRequestBody,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<T>>;
+
 }
