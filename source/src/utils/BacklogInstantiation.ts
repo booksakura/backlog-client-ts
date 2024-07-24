@@ -1,5 +1,8 @@
-import { initBacklogService } from "../BacklogService";
-import { BacklogDIContainer, createContainer } from "./di/BacklogDIContainer";
+import { initBacklogService } from "./BacklogService";
+import {
+	type BacklogDIContainer,
+	createContainer,
+} from "./di/BacklogDIContainer";
 
 const config: { container?: BacklogDIContainer } = {
 	container: undefined,

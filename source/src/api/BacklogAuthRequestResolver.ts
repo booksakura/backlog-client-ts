@@ -6,7 +6,9 @@ import type {
 } from "../contracts/api/BacklogRequestResolver";
 import { joinUrlPath } from "../utils/BacklogUtil";
 
-export class BacklogRequestResolver implements BacklogRequestResolverContract {
+export class BacklogAuthRequestResolver
+	implements BacklogRequestResolverContract
+{
 	constructor(private options: { config: BacklogConfig }) {}
 
 	resolve(
@@ -16,7 +18,15 @@ export class BacklogRequestResolver implements BacklogRequestResolverContract {
 	): RequestData {
 		const q = query || new URLSearchParams();
 
-		q.append("apiKey", this.options.config.getApiKey());
+		const api_key = this.options.config.getApiKey();
+		if (api_key) {
+			q.append("apiKey", api_key);
+		}
+
+		const token = this.options.config.getAccessToken();
+		if (token) {
+			options.headers.append("Authorization", `Bearer ${token}`);
+		}
 
 		return {
 			url: this.createUrl(path, q),

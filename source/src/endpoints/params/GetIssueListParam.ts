@@ -1,42 +1,7 @@
-export type GetIssueListParamOrder = "asc" | "desc";
-
-export type GetIssueListParamSort =
-	| "issueType"
-	| "category"
-	| "version"
-	| "milestone"
-	| "summary"
-	| "status"
-	| "priority"
-	| "attachment"
-	| "sharedFile"
-	| "created"
-	| "createdUser"
-	| "updated"
-	| "updatedUser"
-	| "assignee"
-	| "startDate"
-	| "dueDate"
-	| "estimatedHours"
-	| "actualHours"
-	| "childIssue"
-	| `customField_${number}`;
-
-export const GET_ISSUE_LIST_PARAM_SUBTASKING = {
-	/** All すべて */
-	All: 0,
-	/** Exclude Child Issue 子課題以外 */
-	ExcludeChildIssue: 1,
-	/** Child Issue 子課題 */
-	ChildIssue: 2,
-	/** Neither Parent Issue nor Child Issue 親課題でも子課題でもない課題 */
-	NeitherParentIssueNorChildIssue: 3,
-	/** Parent Issue 親課題 */
-	ParentIssue: 4,
-} as const;
-
-export type GetIssueListParamSubtasking =
-	(typeof GET_ISSUE_LIST_PARAM_SUBTASKING)[keyof typeof GET_ISSUE_LIST_PARAM_SUBTASKING];
+import type { DateString } from "../../types/DateString";
+import type { GetIssueListParamSort } from "./GetIssueListParamSort";
+import type { GetIssueListParamSubtasking } from "./GetIssueListParamSubtasking";
+import type { Order } from "./Order";
 
 export interface GetIssueListParam {
 	/** Project ID プロジェクトのID */
@@ -68,31 +33,37 @@ export interface GetIssueListParam {
 	/** What to sort results by 課題一覧のソートに使用する属性名 */
 	sort?: GetIssueListParamSort;
 	/** Order of the sort “asc” or “desc” default=“desc” ”asc”または”desc” 指定が無い場合は”desc”*/
-	order?: GetIssueListParamOrder;
+	order?: Order;
 	/** offset */
 	offset?: number;
 	/** number of records to retrieve(1-100) default=20 取得上限(1-100) 指定が無い場合は20 */
 	count?: number;
 	/** Created since (yyyy-MM-dd) 登録日 (yyyy-MM-dd) */
-	createdSince?: string;
+	createdSince?: DateString;
 	/** Created until (yyyy-MM-dd) 登録日 (yyyy-MM-dd) */
-	createdUntil?: string;
+	createdUntil?: DateString;
 	/** Updated since (yyyy-MM-dd) 更新日 (yyyy-MM-dd) */
-	updatedSince?: string;
+	updatedSince?: DateString;
 	/** Updated until (yyyy-MM-dd) 更新日 (yyyy-MM-dd) */
-	updatedUntil?: string;
+	updatedUntil?: DateString;
 	/** Start Date since (yyyy-MM-dd) 開始日 (yyyy-MM-dd) */
-	startDateSince?: string;
+	startDateSince?: DateString;
 	/** Start Date until (yyyy-MM-dd) 開始日 (yyyy-MM-dd) */
-	startDateUntil?: string;
+	startDateUntil?: DateString;
 	/** Due Date since (yyyy-MM-dd) 期限日 (yyyy-MM-dd) */
-	dueDateSince?: string;
+	dueDateSince?: DateString;
 	/** Due Date until (yyyy-MM-dd) 期限日 (yyyy-MM-dd) */
-	dueDateUntil?: string;
+	dueDateUntil?: DateString;
 	/** Issue ID 課題のID */
 	id?: number[];
 	/** Parent Issue ID 親課題のID */
 	parentIssueId?: number[];
 	/** Keyword 検索キーワード */
 	keyword?: string;
+	/** Custom Fields (Keyword Text, Value ID List)  */
+	[key: `customField_${number}`]: number | string | number[];
+	/** Custom Fields (Minimum Numeric, Date from) */
+	[key: `customField_${number}_min`]: number | DateString;
+	/** Custom Fields (Maximum Numeric, Date to) */
+	[key: `customField_${number}_max`]: number | DateString;
 }

@@ -1,6 +1,15 @@
 {
-  "name": "src",
+  "name": "backlog-client-ts",
+  "description": "",
   "version": "0.0.1",
+  "keywords": [],
+  "author": "",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "exports": {
+    "import": "./dist/esm/index.js",
+    "require": "./dist/cjs/index.js"
+  },
   "devDependencies": {
     "@biomejs/biome": "^1.8.3",
     "@types/node": "^20.14.10",
@@ -11,24 +20,15 @@
   },
   "scripts": {
     "build": "npm run clean && npm run build:cjs && npm run build:esm",
-    "build:tsc": "tsc --project tsconfig.json",
     "build:cjs": "tsc --project tsconfig.cjs.json",
     "build:esm": "tsc --project tsconfig.esm.json",
     "clean": "/bin/rm -rf dist",
-    "test": "vitest --config ./vitest.config.ts",
+    "test": "vitest --config ./vitest/vitest.config.ts",
+    "test:spec": "vitest --config ./vitest/spec.vitest.config.ts",
     "ts-node": "./node_modules/.bin/ts-node --require tsconfig-paths/register"
   },
   "files": [
     "dist"
   ],
-  "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
-  "exports": {
-    "import": "./dist/esm/index.js",
-    "require": "./dist/cjs/index.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "",
-  "description": ""
+  "license": "MIT"
 }

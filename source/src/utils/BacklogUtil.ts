@@ -126,3 +126,7 @@ export function resolveContainer<T>(
 ): T {
 	return resolve(className, dependencies);
 }
+
+// export function isBrowser(){
+// 	return ![typeof window, typeof document].includes('undefined');
+// }

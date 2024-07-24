@@ -1,4 +1,5 @@
 export interface BacklogConfig {
 	getBaseUrl(): URL;
-	getApiKey(): string;
+	getApiKey(): string | undefined;
+	getAccessToken(): string | undefined;
 }

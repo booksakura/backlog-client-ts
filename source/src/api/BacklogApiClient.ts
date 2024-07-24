@@ -1,15 +1,14 @@
-import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/BacklogApiClient";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/api/BacklogApiClient";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import {
-	getIssueList,
-	getOwnUser,
-	getProjectList,
-	getProjectUserList,
-	getSpace,
-	getUserIcon,
-} from "../endpoints/BacklogApiEndpoint";
+import { getIssueList } from "../endpoints/BacklogIssueApi";
+import { getLicence } from "../endpoints/BacklogLicenseApi";
+import { getProjectList } from "../endpoints/BacklogProjectApi";
+import { getProjectUserList } from "../endpoints/BacklogProjectApi";
+import { getSpace } from "../endpoints/BacklogSpaceApi";
+import { getOwnUser } from "../endpoints/BacklogUserApi";
+import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { GetIssueListParam } from "../endpoints/params/GetIssueListParam";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
@@ -26,6 +25,10 @@ export class BacklogApiClient implements BacklogApiClientContract {
 
 	getSpace(): Promise<BacklogResponse<Space>> {
 		return getSpace(this.config);
+	}
+
+	getLicence(): Promise<BacklogResponse<Space>> {
+		return getLicence(this.config);
 	}
 
 	getOwnUser(): Promise<BacklogResponse<User>> {

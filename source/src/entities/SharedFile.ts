@@ -1,3 +1,4 @@
+import type { DateTimeTzString } from "../types/DateTimeTzString";
 import type { User } from "./User";
 
 export interface SharedFile {
@@ -8,7 +9,7 @@ export interface SharedFile {
 	readonly name: string;
 	readonly size: number;
 	readonly createdUser: User;
-	readonly created: string;
+	readonly created: DateTimeTzString;
 	readonly updatedUser?: User;
-	readonly updated: string;
+	readonly updated?: DateTimeTzString;
 }

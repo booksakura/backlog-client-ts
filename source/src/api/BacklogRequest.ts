@@ -1,4 +1,5 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
 import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
@@ -41,8 +42,14 @@ export class BacklogRequest implements BacklogRequestContract {
 	async get<T extends object>(
 		path: string,
 		query?: URLSearchParams,
+		context?: BacklogApiContext,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request("GET", path, query);
+		const { response, url, options } = await this.request({
+			method: "GET",
+			path,
+			query,
+			context,
+		});
 
 		const t = await this.convertJson<T>(response);
 
@@ -59,34 +66,47 @@ export class BacklogRequest implements BacklogRequestContract {
 		return (await res.json()) as T;
 	}
 
-	async getFile(path: string): Promise<BacklogResponse<BacklogHttpResponse>> {
-		const { response, url, options } = await this.request("GET", path);
+	async getFile(
+		path: string,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogHttpResponse>> {
+		const { response, url, options } = await this.request({
+			method: "GET",
+			path,
+			context,
+		});
 
 		return new BacklogResponseImpl({ url, options }, response, response);
 	}
 
-	private async request(
-		method: string,
-		path: string,
-		query?: URLSearchParams,
-		body?: FormData,
-	): Promise<{
+	private async request(args: {
+		method: string;
+		path: string;
+		query?: URLSearchParams;
+		body?: FormData;
+		context?: BacklogApiContext;
+	}): Promise<{
 		response: BacklogHttpResponse;
 		url: URL;
 		options: BacklogRequestOption;
 	}> {
+		const context = args?.context;
 		const base_options: BacklogRequestOption = {
-			method: method,
-			headers: new Headers(),
+			method: args.method,
+			headers: context?.headers
+				? new Headers(Array.from(context.headers.entries()))
+				: new Headers(),
 		};
-		if (body) {
-			base_options.body = body;
+		base_options.body = args.body;
+		if (context) {
+			base_options.mode = context.mode;
+			base_options.signal = context.abortSignal;
 		}
 
 		const { url, options } = this.request_resolver.resolve(
-			path,
+			args.path,
 			base_options,
-			query,
+			args.query,
 		);
 
 		const response = resolve<BacklogHttpResponse>("BacklogHttpResponse", {
@@ -107,7 +127,7 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	private async checkStatus(res: BacklogHttpResponse): Promise<void> {
-		if (200 <= res.getStatus() && res.getStatus() < 300) {
+		if (res.ok) {
 			return;
 		}
 

@@ -5,7 +5,14 @@ import {
 } from "../utils/BacklogUtil";
 
 export class BacklogHttpResponse implements BacklogHttpResponseContract {
-	constructor(private readonly option: { readonly response: Response }) {}
+
+	readonly ok:boolean;
+	readonly headers:Headers;
+
+	constructor(private readonly option: { readonly response: Response }) {
+		this.ok = option.response.ok;
+		this.headers = option.response.headers;
+	}
 
 	getStatus(): number {
 		return this.option.response.status;

@@ -7,4 +7,5 @@ export const EXTERNAL_FILE_LINK_SERVICE_TYPE = {
 	Undef: null,
 } as const;
 
-export type ExternalFileLinkServiceType = (typeof EXTERNAL_FILE_LINK_SERVICE_TYPE)[keyof typeof EXTERNAL_FILE_LINK_SERVICE_TYPE];
+export type ExternalFileLinkServiceType =
+	(typeof EXTERNAL_FILE_LINK_SERVICE_TYPE)[keyof typeof EXTERNAL_FILE_LINK_SERVICE_TYPE];

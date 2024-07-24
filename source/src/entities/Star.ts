@@ -1,3 +1,4 @@
+import type { DateTimeTzString } from "../types/DateTimeTzString";
 import type { User } from "./User";
 
 export interface Star {
@@ -6,5 +7,5 @@ export interface Star {
 	readonly url: string;
 	readonly title: string;
 	readonly presenter: User;
-	readonly created: string;
+	readonly created: DateTimeTzString;
 }
