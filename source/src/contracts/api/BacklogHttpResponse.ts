@@ -1,6 +1,6 @@
 export interface BacklogHttpResponse {
-	readonly ok:boolean;
-	readonly headers:Headers;
+	readonly ok: boolean;
+	readonly headers: Headers;
 	getStatus(): number;
 	getHeader(name: string): string;
 	getWWWAuthenticate(): {

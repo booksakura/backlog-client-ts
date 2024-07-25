@@ -1,6 +1,7 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { Space } from "../entities";
+import type { Space } from "../entities/Space";
 import { requestApiGet } from "./BacklogApiEndpoint";
 
 /**
@@ -10,9 +11,11 @@ import { requestApiGet } from "./BacklogApiEndpoint";
  */
 export function getLicence(
 	config: BacklogConfig,
+	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Space>> {
 	return requestApiGet({
 		config,
 		path: "space/licence",
+		context,
 	});
 }

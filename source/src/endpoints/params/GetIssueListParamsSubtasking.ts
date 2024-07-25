@@ -1,5 +1,5 @@
 /** Subtasking 親子課題の条件 */
-export const GET_ISSUE_LIST_PARAM_SUBTASKING = {
+export const GET_ISSUE_LIST_PARAMS_SUBTASKING = {
 	/** All すべて */
 	All: 0,
 	/** Exclude Child Issue 子課題以外 */
@@ -13,5 +13,5 @@ export const GET_ISSUE_LIST_PARAM_SUBTASKING = {
 } as const;
 
 /** Subtasking 親子課題の条件 */
-export type GetIssueListParamSubtasking =
-	(typeof GET_ISSUE_LIST_PARAM_SUBTASKING)[keyof typeof GET_ISSUE_LIST_PARAM_SUBTASKING];
+export type GetIssueListParamsSubtasking =
+	(typeof GET_ISSUE_LIST_PARAMS_SUBTASKING)[keyof typeof GET_ISSUE_LIST_PARAMS_SUBTASKING];

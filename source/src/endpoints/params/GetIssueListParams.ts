@@ -1,9 +1,10 @@
 import type { DateString } from "../../types/DateString";
-import type { GetIssueListParamSort } from "./GetIssueListParamSort";
-import type { GetIssueListParamSubtasking } from "./GetIssueListParamSubtasking";
+import type { GetIssueListParamsSort } from "./GetIssueListParamsSort";
+import type { GetIssueListParamsSubtasking } from "./GetIssueListParamsSubtasking";
 import type { Order } from "./Order";
+import type { PaginateCount } from "./PaginateCount";
 
-export interface GetIssueListParam {
+export interface GetIssueListParams {
 	/** Project ID プロジェクトのID */
 	projectId?: number[];
 	/** Issue Type ID 種別のID */
@@ -25,19 +26,19 @@ export interface GetIssueListParam {
 	/** Resolution ID 完了理由のID */
 	resolutionId?: number[];
 	/** Subtasking 親子課題の条件 */
-	parentChild?: GetIssueListParamSubtasking;
+	parentChild?: GetIssueListParamsSubtasking;
 	/** True to make include Issue with Attachment 添付ファイルを含む場合はtrue */
 	attachment?: boolean;
 	/** True to make include Issue with File 共有ファイルを含む場合はtrue */
 	sharedFile?: boolean;
 	/** What to sort results by 課題一覧のソートに使用する属性名 */
-	sort?: GetIssueListParamSort;
+	sort?: GetIssueListParamsSort;
 	/** Order of the sort “asc” or “desc” default=“desc” ”asc”または”desc” 指定が無い場合は”desc”*/
 	order?: Order;
 	/** offset */
 	offset?: number;
 	/** number of records to retrieve(1-100) default=20 取得上限(1-100) 指定が無い場合は20 */
-	count?: number;
+	count?: PaginateCount;
 	/** Created since (yyyy-MM-dd) 登録日 (yyyy-MM-dd) */
 	createdSince?: DateString;
 	/** Created until (yyyy-MM-dd) 登録日 (yyyy-MM-dd) */
@@ -60,10 +61,10 @@ export interface GetIssueListParam {
 	parentIssueId?: number[];
 	/** Keyword 検索キーワード */
 	keyword?: string;
-	/** Custom Fields (Keyword Text, Value ID List)  */
-	[key: `customField_${number}`]: number | string | number[];
+	/** Custom Fields (Keyword Text, Value ID List) */
+	[key: `customField_${number}`]: number | string | number[]; // TODO:
 	/** Custom Fields (Minimum Numeric, Date from) */
-	[key: `customField_${number}_min`]: number | DateString;
+	[key: `customField_${number}_min`]: number | DateString; // TODO:
 	/** Custom Fields (Maximum Numeric, Date to) */
-	[key: `customField_${number}_max`]: number | DateString;
+	[key: `customField_${number}_max`]: number | DateString; // TODO:
 }

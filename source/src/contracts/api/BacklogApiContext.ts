@@ -1,5 +1,7 @@
 export interface BacklogApiContext {
-	headers?: Headers;
-	mode?: "cors" | "no-cors" | "same-origin";
-	abortSignal?: AbortSignal;
+	requestOptions?: {
+		headers?: Headers | [string, string][];
+		mode?: "cors" | "no-cors" | "same-origin";
+		signal?: AbortSignal;
+	};
 }

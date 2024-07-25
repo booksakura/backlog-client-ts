@@ -2,7 +2,7 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { User } from "../entities";
+import type { User } from "../entities/User";
 import { requestApiGet, requestApiGetFile } from "./BacklogApiEndpoint";
 
 /**
@@ -31,11 +31,12 @@ export function getUserIcon(
 	params: {
 		userId: number;
 	},
+	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogHttpResponse>> {
 	return requestApiGetFile({
 		config,
 		path: "users/:userId/icon",
 		params,
-		// exclude: ["userId"],
+		context,
 	});
 }

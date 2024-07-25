@@ -1,7 +1,6 @@
 import type { TextFormattingRule } from "../types/TextFormattingRule";
 
 export interface Project {
-	readonly spaceKey: string;
 	readonly id: number;
 	readonly projectKey: string;
 	readonly name: string;

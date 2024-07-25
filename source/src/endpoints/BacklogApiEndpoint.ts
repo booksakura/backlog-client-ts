@@ -1,11 +1,13 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
-import type { BacklogRequest } from "../contracts/api/BacklogRequest";
-import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import { resolve } from "../utils/BacklogInstantiation";
-
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
-import { createURLSearchParams, joinUrlPath } from "../utils/BacklogUtil";
+import type { BacklogRequest } from "../contracts/api/BacklogRequest";
+import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import {
+	createURLSearchParams,
+	joinUrlPath,
+	resolveContainer,
+} from "../utils/BacklogUtil";
 
 function v2path(path: string): string {
 	return joinUrlPath("/api/v2/", path);
@@ -66,22 +68,38 @@ export function requestApiGet<T extends object, U extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
-	const request = resolve<BacklogRequest>("BacklogRequest", {
+	const request = resolveContainer<BacklogRequest>("BacklogRequest", {
 		config: options.config,
 	});
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.get<U>(api_path, param);
+	return request.get<U>(api_path, param, options.context);
 }
 
 export function requestApiGetFile<T extends object>(options: {
 	config: BacklogConfig;
 	path: string;
 	params?: T;
+	context?: BacklogApiContext;
 }): Promise<BacklogResponse<BacklogHttpResponse>> {
-	const request = resolve<BacklogRequest>("BacklogRequest", {
+	const request = resolveContainer<BacklogRequest>("BacklogRequest", {
 		config: options.config,
 	});
-	return request.getFile(createApiPath(options, []));
+	return request.getFile(createApiPath(options, []), options.context);
+}
+
+export function requestApiPost<T extends object, U extends object>(options: {
+	config: BacklogConfig;
+	path: string;
+	params?: T;
+	context?: BacklogApiContext;
+}): Promise<BacklogResponse<U>> {
+	const request = resolveContainer<BacklogRequest>("BacklogRequest", {
+		config: options.config,
+	});
+	const exclude: string[] = [];
+	const api_path = createApiPath(options, exclude);
+	const param = createApiParam(options, exclude);
+	return request.post<U>(api_path, undefined, param, options.context);
 }

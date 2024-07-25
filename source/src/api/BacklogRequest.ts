@@ -2,7 +2,10 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
-import type { BacklogRequestBody, BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
+import type {
+	BacklogRequestBody,
+	BacklogRequestOption,
+} from "../contracts/api/BacklogRequestOption";
 import type { BacklogRequestResolver } from "../contracts/api/BacklogRequestResolver";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogHttpFetcher } from "../contracts/utils/BacklogHttpFetcher";
@@ -12,12 +15,13 @@ import {
 	BacklogApiAuthenticationTokenExpiredError,
 } from "../error/BacklogApiAuthenticationError";
 import {
+	BacklogApiAbortError,
 	BacklogApiError,
 	type BacklogApiErrorDetailList,
 	BacklogApiTooManyRequestsError,
 	BacklogApiUnexpectedError,
 } from "../error/BacklogApiError";
-import { resolve } from "../utils/BacklogInstantiation";
+import { cloneHeader, resolveContainer } from "../utils/BacklogUtil";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 
 export class BacklogRequest implements BacklogRequestContract {
@@ -32,11 +36,12 @@ export class BacklogRequest implements BacklogRequestContract {
 	) {
 		this.request_resolver =
 			this.options.request_resolver ??
-			resolve<BacklogRequestResolver>("BacklogRequestResolver", {
+			resolveContainer<BacklogRequestResolver>("BacklogRequestResolver", {
 				config: this.options.config,
 			});
 		this.fetcher =
-			this.options.fetcher ?? resolve<BacklogHttpFetcher>("BacklogHttpFetcher");
+			this.options.fetcher ??
+			resolveContainer<BacklogHttpFetcher>("BacklogHttpFetcher");
 	}
 
 	async get<T extends object>(
@@ -109,32 +114,52 @@ export class BacklogRequest implements BacklogRequestContract {
 		url: URL;
 		options: BacklogRequestOption;
 	}> {
-		const context = args?.context;
+		const context_request_option = args?.context?.requestOptions ?? {};
+
 		const base_options: BacklogRequestOption = {
-			method: args.method,
-			headers: context?.headers
-				? new Headers(Array.from(context.headers.entries()))
-				: new Headers(),
+			...context_request_option,
+			// force overwrites
+			...{
+				method: args.method,
+				body: args.body,
+			},
+			// clone Headers object
+			...{
+				headers: cloneHeader(context_request_option.headers),
+			},
 		};
-		base_options.body = args.body;
-		if (context) {
-			base_options.mode = context.mode;
-			base_options.signal = context.abortSignal;
-		}
 
-		const { url, options } = this.request_resolver.resolve(
-			args.path,
-			base_options,
-			args.query,
-		);
-
-		const response = resolve<BacklogHttpResponse>("BacklogHttpResponse", {
-			response: await this.fetch(url, options),
+		const { url, options } = this.request_resolver.resolve({
+			path: args.path,
+			options: base_options,
+			query: args.query,
+			body: args.body,
 		});
+
+		try {
+			const response = await this.requestFetch(url, options);
+			return { response, url, options };
+		} catch (e: unknown) {
+			this.throwError(e, url, options);
+		}
+	}
+
+	private async requestFetch(
+		url: string | URL,
+		options: BacklogRequestOption,
+	): Promise<BacklogHttpResponse> {
+		const fetch_response = this.fetch(url, options);
+
+		const response = resolveContainer<BacklogHttpResponse>(
+			"BacklogHttpResponse",
+			{
+				response: await fetch_response,
+			},
+		);
 
 		await this.checkStatus(response);
 
-		return { response, url, options };
+		return response;
 	}
 
 	private async fetch(
@@ -191,6 +216,24 @@ export class BacklogRequest implements BacklogRequestContract {
 			response: res,
 			error_details: error_list,
 		});
+	}
+
+	private throwError(
+		error: unknown,
+		url: string | URL,
+		options: BacklogRequestOption,
+	): never {
+		if (!(error instanceof Error)) {
+			throw error;
+		}
+
+		if (options.signal) {
+			if (error === options.signal.reason) {
+				throw new BacklogApiAbortError({ url, options });
+			}
+		}
+
+		throw error;
 	}
 
 	private throwAuthenticationError(

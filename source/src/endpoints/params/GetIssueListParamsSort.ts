@@ -1,5 +1,5 @@
 /** What to sort results by 課題一覧のソートに使用する属性名 */
-export type GetIssueListParamSort =
+export type GetIssueListParamsSort =
 	| "issueType"
 	| "category"
 	| "version"

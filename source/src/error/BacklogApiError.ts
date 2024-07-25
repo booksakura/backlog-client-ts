@@ -1,4 +1,5 @@
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
+import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
 
 export class BacklogApiErrorDetail {
 	public readonly message: string;
@@ -103,3 +104,17 @@ export const BACKLOG_API_ERROR_CODE = {
 
 export type BacklogApiErrorCode =
 	(typeof BACKLOG_API_ERROR_CODE)[keyof typeof BACKLOG_API_ERROR_CODE];
+
+export class BacklogApiAbortError extends Error {
+	public readonly url: string | URL;
+	public readonly options: BacklogRequestOption;
+
+	constructor(options: {
+		readonly url: string | URL;
+		readonly options: BacklogRequestOption;
+	}) {
+		super("BacklogApiAbortError");
+		this.url = options.url;
+		this.options = options.options;
+	}
+}

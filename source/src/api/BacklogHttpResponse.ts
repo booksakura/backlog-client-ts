@@ -5,9 +5,8 @@ import {
 } from "../utils/BacklogUtil";
 
 export class BacklogHttpResponse implements BacklogHttpResponseContract {
-
-	readonly ok:boolean;
-	readonly headers:Headers;
+	readonly ok: boolean;
+	readonly headers: Headers;
 
 	constructor(private readonly option: { readonly response: Response }) {
 		this.ok = option.response.ok;

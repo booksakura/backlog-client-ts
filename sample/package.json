@@ -12,14 +12,14 @@
   "devDependencies": {
     "@types/node": "^20.14.11",
     "ts-node": "^10.9.2",
-    "typescript": "^5.5.4",
-    "tsconfig-paths": "^4.2.0"
-  },
-  "dependencies": {
-    "src": "file:../source"
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.5.4"
   },
   "type": "commonjs",
   "ts-node": {
     "esm": true
+  },
+  "dependencies": {
+    "backlog-client-ts": "file:../source"
   }
 }

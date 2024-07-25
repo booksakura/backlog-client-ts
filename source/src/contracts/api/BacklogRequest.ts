@@ -21,5 +21,4 @@ export interface BacklogRequest {
 		body?: BacklogRequestBody,
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<T>>;
-
 }

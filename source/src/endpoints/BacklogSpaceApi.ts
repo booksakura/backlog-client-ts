@@ -1,7 +1,10 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { Space } from "../entities";
+import type { Activity } from "../entities/Activity";
+import type { Space } from "../entities/Space";
 import { requestApiGet } from "./BacklogApiEndpoint";
+import type { GetRecentUpdatesParams } from "./params/GetRecentUpdatesParams";
 
 /**
  * Get Space スペース情報の取得
@@ -10,9 +13,29 @@ import { requestApiGet } from "./BacklogApiEndpoint";
  */
 export function getSpace(
 	config: BacklogConfig,
+	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Space>> {
 	return requestApiGet({
 		config,
 		path: "space",
+		context,
+	});
+}
+
+/**
+ * Get Recent Updates 最近の更新の取得
+ *
+ * Returns recent updates in your space.
+ */
+export function getRecentUpdates(
+	config: BacklogConfig,
+	params?: GetRecentUpdatesParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Activity[]>> {
+	return requestApiGet({
+		config,
+		path: "space/activities",
+		params,
+		context,
 	});
 }

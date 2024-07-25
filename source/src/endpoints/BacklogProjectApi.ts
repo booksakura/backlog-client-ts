@@ -1,8 +1,11 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { Project, User } from "../entities";
+import type { Project } from "../entities/Project";
+import type { User } from "../entities/User";
 import { requestApiGet } from "./BacklogApiEndpoint";
-import type { GetProjectListParams, GetProjectUserListParams } from "./params";
+import type { GetProjectListParams } from "./params/GetProjectListParams";
+import type { GetProjectUserListParams } from "./params/GetProjectUserListParams";
 
 /**
  * Get Project List プロジェクト一覧の取得
@@ -12,11 +15,13 @@ import type { GetProjectListParams, GetProjectUserListParams } from "./params";
 export function getProjectList(
 	config: BacklogConfig,
 	params?: GetProjectListParams,
+	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Project[]>> {
 	return requestApiGet({
 		config,
 		path: "projects",
 		params,
+		context,
 	});
 }
 
@@ -28,11 +33,12 @@ export function getProjectList(
 export function getProjectUserList(
 	config: BacklogConfig,
 	params: GetProjectUserListParams,
+	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User[]>> {
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/users",
 		params,
-		// exclude: ["projectIdOrKey"],
+		context,
 	});
 }

@@ -1,36 +1,9 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "target": "es2016",
-    "lib": [
-      "es6"
-    ],
     "module": "ESNext",
-    "rootDir": "./src",
-    "baseUrl": ".",
-    "paths": {
-      // "@src/*": [
-      //   "src/*"
-      // ]
-    },
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "outDir": "dist/esm",
-    "esModuleInterop": true,
-    "declaration": true,
-    "sourceMap": true,
-    "strict": true,
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true
-  },
-  "include": [
-    "src/**/*"
-  ],
-  "exclude": [
-    "dist",
-    "node_modules",
-    "src/**/*.test.ts",
-    "tests",
-  ]
+  }
 }

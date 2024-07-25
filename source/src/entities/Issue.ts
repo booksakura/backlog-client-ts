@@ -4,6 +4,7 @@ import type { ExternalFileLink } from "./ExternalFileLink";
 import type { IssueAttachmentFile } from "./IssueAttachmentFile";
 import type { IssueStatus } from "./IssueStatus";
 import type { IssueType } from "./IssueType";
+import type { Milestone } from "./Milestone";
 import type { Priority } from "./Priority";
 import type { Resolution } from "./Resolution";
 import type { SharedFile } from "./SharedFile";
@@ -25,7 +26,7 @@ export interface Issue {
 	readonly assignee?: User;
 	readonly category: Category[];
 	readonly versions: Version[];
-	readonly milestone: Version[];
+	readonly milestone: Milestone[];
 	readonly startDate?: DateTimeTzString; // TODO:
 	readonly dueDate?: DateTimeTzString; // TODO:
 	readonly estimatedHours?: number;

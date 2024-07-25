@@ -1,4 +1,8 @@
-import { resolve } from "./BacklogInstantiation";
+import type {
+	BacklogDependenciesType,
+	Constructor,
+} from "./di/BacklogDIContainer";
+import { bind, resolve } from "./di/BacklogInstantiation";
 
 export function joinUrlPath(...pathnames: string[]): string {
 	// normalize slash
@@ -120,11 +124,31 @@ export function createURLSearchParams<T extends object>(
 	return param;
 }
 
+export function cloneHeader(
+	headers: Headers | [string, string][] | undefined,
+): Headers {
+	if (!headers) {
+		return new Headers();
+	}
+	if (headers instanceof Headers) {
+		return new Headers(Array.from(headers.entries()));
+	}
+	return new Headers(headers);
+}
+
 export function resolveContainer<T>(
 	className: string,
 	dependencies?: object,
 ): T {
 	return resolve(className, dependencies);
+}
+
+export function bindContainer(
+	className: string,
+	classRef: Constructor<unknown>,
+	dependencies?: BacklogDependenciesType,
+): void {
+	bind(className, classRef, dependencies);
 }
 
 // export function isBrowser(){

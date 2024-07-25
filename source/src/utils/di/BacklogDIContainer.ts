@@ -1,12 +1,12 @@
-type BacklogDependenciesType = {
+export type BacklogDependenciesType = {
 	[key: string]: () => unknown;
 };
 
-interface Constructor<T> {
+export interface Constructor<T> {
 	new (options?: unknown): T;
 }
 
-export function createContainer(): BacklogDIContainer{
+export function createContainer(): BacklogDIContainer {
 	return new BacklogContainer();
 }
 

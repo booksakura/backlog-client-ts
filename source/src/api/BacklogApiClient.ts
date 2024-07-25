@@ -1,21 +1,29 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/api/BacklogApiClient";
+import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import { getIssueList } from "../endpoints/BacklogIssueApi";
+import { addIssue, getIssue, getIssueList } from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
 import { getProjectList } from "../endpoints/BacklogProjectApi";
 import { getProjectUserList } from "../endpoints/BacklogProjectApi";
-import { getSpace } from "../endpoints/BacklogSpaceApi";
+import { getRecentUpdates, getSpace } from "../endpoints/BacklogSpaceApi";
+import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import { getOwnUser } from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
-import type { GetIssueListParam } from "../endpoints/params/GetIssueListParam";
+import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
+import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
+import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
+import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
+import type { Activity } from "../entities/Activity";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
 import type { Space } from "../entities/Space";
+import type { Team } from "../entities/Team";
 import type { User } from "../entities/User";
+import type { TailType } from "../utils/TailType";
 
 export class BacklogApiClient implements BacklogApiClientContract {
 	private readonly config: BacklogConfig;
@@ -23,37 +31,82 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		this.config = options.config;
 	}
 
-	getSpace(): Promise<BacklogResponse<Space>> {
-		return getSpace(this.config);
+	getSpace(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
+		return this.currying(getSpace)(context);
 	}
 
-	getLicence(): Promise<BacklogResponse<Space>> {
-		return getLicence(this.config);
+	getRecentUpdates(
+		params?: GetRecentUpdatesParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Activity[]>> {
+		return this.currying(getRecentUpdates)(params, context);
 	}
 
-	getOwnUser(): Promise<BacklogResponse<User>> {
-		return getOwnUser(this.config);
+	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
+		return this.currying(getLicence)(context);
+	}
+
+	getOwnUser(context?: BacklogApiContext): Promise<BacklogResponse<User>> {
+		return this.currying(getOwnUser)(context);
 	}
 
 	getProjectUserList(
 		params: GetProjectUserListParams,
+		context?: BacklogApiContext,
 	): Promise<BacklogResponse<User[]>> {
-		return getProjectUserList(this.config, params);
+		return this.currying(getProjectUserList)(params, context);
 	}
 
-	getUserIcon(params: {
-		userId: number;
-	}): Promise<BacklogResponse<BacklogHttpResponse>> {
-		return getUserIcon(this.config, params);
+	getUserIcon(
+		params: {
+			userId: number;
+		},
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogHttpResponse>> {
+		return this.currying(getUserIcon)(params, context);
 	}
 
 	getProjectList(
 		params?: GetProjectListParams,
+		context?: BacklogApiContext,
 	): Promise<BacklogResponse<Project[]>> {
-		return getProjectList(this.config, params);
+		return this.currying(getProjectList)(params, context);
 	}
 
-	getIssueList(params?: GetIssueListParam): Promise<BacklogResponse<Issue[]>> {
-		return getIssueList(this.config, params);
+	getIssueList(
+		params?: GetIssueListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue[]>> {
+		return this.currying(getIssueList)(params, context);
+	}
+
+	getIssue(
+		params: {
+			issueIdOrKey: string | number;
+		},
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue>> {
+		return this.currying(getIssue)(params, context);
+	}
+
+	addIssue(
+		params: AddIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue>> {
+		return this.currying(addIssue)(params, context);
+	}
+
+	getListOfTeams(
+		params?: GetListOfTeamsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Team>> {
+		return this.currying(getListOfTeams)(params, context);
+	}
+
+	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+	private currying<T extends (config: BacklogConfig, ...args: any[]) => any>(
+		func: T,
+	) {
+		return (...args: TailType<Parameters<T>>) => func(this.config, ...args);
 	}
 }

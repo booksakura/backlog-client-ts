@@ -6,3 +6,5 @@ export * from "./types/index";
 
 export * from "./BacklogConfig";
 export * from "./api/BacklogApiClient";
+export * from "./contracts/api/BacklogApiContext";
+export * from "./utils/index";
