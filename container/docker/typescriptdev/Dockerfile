@@ -5,6 +5,12 @@ RUN : \
     && :
 
 RUN : \
+    && apt-get update \
+    && apt-get install -y \
+        jq \
+    && :
+
+RUN : \
     && mkdir -p /workspace/source/node_modules \
     && mkdir -p /workspace/sample/node_modules \
     && chmod -R 777 /workspace/ \
