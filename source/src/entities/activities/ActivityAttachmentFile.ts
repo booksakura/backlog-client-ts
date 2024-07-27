@@ -1,7 +1,5 @@
 // --------------------------------------------------------------------
-// TODO
-export interface ActivityAttachmentFile {
-	readonly id: number;
-	readonly name: string;
-	readonly size: number;
-}
+
+import type { AttachmentFile } from "../AttachmentFile";
+
+export type ActivityAttachmentFile = AttachmentFile;

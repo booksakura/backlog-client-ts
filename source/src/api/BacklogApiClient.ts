@@ -14,6 +14,7 @@ import {
 	getSpaceDiskUsage,
 	getSpaceLogo,
 	getSpaceNotification,
+	postAttachmentFile,
 	updateSpaceNotification,
 } from "../endpoints/BacklogSpaceApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
@@ -27,6 +28,7 @@ import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUse
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
 import type { Activity } from "../entities/Activity";
+import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
 import type { Space } from "../entities/Space";
@@ -76,6 +78,16 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<SpaceNotification>> {
 		return this.currying(getSpaceDiskUsage)(context);
+	}
+
+	postAttachmentFile(
+		params: {
+			contents: Blob | string;
+			filename?: string;
+		},
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<AttachmentFile>> {
+		return this.currying(postAttachmentFile)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

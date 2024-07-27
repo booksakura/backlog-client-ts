@@ -2,6 +2,7 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest } from "../contracts/api/BacklogRequest";
+import type { BacklogRequestBody } from "../contracts/api/BacklogRequestOption";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import {
 	createURLSearchParams,
@@ -102,6 +103,24 @@ export function requestApiPost<T extends object, U extends object>(options: {
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
 	return request.post<U>(api_path, undefined, param, options.context);
+}
+
+export function requestApiPostData<U extends object>(options: {
+	config: BacklogConfig;
+	path: string;
+	params: BacklogRequestBody;
+	context?: BacklogApiContext;
+}): Promise<BacklogResponse<U>> {
+	const request = resolveBacklogContainer("BacklogRequest", {
+		config: options.config,
+	});
+	const api_path = createApiPath(
+		{
+			path: options.path,
+		},
+		[],
+	);
+	return request.post<U>(api_path, undefined, options.params, options.context);
 }
 
 export function requestApiPut<T extends object, U extends object>(options: {

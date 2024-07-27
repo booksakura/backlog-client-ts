@@ -2,6 +2,7 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceDiskUsage } from "../entities/SpaceDiskUsage";
@@ -9,6 +10,7 @@ import type { SpaceNotification } from "../entities/SpaceNotification";
 import {
 	requestApiGet,
 	requestApiGetFile,
+	requestApiPostData,
 	requestApiPut,
 } from "./BacklogApiEndpoint";
 import type { GetRecentUpdatesParams } from "./params/GetRecentUpdatesParams";
@@ -110,6 +112,39 @@ export function getSpaceDiskUsage(
 	return requestApiGet({
 		config,
 		path: "space/diskUsage",
+		context,
+	});
+}
+
+/**
+ * Post Attachment File 添付ファイルの送信
+ *
+ * Posts an attachment file for issue or wiki. Returns id of the attachment file.
+ *
+ * The file will be deleted after it has been attached. If attachment fails, the file will be deleted an hour later.
+ */
+export function postAttachmentFile(
+	config: BacklogConfig,
+	params: {
+		contents: Blob | string;
+		filename?: string;
+	},
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<AttachmentFile>> {
+	const data = new FormData();
+
+	let contents: Blob;
+	if (params.contents instanceof Blob) {
+		contents = params.contents;
+	} else {
+		contents = new Blob([params.contents], { type: "text/plain" });
+	}
+	data.append("file", contents, params.filename);
+
+	return requestApiPostData({
+		config,
+		path: "space/attachment",
+		params: data,
 		context,
 	});
 }
