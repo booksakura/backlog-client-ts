@@ -2,8 +2,7 @@
   "name": "backlog-client-ts",
   "description": "",
   "version": "0.0.1",
-  "keywords": [],
-  "author": "",
+  "author": "sawamura",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
   "exports": {
@@ -34,5 +33,15 @@
   "files": [
     "dist"
   ],
-  "license": "MIT"
+  "keywords": [
+    "backlog",
+    "api"
+  ],
+  "license": "MIT",
+  "homepage": "https://gitlab.com/booksakura/backlog-client-ts",
+  "bugs": {
+    "url": "https://gitlab.com/booksakura/backlog-client-ts/-/issues"
+  },
+  "repository": "gitlab:booksakura/backlog-client-ts",
+  "private" : true
 }
