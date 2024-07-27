@@ -15,6 +15,7 @@ export interface BacklogHttpResponse {
 	getRateLimitRemaining(): number;
 	getRateLimitReset(): number;
 
+	text(): Promise<string>;
 	json(): Promise<unknown>;
 	blob(): Promise<Blob>;
 	arrayBuffer(): Promise<ArrayBuffer>;

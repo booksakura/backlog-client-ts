@@ -37,6 +37,10 @@ export class BacklogHttpResponse implements BacklogHttpResponseContract {
 		return Number.parseInt(this.getHeader("x-ratelimit-reset"), 10);
 	}
 
+	text(): Promise<string> {
+		return this.option.response.text();
+	}
+
 	json(): Promise<unknown> {
 		return this.option.response.json();
 	}
