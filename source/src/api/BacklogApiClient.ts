@@ -8,7 +8,11 @@ import { addIssue, getIssue, getIssueList } from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
 import { getProjectList } from "../endpoints/BacklogProjectApi";
 import { getProjectUserList } from "../endpoints/BacklogProjectApi";
-import { getRecentUpdates, getSpace } from "../endpoints/BacklogSpaceApi";
+import {
+	getRecentUpdates,
+	getSpace,
+	getSpaceLogo,
+} from "../endpoints/BacklogSpaceApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import { getOwnUser } from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
@@ -34,6 +38,12 @@ export class BacklogApiClient implements BacklogApiClientContract {
 
 	getSpace(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
 		return this.currying(getSpace)(context);
+	}
+
+	getSpaceLogo(
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogHttpResponse>> {
+		return this.currying(getSpaceLogo)(context);
 	}
 
 	getRecentUpdates(
