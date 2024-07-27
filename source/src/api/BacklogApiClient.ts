@@ -18,7 +18,12 @@ import {
 	updateSpaceNotification,
 } from "../endpoints/BacklogSpaceApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
-import { getOwnUser, getUser, getUserList } from "../endpoints/BacklogUserApi";
+import {
+	getOwnUser,
+	getUser,
+	getUserList,
+	getUserRecentUpdates,
+} from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
@@ -26,6 +31,7 @@ import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsPar
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
+import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRecentUpdatesParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
 import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
@@ -36,6 +42,7 @@ import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceNotification } from "../entities/SpaceNotification";
 import type { Team } from "../entities/Team";
 import type { User } from "../entities/User";
+import type { UserActivity } from "../entities/UserActivity";
 import type { TailType } from "../utils/TailType";
 
 export class BacklogApiClient implements BacklogApiClientContract {
@@ -101,6 +108,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<User>> {
 		return this.currying(getUser)(params, context);
+	}
+
+	getUserRecentUpdates(
+		params: GetUserRecentUpdatesParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<UserActivity[]>> {
+		return this.currying(getUserRecentUpdates)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

@@ -3,7 +3,9 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { User } from "../entities/User";
+import type { UserActivity } from "../entities/UserActivity";
 import { requestApiGet, requestApiGetFile } from "./BacklogApiEndpoint";
+import type { GetUserRecentUpdatesParams } from "./params/GetUserRecentUpdatesParams";
 
 /**
  * Get User List ユーザー一覧の取得
@@ -74,5 +76,23 @@ export function getUserIcon(
 		path: "users/:userId/icon",
 		params,
 		context,
+	});
+}
+
+/**
+ * Get User Recent Updates ユーザーの最近の活動の取得
+ *
+ * Returns user’s recent updates
+ */
+export function getUserRecentUpdates(
+	config: BacklogConfig,
+	params: GetUserRecentUpdatesParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<UserActivity[]>> {
+	return requestApiGet({
+		config,
+		path: "users/:userId/activities",
+		params,
+		context: context,
 	});
 }
