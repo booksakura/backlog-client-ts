@@ -28,4 +28,11 @@ export interface BacklogRequest {
 		body?: BacklogRequestBody,
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<T>>;
+
+	patch<T extends object>(
+		path: string,
+		query?: URLSearchParams,
+		body?: BacklogRequestBody,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<T>>;
 }

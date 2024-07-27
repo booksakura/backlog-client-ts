@@ -137,6 +137,29 @@ export class BacklogRequest implements BacklogRequestContract {
 		});
 	}
 
+	async patch<T extends object>(
+		path: string,
+		query?: URLSearchParams,
+		body?: BacklogRequestBody,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<T>> {
+		const { response, url, options } = await this.request({
+			method: "PATCH",
+			path,
+			query,
+			body,
+			context,
+		});
+
+		const t = await this.convertJson<T>(response);
+
+		return new BacklogResponseImpl({
+			request: { url, options },
+			response,
+			data: t,
+		});
+	}
+
 	private async request(args: {
 		method: string;
 		path: string;
