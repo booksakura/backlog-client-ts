@@ -22,6 +22,26 @@ export function getUserList(
 }
 
 /**
+ * Get User ユーザー情報の取得
+ *
+ * Returns information about user.
+ */
+export function getUser(
+	config: BacklogConfig,
+	params: {
+		userId: number;
+	},
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<User>> {
+	return requestApiGet({
+		config,
+		path: "users/:userId",
+		params,
+		context: context,
+	});
+}
+
+/**
  * Get Own User 認証ユーザー情報の取得
  *
  * Returns own information about user.
