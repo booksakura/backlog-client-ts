@@ -1,7 +1,6 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
-import type { BacklogRequest } from "../contracts/api/BacklogRequest";
 import type { BacklogRequestBody } from "../contracts/api/BacklogRequestOption";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import {

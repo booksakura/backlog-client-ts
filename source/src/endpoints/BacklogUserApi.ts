@@ -6,6 +6,22 @@ import type { User } from "../entities/User";
 import { requestApiGet, requestApiGetFile } from "./BacklogApiEndpoint";
 
 /**
+ * Get User List ユーザー一覧の取得
+ *
+ * Returns list of users in your space.
+ */
+export function getUserList(
+	config: BacklogConfig,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<User[]>> {
+	return requestApiGet({
+		config,
+		path: "users",
+		context,
+	});
+}
+
+/**
  * Get Own User 認証ユーザー情報の取得
  *
  * Returns own information about user.

@@ -18,7 +18,7 @@ import {
 	updateSpaceNotification,
 } from "../endpoints/BacklogSpaceApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
-import { getOwnUser } from "../endpoints/BacklogUserApi";
+import { getOwnUser, getUserList } from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
@@ -88,6 +88,10 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<AttachmentFile>> {
 		return this.currying(postAttachmentFile)(params, context);
+	}
+
+	getUserList(context?: BacklogApiContext): Promise<BacklogResponse<User[]>> {
+		return this.currying(getUserList)(context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
