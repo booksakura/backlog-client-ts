@@ -1,7 +1,7 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { Activity } from "../entities/Activity";
+import type { SpaceActivity } from "../entities/Activity";
 import type { Space } from "../entities/Space";
 import { requestApiGet } from "./BacklogApiEndpoint";
 import type { GetRecentUpdatesParams } from "./params/GetRecentUpdatesParams";
@@ -31,7 +31,7 @@ export function getRecentUpdates(
 	config: BacklogConfig,
 	params?: GetRecentUpdatesParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<Activity[]>> {
+): Promise<BacklogResponse<SpaceActivity[]>> {
 	return requestApiGet({
 		config,
 		path: "space/activities",

@@ -3,6 +3,7 @@ import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import { getActivity } from "../endpoints/BacklogActivityApi";
 import { addIssue, getIssue, getIssueList } from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
 import { getProjectList } from "../endpoints/BacklogProjectApi";
@@ -17,7 +18,7 @@ import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsPar
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
-import type { Activity } from "../entities/Activity";
+import type { Activity, SpaceActivity } from "../entities/Activity";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
 import type { Space } from "../entities/Space";
@@ -38,7 +39,7 @@ export class BacklogApiClient implements BacklogApiClientContract {
 	getRecentUpdates(
 		params?: GetRecentUpdatesParams,
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<Activity[]>> {
+	): Promise<BacklogResponse<SpaceActivity[]>> {
 		return this.currying(getRecentUpdates)(params, context);
 	}
 
@@ -101,6 +102,15 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<Team>> {
 		return this.currying(getListOfTeams)(params, context);
+	}
+
+	getActivity(
+		params: {
+			activityId: number;
+		},
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Activity>> {
+		return this.currying(getActivity)(params, context);
 	}
 
 	// biome-ignore lint/suspicious/noExplicitAny: <explanation>

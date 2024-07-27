@@ -1,4 +1,7 @@
-import type { BacklogRequestBody, BacklogRequestOption } from "./BacklogRequestOption";
+import type {
+	BacklogRequestBody,
+	BacklogRequestOption,
+} from "./BacklogRequestOption";
 
 export interface RequestData {
 	url: URL;
@@ -6,12 +9,10 @@ export interface RequestData {
 }
 
 export interface BacklogRequestResolver {
-	resolve(
-		options: {
-			path: string,
-			options: BacklogRequestOption,
-			query?: URLSearchParams,
-			body?: BacklogRequestBody
-		},
-	): RequestData;
+	resolve(options: {
+		path: string;
+		options: BacklogRequestOption;
+		query?: URLSearchParams;
+		body?: BacklogRequestBody;
+	}): RequestData;
 }

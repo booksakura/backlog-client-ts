@@ -6,7 +6,7 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import {
 	createURLSearchParams,
 	joinUrlPath,
-	resolveContainer,
+	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
 
 function v2path(path: string): string {
@@ -68,7 +68,7 @@ export function requestApiGet<T extends object, U extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
-	const request = resolveContainer<BacklogRequest>("BacklogRequest", {
+	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
 	const exclude: string[] = [];
@@ -83,7 +83,7 @@ export function requestApiGetFile<T extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<BacklogHttpResponse>> {
-	const request = resolveContainer<BacklogRequest>("BacklogRequest", {
+	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
 	return request.getFile(createApiPath(options, []), options.context);
@@ -95,7 +95,7 @@ export function requestApiPost<T extends object, U extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
-	const request = resolveContainer<BacklogRequest>("BacklogRequest", {
+	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
 	const exclude: string[] = [];

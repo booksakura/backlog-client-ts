@@ -11,9 +11,9 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogHttpFetcher } from "../contracts/utils/BacklogHttpFetcher";
 import {
 	BacklogApiAuthenticationError,
-	BacklogApiAuthenticationInvalidTokenError,
 	BacklogApiAuthenticationTokenExpiredError,
 } from "../error/BacklogApiAuthenticationError";
+import { BacklogApiAuthenticationInvalidTokenError } from "../error/BacklogApiAuthenticationInvalidTokenError";
 import {
 	BacklogApiAbortError,
 	BacklogApiError,
@@ -21,7 +21,7 @@ import {
 	BacklogApiTooManyRequestsError,
 	BacklogApiUnexpectedError,
 } from "../error/BacklogApiError";
-import { cloneHeader, resolveContainer } from "../utils/BacklogUtil";
+import { cloneHeader, resolveBacklogContainer } from "../utils/BacklogUtil";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 
 export class BacklogRequest implements BacklogRequestContract {
@@ -36,12 +36,11 @@ export class BacklogRequest implements BacklogRequestContract {
 	) {
 		this.request_resolver =
 			this.options.request_resolver ??
-			resolveContainer<BacklogRequestResolver>("BacklogRequestResolver", {
+			resolveBacklogContainer("BacklogRequestResolver", {
 				config: this.options.config,
 			});
 		this.fetcher =
-			this.options.fetcher ??
-			resolveContainer<BacklogHttpFetcher>("BacklogHttpFetcher");
+			this.options.fetcher ?? resolveBacklogContainer("BacklogHttpFetcher");
 	}
 
 	async get<T extends object>(
@@ -58,7 +57,11 @@ export class BacklogRequest implements BacklogRequestContract {
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({ url, options }, response, t);
+		return new BacklogResponseImpl({
+			request: { url, options },
+			response,
+			data: t,
+		});
 	}
 
 	private async convertJson<T extends object>(
@@ -81,7 +84,11 @@ export class BacklogRequest implements BacklogRequestContract {
 			context,
 		});
 
-		return new BacklogResponseImpl({ url, options }, response, response);
+		return new BacklogResponseImpl({
+			request: { url, options },
+			response,
+			data: response,
+		});
 	}
 
 	async post<T extends object>(
@@ -100,7 +107,11 @@ export class BacklogRequest implements BacklogRequestContract {
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({ url, options }, response, t);
+		return new BacklogResponseImpl({
+			request: { url, options },
+			response,
+			data: t,
+		});
 	}
 
 	private async request(args: {
@@ -117,6 +128,7 @@ export class BacklogRequest implements BacklogRequestContract {
 		const context_request_option = args?.context?.requestOptions ?? {};
 
 		const base_options: BacklogRequestOption = {
+			...(this.options.config.getDefaultRequestOptions() ?? {}),
 			...context_request_option,
 			// force overwrites
 			...{
@@ -125,7 +137,7 @@ export class BacklogRequest implements BacklogRequestContract {
 			},
 			// clone Headers object
 			...{
-				headers: cloneHeader(context_request_option.headers),
+				headers: this.createHeader(context_request_option.headers),
 			},
 		};
 
@@ -144,18 +156,27 @@ export class BacklogRequest implements BacklogRequestContract {
 		}
 	}
 
+	private createHeader(
+		context_request_option_headers: Headers | undefined,
+	): Headers {
+		if (context_request_option_headers) {
+			return cloneHeader(context_request_option_headers);
+		}
+		const default_request_options =
+			this.options.config.getDefaultRequestOptions() ?? {};
+		if (default_request_options.headers) {
+			return cloneHeader(default_request_options.headers);
+		}
+		return new Headers();
+	}
+
 	private async requestFetch(
-		url: string | URL,
+		url: URL,
 		options: BacklogRequestOption,
 	): Promise<BacklogHttpResponse> {
 		const fetch_response = this.fetch(url, options);
 
-		const response = resolveContainer<BacklogHttpResponse>(
-			"BacklogHttpResponse",
-			{
-				response: await fetch_response,
-			},
-		);
+		const response = await fetch_response;
 
 		await this.checkStatus(response);
 
@@ -163,9 +184,9 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	private async fetch(
-		url: string | URL,
+		url: URL,
 		options: BacklogRequestOption,
-	): Promise<Response> {
+	): Promise<BacklogHttpResponse> {
 		const res = this.fetcher.fetch(url, options);
 		return res;
 	}

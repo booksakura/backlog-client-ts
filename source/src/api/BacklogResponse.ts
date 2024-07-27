@@ -6,15 +6,21 @@ export class BacklogResponse<T extends object>
 	implements BacklogResponseContract<T>
 {
 	constructor(
-		private request: {
-			url: URL;
-			options: BacklogRequestOption;
+		private options: {
+			request: {
+				url: URL;
+				options: BacklogRequestOption;
+			};
+			response: BacklogHttpResponse;
+			data: T;
 		},
-		private response: BacklogHttpResponse,
-		private data: T,
 	) {}
 
-	get(): T {
-		return this.data;
+	data(): T {
+		return this.options.data;
+	}
+
+	getResponse(): BacklogHttpResponse {
+		return this.options.response;
 	}
 }

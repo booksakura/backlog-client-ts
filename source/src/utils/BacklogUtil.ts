@@ -1,3 +1,4 @@
+import { BacklogClassName, BindSignature } from "./BacklogService";
 import type {
 	BacklogDependenciesType,
 	Constructor,
@@ -136,15 +137,12 @@ export function cloneHeader(
 	return new Headers(headers);
 }
 
-export function resolveContainer<T>(
-	className: string,
-	dependencies?: object,
-): T {
+export const resolveBacklogContainer: BindSignature = <T>(className: BacklogClassName, dependencies?: object,): T => {
 	return resolve(className, dependencies);
 }
 
-export function bindContainer(
-	className: string,
+export function bindBacklogContainer(
+	className: BacklogClassName,
 	classRef: Constructor<unknown>,
 	dependencies?: BacklogDependenciesType,
 ): void {
@@ -153,4 +151,26 @@ export function bindContainer(
 
 // export function isBrowser(){
 // 	return ![typeof window, typeof document].includes('undefined');
+// }
+
+// export function mergeHeader(
+// 	...headers: (Headers | [string, string][] | undefined)[]
+// ): Headers {
+// 	const header = new Headers();
+// 	headers.forEach((h, _) => {
+// 		if (!h) {
+// 			return;
+// 		}
+
+// 		let list: [string, string][] = [];
+// 		if (h instanceof Headers) {
+// 			list = Array.from(h.entries());
+// 		} else {
+// 			list = h;
+// 		}
+// 		list.forEach((v, _) => {
+// 			header.append(v[0], v[1]);
+// 		});
+// 	});
+// 	return header;
 // }

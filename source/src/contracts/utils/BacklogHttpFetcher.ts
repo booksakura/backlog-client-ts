@@ -1,3 +1,5 @@
+import type { BacklogHttpResponse } from "../api/BacklogHttpResponse";
+
 export interface BacklogHttpFetcher {
-	fetch(url: string | URL, options: object): Promise<Response>;
+	fetch(url: URL, options: object): Promise<BacklogHttpResponse>;
 }

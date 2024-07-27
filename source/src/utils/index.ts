@@ -1,4 +1,4 @@
-export { bindContainer } from "./BacklogUtil";
+export { bindBacklogContainer,resolveBacklogContainer } from "./BacklogUtil";
 export type {
 	BacklogDependenciesType,
 	Constructor,

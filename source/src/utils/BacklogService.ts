@@ -1,15 +1,54 @@
-import { BacklogAuthRequestResolver } from "../api/BacklogAuthRequestResolver";
-import { BacklogHttpResponse } from "../api/BacklogHttpResponse";
-import { BacklogRequest } from "../api/BacklogRequest";
-import { BacklogHttpFetcher } from "./BacklogHttpFetcher";
-import type { BacklogDIContainer } from "./di/BacklogDIContainer";
+import { BacklogAuthRequestResolver as BacklogAuthRequestResolverImple } from "../api/BacklogAuthRequestResolver";
+import { BacklogHttpResponse as BacklogHttpResponseImple } from "../api/BacklogHttpResponse";
+import { BacklogRequest as BacklogRequestImple } from "../api/BacklogRequest";
+import type { BacklogHttpResponse as BacklogHttpResponseContract } from "../contracts/api/BacklogHttpResponse";
+import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
+import type { BacklogRequestResolver as BacklogRequestResolverContract } from "../contracts/api/BacklogRequestResolver";
+import type { BacklogHttpFetcher as BacklogHttpFetcherContract } from "../contracts/utils/BacklogHttpFetcher";
+import { BacklogHttpFetcher as BacklogHttpFetcherImple } from "./BacklogHttpFetcher";
+import { resolveBacklogContainer } from "./BacklogUtil";
+import type {
+	BacklogDIContainer,
+	BacklogDependenciesType,
+} from "./di/BacklogDIContainer";
+
+export type BacklogClassName =
+	| "BacklogHttpFetcher"
+	| "BacklogHttpResponse"
+	| "BacklogRequestResolver"
+	| "BacklogRequest";
+
+export type BindSignature = {
+	(
+		className: "BacklogHttpFetcher",
+		dependencies?: object,
+	): BacklogHttpFetcherContract;
+	(
+		className: "BacklogHttpResponse",
+		dependencies?: object,
+	): BacklogHttpResponseContract;
+	(
+		className: "BacklogRequestResolver",
+		dependencies?: object,
+	): BacklogRequestResolverContract;
+	(className: "BacklogRequest", dependencies?: object): BacklogRequestContract;
+};
 
 export function initBacklogService(container: BacklogDIContainer) {
-	container.bind(BacklogHttpFetcher.name, BacklogHttpFetcher);
-	container.bind(BacklogHttpResponse.name, BacklogHttpResponse);
-	container.bind("BacklogRequestResolver", BacklogAuthRequestResolver);
-	container.bind(BacklogRequest.name, BacklogRequest, {
+	bind(container, "BacklogHttpFetcher", BacklogHttpFetcherImple);
+	bind(container, "BacklogHttpResponse", BacklogHttpResponseImple);
+	bind(container, "BacklogRequestResolver", BacklogAuthRequestResolverImple);
+	bind(container, "BacklogRequest", BacklogRequestImple, {
 		// request_resolver: () => container.resolve("BacklogRequestResolver"),
-		fetcher: () => container.resolve("BacklogHttpFetcher"),
+		fetcher: () => resolveBacklogContainer("BacklogHttpFetcher"),
 	});
+}
+
+function bind(
+	container: BacklogDIContainer,
+	className: BacklogClassName,
+	classRef: unknown,
+	dependencies?: BacklogDependenciesType,
+) {
+	container.bind(className, classRef, dependencies);
 }
