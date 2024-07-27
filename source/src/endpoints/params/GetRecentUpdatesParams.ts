@@ -3,9 +3,14 @@ import type { Order } from "./Order";
 import type { PaginateCount } from "./PaginateCount";
 
 export interface GetRecentUpdatesParams {
+	/** type(1-26)  */
 	activityTypeId?: ActivityTypeId[];
+	/** minimum ID 最小ID */
 	minId?: number;
+	/** maximum ID 最大ID */
 	maxId?: number;
-	order?: Order;
+	/** number of records to retrieve(1-100) default=20 取得上限(1-100) 指定が無い場合は20 */
 	count?: PaginateCount;
+	/** ”asc” or “desc” default=“desc” ”asc”または”desc” 指定が無い場合は”desc” */
+	order?: Order;
 }

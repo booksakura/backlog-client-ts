@@ -2,10 +2,17 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { SpaceActivity } from "../entities/Activity";
 import type { Space } from "../entities/Space";
-import { requestApiGet, requestApiGetFile } from "./BacklogApiEndpoint";
+import type { SpaceActivity } from "../entities/SpaceActivity";
+import type { SpaceDiskUsage } from "../entities/SpaceDiskUsage";
+import type { SpaceNotification } from "../entities/SpaceNotification";
+import {
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPut,
+} from "./BacklogApiEndpoint";
 import type { GetRecentUpdatesParams } from "./params/GetRecentUpdatesParams";
+import type { UpdateSpaceNotificationParams } from "./params/UpdateSpaceNotificationParams";
 
 /**
  * Get Space スペース情報の取得
@@ -53,6 +60,56 @@ export function getSpaceLogo(
 	return requestApiGetFile({
 		config,
 		path: "space/image",
+		context,
+	});
+}
+
+/**
+ * Get Space Notification スペースのお知らせの取得
+ *
+ * Returns space notification.
+ */
+export function getSpaceNotification(
+	config: BacklogConfig,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<SpaceNotification>> {
+	return requestApiGet({
+		config,
+		path: "space/notification",
+		context,
+	});
+}
+
+/**
+ * Get Space Notification スペースのお知らせの取得
+ *
+ * Returns space notification.
+ */
+export function updateSpaceNotification(
+	config: BacklogConfig,
+	params: UpdateSpaceNotificationParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<SpaceNotification>> {
+	return requestApiPut({
+		config,
+		path: "space/notification",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Space Disk Usage スペースの容量使用状況の取得
+ *
+ * Returns information about space disk usage.
+ */
+export function getSpaceDiskUsage(
+	config: BacklogConfig,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<SpaceDiskUsage>> {
+	return requestApiGet({
+		config,
+		path: "space/diskUsage",
 		context,
 	});
 }

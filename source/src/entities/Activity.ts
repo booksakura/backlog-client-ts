@@ -54,7 +54,3 @@ export type Activity =
 	| ActivityTypeMilestoneDeleted
 	| ActivityTypeProjectGroupAdded
 	| ActivityTypeProjectGroupDeleted;
-
-export type SpaceActivity = Omit<Activity, "notifications"> & {
-	notifications?: Array<never>;
-};

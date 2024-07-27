@@ -11,7 +11,10 @@ import { getProjectUserList } from "../endpoints/BacklogProjectApi";
 import {
 	getRecentUpdates,
 	getSpace,
+	getSpaceDiskUsage,
 	getSpaceLogo,
+	getSpaceNotification,
+	updateSpaceNotification,
 } from "../endpoints/BacklogSpaceApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import { getOwnUser } from "../endpoints/BacklogUserApi";
@@ -22,10 +25,13 @@ import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsPar
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
-import type { Activity, SpaceActivity } from "../entities/Activity";
+import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
+import type { Activity } from "../entities/Activity";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
 import type { Space } from "../entities/Space";
+import type { SpaceActivity } from "../entities/SpaceActivity";
+import type { SpaceNotification } from "../entities/SpaceNotification";
 import type { Team } from "../entities/Team";
 import type { User } from "../entities/User";
 import type { TailType } from "../utils/TailType";
@@ -51,6 +57,25 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<SpaceActivity[]>> {
 		return this.currying(getRecentUpdates)(params, context);
+	}
+
+	getSpaceNotification(
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SpaceNotification>> {
+		return this.currying(getSpaceNotification)(context);
+	}
+
+	updateSpaceNotification(
+		params: UpdateSpaceNotificationParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SpaceNotification>> {
+		return this.currying(updateSpaceNotification)(params, context);
+	}
+
+	getSpaceDiskUsage(
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SpaceNotification>> {
+		return this.currying(getSpaceDiskUsage)(context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
