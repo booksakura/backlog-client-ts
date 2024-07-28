@@ -151,3 +151,18 @@ export function requestApiPatch<T extends object, U extends object>(options: {
 	const param = createApiParam(options, exclude);
 	return request.patch<U>(api_path, undefined, param, options.context);
 }
+
+export function requestApiDelete<T extends object, U extends object>(options: {
+	config: BacklogConfig;
+	path: string;
+	params?: T;
+	context?: BacklogApiContext;
+}): Promise<BacklogResponse<U>> {
+	const request = resolveBacklogContainer("BacklogRequest", {
+		config: options.config,
+	});
+	const exclude: string[] = [];
+	const api_path = createApiPath(options, exclude);
+	const param = createApiParam(options, exclude);
+	return request.delete<U>(api_path, undefined, param, options.context);
+}

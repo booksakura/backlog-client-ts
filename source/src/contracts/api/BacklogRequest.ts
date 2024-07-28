@@ -35,4 +35,11 @@ export interface BacklogRequest {
 		body?: BacklogRequestBody,
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<T>>;
+
+	delete<T extends object>(
+		path: string,
+		query?: URLSearchParams,
+		body?: BacklogRequestBody,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<T>>;
 }

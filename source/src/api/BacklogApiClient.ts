@@ -13,8 +13,19 @@ import {
 } from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
 import {
+	addProject,
+	addProjectAdministrator,
+	addProjectUser,
+	deleteProject,
+	deleteProjectAdministrator,
+	deleteProjectUser,
+	getListOfProjectAdministrators,
+	getProject,
+	getProjectIcon,
 	getProjectList,
+	getProjectRecentUpdates,
 	getStatusListOfProject,
+	updateProject,
 } from "../endpoints/BacklogProjectApi";
 import { getProjectUserList } from "../endpoints/BacklogProjectApi";
 import {
@@ -42,26 +53,38 @@ import {
 } from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
+import type { AddProjectAdministratorParams } from "../endpoints/params/AddProjectAdministratorParams";
+import type { AddProjectParams } from "../endpoints/params/AddProjectParams";
+import type { AddProjectUserParams } from "../endpoints/params/AddProjectUserParams";
 import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecentlyViewedIssueParams";
 import type { AddRecentlyViewedWikiParams } from "../endpoints/params/AddRecentlyViewedWikiParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
+import type { DeleteProjectAdministratorParams } from "../endpoints/params/DeleteProjectAdministratorParams";
+import type { DeleteProjectParams } from "../endpoints/params/DeleteProjectParams";
+import type { DeleteProjectUserParams } from "../endpoints/params/DeleteProjectUserParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
+import type { GetListOfProjectAdministratorsParams } from "../endpoints/params/GetListOfProjectAdministratorsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfRecentlyViewedProjectsParams } from "../endpoints/params/GetListOfRecentlyViewedProjectsParams";
 import type { GetListOfRecentlyViewedWikisParams } from "../endpoints/params/GetListOfRecentlyViewedWikisParams";
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
+import type { GetProjectIconParams } from "../endpoints/params/GetProjectIconParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
+import type { GetProjectParams } from "../endpoints/params/GetProjectParams";
+import type { GetProjectRecentUpdatesParams } from "../endpoints/params/GetProjectRecentUpdatesParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
 import type { GetReceivedStarListParams } from "../endpoints/params/GetReceivedStarListParams";
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
 import type { GetStatusListOfProjectParams } from "../endpoints/params/GetStatusListOfProjectParams";
 import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRecentUpdatesParams";
+import type { UpdateProjectParams } from "../endpoints/params/UpdateProjectParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
 import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
 import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
+import type { ProjectActivity } from "../entities/ProjectActivity";
 import type { ProjectStatus } from "../entities/ProjectStatus";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
@@ -216,12 +239,60 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		return this.currying(getResolutionList)(context);
 	}
 
-	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
-		return this.currying(getLicence)(context);
+	getProjectList(
+		params?: GetProjectListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Project[]>> {
+		return this.currying(getProjectList)(params, context);
 	}
 
-	getOwnUser(context?: BacklogApiContext): Promise<BacklogResponse<User>> {
-		return this.currying(getOwnUser)(context);
+	addProject(
+		params: AddProjectParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Project>> {
+		return this.currying(addProject)(params, context);
+	}
+
+	getProject(
+		params: GetProjectParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Project>> {
+		return this.currying(getProject)(params, context);
+	}
+
+	updateProject(
+		params: UpdateProjectParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Project>> {
+		return this.currying(updateProject)(params, context);
+	}
+
+	deleteProject(
+		params: DeleteProjectParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Project>> {
+		return this.currying(deleteProject)(params, context);
+	}
+
+	getProjectIcon(
+		params: GetProjectIconParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogHttpResponse>> {
+		return this.currying(getProjectIcon)(params, context);
+	}
+
+	getProjectRecentUpdates(
+		params: GetProjectRecentUpdatesParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<ProjectActivity[]>> {
+		return this.currying(getProjectRecentUpdates)(params, context);
+	}
+
+	addProjectUser(
+		params: AddProjectUserParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<User>> {
+		return this.currying(addProjectUser)(params, context);
 	}
 
 	getProjectUserList(
@@ -231,6 +302,42 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		return this.currying(getProjectUserList)(params, context);
 	}
 
+	deleteProjectUser(
+		params: DeleteProjectUserParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<User>> {
+		return this.currying(deleteProjectUser)(params, context);
+	}
+
+	addProjectAdministrator(
+		params: AddProjectAdministratorParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<User>> {
+		return this.currying(addProjectAdministrator)(params, context);
+	}
+
+	getListOfProjectAdministrators(
+		params: GetListOfProjectAdministratorsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<User[]>> {
+		return this.currying(getListOfProjectAdministrators)(params, context);
+	}
+
+	deleteProjectAdministrator(
+		params: DeleteProjectAdministratorParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<User>> {
+		return this.currying(deleteProjectAdministrator)(params, context);
+	}
+
+	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
+		return this.currying(getLicence)(context);
+	}
+
+	getOwnUser(context?: BacklogApiContext): Promise<BacklogResponse<User>> {
+		return this.currying(getOwnUser)(context);
+	}
+
 	getUserIcon(
 		params: {
 			userId: number;
@@ -238,13 +345,6 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<BacklogHttpResponse>> {
 		return this.currying(getUserIcon)(params, context);
-	}
-
-	getProjectList(
-		params?: GetProjectListParams,
-		context?: BacklogApiContext,
-	): Promise<BacklogResponse<Project[]>> {
-		return this.currying(getProjectList)(params, context);
 	}
 
 	getIssueList(
