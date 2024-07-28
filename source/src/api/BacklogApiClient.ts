@@ -19,6 +19,7 @@ import {
 } from "../endpoints/BacklogSpaceApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import {
+	countUserReceivedStars,
 	getOwnUser,
 	getReceivedStarList,
 	getUser,
@@ -27,6 +28,7 @@ import {
 } from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
+import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
@@ -125,6 +127,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<Star[]>> {
 		return this.currying(getReceivedStarList)(params, context);
+	}
+
+	countUserReceivedStars(
+		params: CountUserReceivedStarsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Star[]>> {
+		return this.currying(countUserReceivedStars)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
