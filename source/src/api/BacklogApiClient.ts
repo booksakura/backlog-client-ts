@@ -4,7 +4,13 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import { getActivity } from "../endpoints/BacklogActivityApi";
-import { addIssue, getIssue, getIssueList } from "../endpoints/BacklogIssueApi";
+import {
+	addIssue,
+	getIssue,
+	getIssueList,
+	getPriorityList,
+	getResolutionList,
+} from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
 import {
 	getProjectList,
@@ -54,11 +60,13 @@ import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSp
 import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
+import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
 import type { ProjectStatus } from "../entities/ProjectStatus";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
 import type { RecentlyViewedWiki } from "../entities/RecentlyViewedWiki";
+import type { Resolution } from "../entities/Resolution";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceNotification } from "../entities/SpaceNotification";
@@ -194,6 +202,18 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<ProjectStatus[]>> {
 		return this.currying(getStatusListOfProject)(params, context);
+	}
+
+	getPriorityList(
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Priority[]>> {
+		return this.currying(getPriorityList)(context);
+	}
+
+	getResolutionList(
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Resolution[]>> {
+		return this.currying(getResolutionList)(context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
