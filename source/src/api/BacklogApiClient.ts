@@ -16,16 +16,20 @@ import {
 	addProject,
 	addProjectAdministrator,
 	addProjectUser,
+	addStatus,
 	deleteProject,
 	deleteProjectAdministrator,
 	deleteProjectUser,
+	deleteStatus,
 	getListOfProjectAdministrators,
 	getProject,
 	getProjectIcon,
 	getProjectList,
 	getProjectRecentUpdates,
 	getStatusListOfProject,
+	updateOrderOfStatus,
 	updateProject,
+	updateStatus,
 } from "../endpoints/BacklogProjectApi";
 import { getProjectUserList } from "../endpoints/BacklogProjectApi";
 import {
@@ -58,10 +62,12 @@ import type { AddProjectParams } from "../endpoints/params/AddProjectParams";
 import type { AddProjectUserParams } from "../endpoints/params/AddProjectUserParams";
 import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecentlyViewedIssueParams";
 import type { AddRecentlyViewedWikiParams } from "../endpoints/params/AddRecentlyViewedWikiParams";
+import type { AddStatusParams } from "../endpoints/params/AddStatusParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
 import type { DeleteProjectAdministratorParams } from "../endpoints/params/DeleteProjectAdministratorParams";
 import type { DeleteProjectParams } from "../endpoints/params/DeleteProjectParams";
 import type { DeleteProjectUserParams } from "../endpoints/params/DeleteProjectUserParams";
+import type { DeleteStatusParams } from "../endpoints/params/DeleteStatusParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
 import type { GetListOfProjectAdministratorsParams } from "../endpoints/params/GetListOfProjectAdministratorsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
@@ -77,11 +83,14 @@ import type { GetReceivedStarListParams } from "../endpoints/params/GetReceivedS
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
 import type { GetStatusListOfProjectParams } from "../endpoints/params/GetStatusListOfProjectParams";
 import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRecentUpdatesParams";
+import type { UpdateOrderOfStatusParams } from "../endpoints/params/UpdateOrderOfStatusParams";
 import type { UpdateProjectParams } from "../endpoints/params/UpdateProjectParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
+import type { UpdateStatusParams } from "../endpoints/params/UpdateStatusParams";
 import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
+import type { IssueStatus } from "../entities/IssueStatus";
 import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
 import type { ProjectActivity } from "../entities/ProjectActivity";
@@ -328,6 +337,34 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<User>> {
 		return this.currying(deleteProjectAdministrator)(params, context);
+	}
+
+	addStatus(
+		params: AddStatusParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueStatus>> {
+		return this.currying(addStatus)(params, context);
+	}
+
+	updateStatus(
+		params: UpdateStatusParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueStatus>> {
+		return this.currying(updateStatus)(params, context);
+	}
+
+	deleteStatus(
+		params: DeleteStatusParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueStatus>> {
+		return this.currying(deleteStatus)(params, context);
+	}
+
+	updateOrderOfStatus(
+		params: UpdateOrderOfStatusParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueStatus[]>> {
+		return this.currying(updateOrderOfStatus)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

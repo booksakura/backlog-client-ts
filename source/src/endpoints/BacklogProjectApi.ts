@@ -2,6 +2,7 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { IssueStatus } from "../entities/IssueStatus";
 import type { Project } from "../entities/Project";
 import type { ProjectActivity } from "../entities/ProjectActivity";
 import type { ProjectStatus } from "../entities/ProjectStatus";
@@ -16,9 +17,11 @@ import {
 import type { AddProjectAdministratorParams } from "./params/AddProjectAdministratorParams";
 import type { AddProjectParams } from "./params/AddProjectParams";
 import type { AddProjectUserParams } from "./params/AddProjectUserParams";
+import type { AddStatusParams } from "./params/AddStatusParams";
 import type { DeleteProjectAdministratorParams } from "./params/DeleteProjectAdministratorParams";
 import type { DeleteProjectParams } from "./params/DeleteProjectParams";
 import type { DeleteProjectUserParams } from "./params/DeleteProjectUserParams";
+import type { DeleteStatusParams } from "./params/DeleteStatusParams";
 import type { GetListOfProjectAdministratorsParams } from "./params/GetListOfProjectAdministratorsParams";
 import type { GetProjectIconParams } from "./params/GetProjectIconParams";
 import type { GetProjectListParams } from "./params/GetProjectListParams";
@@ -26,7 +29,9 @@ import type { GetProjectParams } from "./params/GetProjectParams";
 import type { GetProjectRecentUpdatesParams } from "./params/GetProjectRecentUpdatesParams";
 import type { GetProjectUserListParams } from "./params/GetProjectUserListParams";
 import type { GetStatusListOfProjectParams } from "./params/GetStatusListOfProjectParams";
+import type { UpdateOrderOfStatusParams } from "./params/UpdateOrderOfStatusParams";
 import type { UpdateProjectParams } from "./params/UpdateProjectParams";
+import type { UpdateStatusParams } from "./params/UpdateStatusParams";
 
 /**
  * Get Status List of Project プロジェクトの状態一覧の取得
@@ -275,6 +280,82 @@ export function deleteProjectAdministrator(
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/administrators",
+		params,
+		context,
+	});
+}
+
+/**
+ * Add Status 状態の追加
+ *
+ * Adds new Status to the project. You can create up to 8 custom statuses within a Project aside from the 4 default.
+ */
+export function addStatus(
+	config: BacklogConfig,
+	params: AddStatusParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueStatus>> {
+	// TODO: unconfirmed
+	return requestApiPost({
+		config,
+		path: "projects/:projectIdOrKey/statuses",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Status 状態情報の更新
+ *
+ * Updates information about Status.
+ */
+export function updateStatus(
+	config: BacklogConfig,
+	params: UpdateStatusParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueStatus>> {
+	// TODO: unconfirmed
+	return requestApiPatch({
+		config,
+		path: "projects/:projectIdOrKey/statuses/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Delete Status 状態の削除
+ *
+ * Deletes Status.
+ */
+export function deleteStatus(
+	config: BacklogConfig,
+	params: DeleteStatusParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueStatus>> {
+	// TODO: unconfirmed
+	return requestApiDelete({
+		config,
+		path: "projects/:projectIdOrKey/statuses/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Order of Status 状態の並び替え
+ *
+ * Updates order about Status.
+ */
+export function updateOrderOfStatus(
+	config: BacklogConfig,
+	params: UpdateOrderOfStatusParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueStatus[]>> {
+	// TODO: unconfirmed
+	return requestApiPatch({
+		config,
+		path: "projects/:projectIdOrKey/statuses/updateDisplayOrder",
 		params,
 		context,
 	});
