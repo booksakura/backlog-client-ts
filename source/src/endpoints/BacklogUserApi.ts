@@ -4,7 +4,7 @@ import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { Issue } from "../entities/Issue";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
-import type { RecentlyViewedProjects } from "../entities/RecentlyViewedProjects";
+import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
 import type { Star } from "../entities/Star";
 import type { StarCount } from "../entities/StarCount";
 import type { User } from "../entities/User";
@@ -192,7 +192,7 @@ export function getListOfRecentlyViewedProjects(
 	config: BacklogConfig,
 	params?: GetListOfRecentlyViewedProjectsParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<RecentlyViewedProjects[]>> {
+): Promise<BacklogResponse<RecentlyViewedProject[]>> {
 	return requestApiGet({
 		config,
 		path: "users/myself/recentlyViewedProjects",

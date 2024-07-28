@@ -48,7 +48,7 @@ import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
-import type { RecentlyViewedProjects } from "../entities/RecentlyViewedProjects";
+import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceNotification } from "../entities/SpaceNotification";
@@ -161,7 +161,7 @@ export class BacklogApiClient implements BacklogApiClientContract {
 	getListOfRecentlyViewedProjects(
 		params?: GetListOfRecentlyViewedProjectsParams,
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<RecentlyViewedProjects[]>> {
+	): Promise<BacklogResponse<RecentlyViewedProject[]>> {
 		return this.currying(getListOfRecentlyViewedProjects)(params, context);
 	}
 
