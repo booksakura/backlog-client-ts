@@ -6,7 +6,10 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import { getActivity } from "../endpoints/BacklogActivityApi";
 import { addIssue, getIssue, getIssueList } from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
-import { getProjectList } from "../endpoints/BacklogProjectApi";
+import {
+	getProjectList,
+	getStatusListOfProject,
+} from "../endpoints/BacklogProjectApi";
 import { getProjectUserList } from "../endpoints/BacklogProjectApi";
 import {
 	getRecentUpdates,
@@ -45,12 +48,14 @@ import type { GetProjectListParams } from "../endpoints/params/GetProjectListPar
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
 import type { GetReceivedStarListParams } from "../endpoints/params/GetReceivedStarListParams";
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
+import type { GetStatusListOfProjectParams } from "../endpoints/params/GetStatusListOfProjectParams";
 import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRecentUpdatesParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
 import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
+import type { ProjectStatus } from "../entities/ProjectStatus";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
 import type { RecentlyViewedWiki } from "../entities/RecentlyViewedWiki";
@@ -182,6 +187,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<RecentlyViewedWiki>> {
 		return this.currying(addRecentlyViewedWiki)(params, context);
+	}
+
+	getStatusListOfProject(
+		params: GetStatusListOfProjectParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<ProjectStatus[]>> {
+		return this.currying(getStatusListOfProject)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
