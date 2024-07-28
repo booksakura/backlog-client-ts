@@ -20,9 +20,11 @@ import {
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import {
 	addRecentlyViewedIssue,
+	addRecentlyViewedWiki,
 	countUserReceivedStars,
 	getListOfRecentlyViewedIssues,
 	getListOfRecentlyViewedProjects,
+	getListOfRecentlyViewedWikis,
 	getOwnUser,
 	getReceivedStarList,
 	getUser,
@@ -32,10 +34,12 @@ import {
 import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
 import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecentlyViewedIssueParams";
+import type { AddRecentlyViewedWikiParams } from "../endpoints/params/AddRecentlyViewedWikiParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfRecentlyViewedProjectsParams } from "../endpoints/params/GetListOfRecentlyViewedProjectsParams";
+import type { GetListOfRecentlyViewedWikisParams } from "../endpoints/params/GetListOfRecentlyViewedWikisParams";
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
@@ -49,6 +53,7 @@ import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
+import type { RecentlyViewedWiki } from "../entities/RecentlyViewedWiki";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceNotification } from "../entities/SpaceNotification";
@@ -163,6 +168,20 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<RecentlyViewedProject[]>> {
 		return this.currying(getListOfRecentlyViewedProjects)(params, context);
+	}
+
+	getListOfRecentlyViewedWikis(
+		params?: GetListOfRecentlyViewedWikisParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<RecentlyViewedWiki[]>> {
+		return this.currying(getListOfRecentlyViewedWikis)(params, context);
+	}
+
+	addRecentlyViewedWiki(
+		params: AddRecentlyViewedWikiParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<RecentlyViewedWiki>> {
+		return this.currying(addRecentlyViewedWiki)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

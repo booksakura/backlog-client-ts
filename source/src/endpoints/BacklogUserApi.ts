@@ -5,6 +5,7 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { Issue } from "../entities/Issue";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
+import type { RecentlyViewedWiki } from "../entities/RecentlyViewedWiki";
 import type { Star } from "../entities/Star";
 import type { StarCount } from "../entities/StarCount";
 import type { User } from "../entities/User";
@@ -15,9 +16,11 @@ import {
 	requestApiPost,
 } from "./BacklogApiEndpoint";
 import type { AddRecentlyViewedIssueParams } from "./params/AddRecentlyViewedIssueParams";
+import type { AddRecentlyViewedWikiParams } from "./params/AddRecentlyViewedWikiParams";
 import type { CountUserReceivedStarsParams } from "./params/CountUserReceivedStarsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "./params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfRecentlyViewedProjectsParams } from "./params/GetListOfRecentlyViewedProjectsParams";
+import type { GetListOfRecentlyViewedWikisParams } from "./params/GetListOfRecentlyViewedWikisParams";
 import type { GetReceivedStarListParams } from "./params/GetReceivedStarListParams";
 import type { GetUserRecentUpdatesParams } from "./params/GetUserRecentUpdatesParams";
 
@@ -196,6 +199,42 @@ export function getListOfRecentlyViewedProjects(
 	return requestApiGet({
 		config,
 		path: "users/myself/recentlyViewedProjects",
+		context: context,
+		params,
+	});
+}
+
+/**
+ * Get List of Recently Viewed Wikis 自分が最近見たWiki一覧の取得
+ *
+ * Returns list of Wikis which the user viewed recently.
+ */
+export function getListOfRecentlyViewedWikis(
+	config: BacklogConfig,
+	params?: GetListOfRecentlyViewedWikisParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<RecentlyViewedWiki[]>> {
+	return requestApiGet({
+		config,
+		path: "users/myself/recentlyViewedWikis",
+		context: context,
+		params,
+	});
+}
+
+/**
+ * Add Recently Viewed Wiki 自分が最近見たWikiの追加
+ *
+ * AAdd a wiki which the user viewed recently.
+ */
+export function addRecentlyViewedWiki(
+	config: BacklogConfig,
+	params: AddRecentlyViewedWikiParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<RecentlyViewedWiki>> {
+	return requestApiPost({
+		config,
+		path: "users/myself/recentlyViewedWikis",
 		context: context,
 		params,
 	});
