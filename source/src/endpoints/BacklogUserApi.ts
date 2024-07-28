@@ -2,9 +2,11 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { Star } from "../entities/Star";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
 import { requestApiGet, requestApiGetFile } from "./BacklogApiEndpoint";
+import type { GetReceivedStarListParams } from "./params/GetReceivedStarListParams";
 import type { GetUserRecentUpdatesParams } from "./params/GetUserRecentUpdatesParams";
 
 /**
@@ -92,6 +94,24 @@ export function getUserRecentUpdates(
 	return requestApiGet({
 		config,
 		path: "users/:userId/activities",
+		params,
+		context: context,
+	});
+}
+
+/**
+ * Get Received Star List ユーザーの受け取ったスター一覧の取得
+ *
+ * Returns the list of stars that user received.
+ */
+export function getReceivedStarList(
+	config: BacklogConfig,
+	params: GetReceivedStarListParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Star[]>> {
+	return requestApiGet({
+		config,
+		path: "users/:userId/stars",
 		params,
 		context: context,
 	});

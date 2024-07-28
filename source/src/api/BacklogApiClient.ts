@@ -20,6 +20,7 @@ import {
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import {
 	getOwnUser,
+	getReceivedStarList,
 	getUser,
 	getUserList,
 	getUserRecentUpdates,
@@ -30,6 +31,7 @@ import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams"
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
+import type { GetReceivedStarListParams } from "../endpoints/params/GetReceivedStarListParams";
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
 import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRecentUpdatesParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
@@ -40,6 +42,7 @@ import type { Project } from "../entities/Project";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceNotification } from "../entities/SpaceNotification";
+import type { Star } from "../entities/Star";
 import type { Team } from "../entities/Team";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
@@ -115,6 +118,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<UserActivity[]>> {
 		return this.currying(getUserRecentUpdates)(params, context);
+	}
+
+	getReceivedStarList(
+		params: GetReceivedStarListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Star[]>> {
+		return this.currying(getReceivedStarList)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
