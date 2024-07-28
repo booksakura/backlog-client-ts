@@ -19,6 +19,7 @@ import {
 } from "../endpoints/BacklogSpaceApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import {
+	addRecentlyViewedIssue,
 	countUserReceivedStars,
 	getListOfRecentlyViewedIssues,
 	getOwnUser,
@@ -29,6 +30,7 @@ import {
 } from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
+import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecentlyViewedIssueParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
@@ -144,6 +146,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<RecentlyViewedIssue[]>> {
 		return this.currying(getListOfRecentlyViewedIssues)(params, context);
+	}
+
+	addRecentlyViewedIssue(
+		params: AddRecentlyViewedIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue>> {
+		return this.currying(addRecentlyViewedIssue)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

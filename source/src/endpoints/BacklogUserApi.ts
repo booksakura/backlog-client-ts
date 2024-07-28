@@ -2,12 +2,18 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { Issue } from "../entities/Issue";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { Star } from "../entities/Star";
 import type { StarCount } from "../entities/StarCount";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
-import { requestApiGet, requestApiGetFile } from "./BacklogApiEndpoint";
+import {
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPost,
+} from "./BacklogApiEndpoint";
+import type { AddRecentlyViewedIssueParams } from "./params/AddRecentlyViewedIssueParams";
 import type { CountUserReceivedStarsParams } from "./params/CountUserReceivedStarsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "./params/GetListOfRecentlyViewedIssuesParams";
 import type { GetReceivedStarListParams } from "./params/GetReceivedStarListParams";
@@ -150,6 +156,24 @@ export function getListOfRecentlyViewedIssues(
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<RecentlyViewedIssue[]>> {
 	return requestApiGet({
+		config,
+		path: "users/myself/recentlyViewedIssues",
+		context: context,
+		params,
+	});
+}
+
+/**
+ * Add Recently Viewed Issue 自分が最近見た課題の追加
+ *
+ * Add an issue which the user viewed recently.
+ */
+export function addRecentlyViewedIssue(
+	config: BacklogConfig,
+	params: AddRecentlyViewedIssueParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Issue>> {
+	return requestApiPost({
 		config,
 		path: "users/myself/recentlyViewedIssues",
 		context: context,
