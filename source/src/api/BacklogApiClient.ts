@@ -22,6 +22,7 @@ import {
 	addRecentlyViewedIssue,
 	countUserReceivedStars,
 	getListOfRecentlyViewedIssues,
+	getListOfRecentlyViewedProjects,
 	getOwnUser,
 	getReceivedStarList,
 	getUser,
@@ -34,6 +35,7 @@ import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecent
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
+import type { GetListOfRecentlyViewedProjectsParams } from "../endpoints/params/GetListOfRecentlyViewedProjectsParams";
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
@@ -46,6 +48,7 @@ import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
+import type { RecentlyViewedProjects } from "../entities/RecentlyViewedProjects";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceNotification } from "../entities/SpaceNotification";
@@ -153,6 +156,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<Issue>> {
 		return this.currying(addRecentlyViewedIssue)(params, context);
+	}
+
+	getListOfRecentlyViewedProjects(
+		params?: GetListOfRecentlyViewedProjectsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<RecentlyViewedProjects[]>> {
+		return this.currying(getListOfRecentlyViewedProjects)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

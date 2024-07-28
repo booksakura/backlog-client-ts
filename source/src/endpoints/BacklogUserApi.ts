@@ -4,6 +4,7 @@ import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { Issue } from "../entities/Issue";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
+import type { RecentlyViewedProjects } from "../entities/RecentlyViewedProjects";
 import type { Star } from "../entities/Star";
 import type { StarCount } from "../entities/StarCount";
 import type { User } from "../entities/User";
@@ -16,6 +17,7 @@ import {
 import type { AddRecentlyViewedIssueParams } from "./params/AddRecentlyViewedIssueParams";
 import type { CountUserReceivedStarsParams } from "./params/CountUserReceivedStarsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "./params/GetListOfRecentlyViewedIssuesParams";
+import type { GetListOfRecentlyViewedProjectsParams } from "./params/GetListOfRecentlyViewedProjectsParams";
 import type { GetReceivedStarListParams } from "./params/GetReceivedStarListParams";
 import type { GetUserRecentUpdatesParams } from "./params/GetUserRecentUpdatesParams";
 
@@ -176,6 +178,24 @@ export function addRecentlyViewedIssue(
 	return requestApiPost({
 		config,
 		path: "users/myself/recentlyViewedIssues",
+		context: context,
+		params,
+	});
+}
+
+/**
+ * Get List of Recently Viewed Projects 自分が最近見たプロジェクト一覧の取得
+ *
+ * Returns list of projects which the user viewed recently.
+ */
+export function getListOfRecentlyViewedProjects(
+	config: BacklogConfig,
+	params?: GetListOfRecentlyViewedProjectsParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<RecentlyViewedProjects[]>> {
+	return requestApiGet({
+		config,
+		path: "users/myself/recentlyViewedProjects",
 		context: context,
 		params,
 	});
