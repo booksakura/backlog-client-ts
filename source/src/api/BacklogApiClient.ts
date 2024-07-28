@@ -20,6 +20,7 @@ import {
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import {
 	countUserReceivedStars,
+	getListOfRecentlyViewedIssues,
 	getOwnUser,
 	getReceivedStarList,
 	getUser,
@@ -30,6 +31,7 @@ import { getUserIcon } from "../endpoints/BacklogUserApi";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
+import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
@@ -41,6 +43,7 @@ import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Issue } from "../entities/Issue";
 import type { Project } from "../entities/Project";
+import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceNotification } from "../entities/SpaceNotification";
@@ -134,6 +137,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<Star[]>> {
 		return this.currying(countUserReceivedStars)(params, context);
+	}
+
+	getListOfRecentlyViewedIssues(
+		params?: GetListOfRecentlyViewedIssuesParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<RecentlyViewedIssue[]>> {
+		return this.currying(getListOfRecentlyViewedIssues)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

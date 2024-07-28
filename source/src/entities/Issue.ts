@@ -27,8 +27,8 @@ export interface Issue {
 	readonly category: Category[];
 	readonly versions: Version[];
 	readonly milestone: Milestone[];
-	readonly startDate?: DateTimeTzString; // TODO:
-	readonly dueDate?: DateTimeTzString; // TODO:
+	readonly startDate?: DateTimeTzString;
+	readonly dueDate?: DateTimeTzString;
 	readonly estimatedHours?: number;
 	readonly actualHours?: number;
 	readonly parentIssueId?: number;
