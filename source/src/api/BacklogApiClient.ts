@@ -1,35 +1,46 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/api/BacklogApiClient";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
-import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import { getActivity } from "../endpoints/BacklogActivityApi";
-import {
-	addIssue,
-	getIssue,
-	getIssueList,
-	getPriorityList,
-	getResolutionList,
-} from "../endpoints/BacklogIssueApi";
+import { addIssue, getIssue, getIssueList } from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
 import {
+	addCategory,
+	addIssueType,
 	addProject,
 	addProjectAdministrator,
 	addProjectUser,
 	addStatus,
+	addVersionMilestone,
+	deleteCategory,
+	deleteIssueType,
 	deleteProject,
 	deleteProjectAdministrator,
 	deleteProjectUser,
 	deleteStatus,
+	deleteVersion,
+	getCategoryList,
+	getFile,
+	getIssueTypeList,
 	getListOfProjectAdministrators,
+	getListOfSharedFiles,
+	getPriorityList,
 	getProject,
+	getProjectDiskUsage,
 	getProjectIcon,
 	getProjectList,
 	getProjectRecentUpdates,
+	getResolutionList,
 	getStatusListOfProject,
+	getVersionMilestoneList,
+	updateCategory,
+	updateIssueType,
 	updateOrderOfStatus,
 	updateProject,
 	updateStatus,
+	updateVersionMilestone,
 } from "../endpoints/BacklogProjectApi";
 import { getProjectUserList } from "../endpoints/BacklogProjectApi";
 import {
@@ -56,24 +67,45 @@ import {
 	getUserRecentUpdates,
 } from "../endpoints/BacklogUserApi";
 import { getUserIcon } from "../endpoints/BacklogUserApi";
+import {
+	addWebhook,
+	deleteWebhook,
+	getListOfWebhooks,
+	getWebhook,
+	updateWebhook,
+} from "../endpoints/BacklogWebhookApi";
+import type { AddCategoryParams } from "../endpoints/params/AddCategoryParams";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
+import type { AddIssueTypeParams } from "../endpoints/params/AddIssueTypeParams";
 import type { AddProjectAdministratorParams } from "../endpoints/params/AddProjectAdministratorParams";
 import type { AddProjectParams } from "../endpoints/params/AddProjectParams";
 import type { AddProjectUserParams } from "../endpoints/params/AddProjectUserParams";
 import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecentlyViewedIssueParams";
 import type { AddRecentlyViewedWikiParams } from "../endpoints/params/AddRecentlyViewedWikiParams";
 import type { AddStatusParams } from "../endpoints/params/AddStatusParams";
+import type { AddVersionMilestoneParams } from "../endpoints/params/AddVersionMilestoneParams";
+import type { AddWebhookParams } from "../endpoints/params/AddWebhookParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
+import type { DeleteCategoryParams } from "../endpoints/params/DeleteCategoryParams";
+import type { DeleteIssueTypeParams } from "../endpoints/params/DeleteIssueTypeParams";
 import type { DeleteProjectAdministratorParams } from "../endpoints/params/DeleteProjectAdministratorParams";
 import type { DeleteProjectParams } from "../endpoints/params/DeleteProjectParams";
 import type { DeleteProjectUserParams } from "../endpoints/params/DeleteProjectUserParams";
 import type { DeleteStatusParams } from "../endpoints/params/DeleteStatusParams";
+import type { DeleteVersionParams } from "../endpoints/params/DeleteVersionParams";
+import type { DeleteWebhookParams } from "../endpoints/params/DeleteWebhookParams";
+import type { GetCategoryListParams } from "../endpoints/params/GetCategoryListParams";
+import type { GetFileParams } from "../endpoints/params/GetFileParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
+import type { GetIssueTypeListParams } from "../endpoints/params/GetIssueTypeListParams";
 import type { GetListOfProjectAdministratorsParams } from "../endpoints/params/GetListOfProjectAdministratorsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfRecentlyViewedProjectsParams } from "../endpoints/params/GetListOfRecentlyViewedProjectsParams";
 import type { GetListOfRecentlyViewedWikisParams } from "../endpoints/params/GetListOfRecentlyViewedWikisParams";
+import type { GetListOfSharedFilesParams } from "../endpoints/params/GetListOfSharedFilesParams";
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
+import type { GetListOfWebhooksParams } from "../endpoints/params/GetListOfWebhooksParams";
+import type { GetProjectDiskUsageParams } from "../endpoints/params/GetProjectDiskUsageParams";
 import type { GetProjectIconParams } from "../endpoints/params/GetProjectIconParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectParams } from "../endpoints/params/GetProjectParams";
@@ -83,29 +115,43 @@ import type { GetReceivedStarListParams } from "../endpoints/params/GetReceivedS
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
 import type { GetStatusListOfProjectParams } from "../endpoints/params/GetStatusListOfProjectParams";
 import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRecentUpdatesParams";
+import type { GetVersionMilestoneListParams } from "../endpoints/params/GetVersionMilestoneListParams";
+import type { GetWebhookParams } from "../endpoints/params/GetWebhookParams";
+import type { UpdateCategoryParams } from "../endpoints/params/UpdateCategoryParams";
+import type { UpdateIssueTypeParams } from "../endpoints/params/UpdateIssueTypeParams";
 import type { UpdateOrderOfStatusParams } from "../endpoints/params/UpdateOrderOfStatusParams";
 import type { UpdateProjectParams } from "../endpoints/params/UpdateProjectParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
 import type { UpdateStatusParams } from "../endpoints/params/UpdateStatusParams";
+import type { UpdateVersionMilestoneParams } from "../endpoints/params/UpdateVersionMilestoneParams";
+import type { UpdateWebhookParams } from "../endpoints/params/UpdateWebhookParams";
 import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
+import type { Category } from "../entities/Category";
 import type { Issue } from "../entities/Issue";
 import type { IssueStatus } from "../entities/IssueStatus";
+import type { IssueTypeDetailed } from "../entities/IssueTypeDetailed";
 import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
 import type { ProjectActivity } from "../entities/ProjectActivity";
+import type { ProjectDiskUsage } from "../entities/ProjectDiskUsage";
 import type { ProjectStatus } from "../entities/ProjectStatus";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
 import type { RecentlyViewedWiki } from "../entities/RecentlyViewedWiki";
 import type { Resolution } from "../entities/Resolution";
+import type { SharedFile } from "../entities/SharedFile";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
+import type { SpaceDiskUsage } from "../entities/SpaceDiskUsage";
 import type { SpaceNotification } from "../entities/SpaceNotification";
 import type { Star } from "../entities/Star";
+import type { StarCount } from "../entities/StarCount";
 import type { Team } from "../entities/Team";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
+import type { Version } from "../entities/Version";
+import type { Webhook } from "../entities/Webhook";
 import type { TailType } from "../utils/TailType";
 
 export class BacklogApiClient implements BacklogApiClientContract {
@@ -120,7 +166,7 @@ export class BacklogApiClient implements BacklogApiClientContract {
 
 	getSpaceLogo(
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<BacklogHttpResponse>> {
+	): Promise<BacklogResponse<BacklogResponseFile>> {
 		return this.currying(getSpaceLogo)(context);
 	}
 
@@ -146,7 +192,7 @@ export class BacklogApiClient implements BacklogApiClientContract {
 
 	getSpaceDiskUsage(
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<SpaceNotification>> {
+	): Promise<BacklogResponse<SpaceDiskUsage>> {
 		return this.currying(getSpaceDiskUsage)(context);
 	}
 
@@ -190,7 +236,7 @@ export class BacklogApiClient implements BacklogApiClientContract {
 	countUserReceivedStars(
 		params: CountUserReceivedStarsParams,
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<Star[]>> {
+	): Promise<BacklogResponse<StarCount>> {
 		return this.currying(countUserReceivedStars)(params, context);
 	}
 
@@ -286,7 +332,7 @@ export class BacklogApiClient implements BacklogApiClientContract {
 	getProjectIcon(
 		params: GetProjectIconParams,
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<BacklogHttpResponse>> {
+	): Promise<BacklogResponse<BacklogResponseFile>> {
 		return this.currying(getProjectIcon)(params, context);
 	}
 
@@ -367,6 +413,146 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		return this.currying(updateOrderOfStatus)(params, context);
 	}
 
+	getIssueTypeList(
+		params: GetIssueTypeListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueTypeDetailed[]>> {
+		return this.currying(getIssueTypeList)(params, context);
+	}
+
+	addIssueType(
+		params: AddIssueTypeParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueTypeDetailed>> {
+		return this.currying(addIssueType)(params, context);
+	}
+
+	updateIssueType(
+		params: UpdateIssueTypeParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueTypeDetailed>> {
+		return this.currying(updateIssueType)(params, context);
+	}
+
+	deleteIssueType(
+		params: DeleteIssueTypeParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueTypeDetailed>> {
+		return this.currying(deleteIssueType)(params, context);
+	}
+
+	getCategoryList(
+		params: GetCategoryListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Category[]>> {
+		return this.currying(getCategoryList)(params, context);
+	}
+
+	addCategory(
+		params: AddCategoryParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Category>> {
+		return this.currying(addCategory)(params, context);
+	}
+
+	updateCategory(
+		params: UpdateCategoryParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Category>> {
+		return this.currying(updateCategory)(params, context);
+	}
+
+	deleteCategory(
+		params: DeleteCategoryParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Category>> {
+		return this.currying(deleteCategory)(params, context);
+	}
+
+	getVersionMilestoneList(
+		params: GetVersionMilestoneListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Version[]>> {
+		return this.currying(getVersionMilestoneList)(params, context);
+	}
+
+	addVersionMilestone(
+		params: AddVersionMilestoneParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Version>> {
+		return this.currying(addVersionMilestone)(params, context);
+	}
+
+	updateVersionMilestone(
+		params: UpdateVersionMilestoneParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Version>> {
+		return this.currying(updateVersionMilestone)(params, context);
+	}
+
+	deleteVersion(
+		params: DeleteVersionParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Version>> {
+		return this.currying(deleteVersion)(params, context);
+	}
+
+	getListOfSharedFiles(
+		params: GetListOfSharedFilesParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SharedFile[]>> {
+		return this.currying(getListOfSharedFiles)(params, context);
+	}
+
+	getFile(
+		params: GetFileParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogResponseFile>> {
+		return this.currying(getFile)(params, context);
+	}
+
+	getProjectDiskUsage(
+		params: GetProjectDiskUsageParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<ProjectDiskUsage>> {
+		return this.currying(getProjectDiskUsage)(params, context);
+	}
+
+	getListOfWebhooks(
+		params: GetListOfWebhooksParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Webhook[]>> {
+		return this.currying(getListOfWebhooks)(params, context);
+	}
+
+	addWebhook(
+		params: AddWebhookParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Webhook>> {
+		return this.currying(addWebhook)(params, context);
+	}
+
+	getWebhook(
+		params: GetWebhookParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Webhook>> {
+		return this.currying(getWebhook)(params, context);
+	}
+
+	updateWebhook(
+		params: UpdateWebhookParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Webhook>> {
+		return this.currying(updateWebhook)(params, context);
+	}
+
+	deleteWebhook(
+		params: DeleteWebhookParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Webhook>> {
+		return this.currying(deleteWebhook)(params, context);
+	}
+
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
 		return this.currying(getLicence)(context);
 	}
@@ -380,7 +566,7 @@ export class BacklogApiClient implements BacklogApiClientContract {
 			userId: number;
 		},
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<BacklogHttpResponse>> {
+	): Promise<BacklogResponse<BacklogResponseFile>> {
 		return this.currying(getUserIcon)(params, context);
 	}
 
@@ -423,10 +609,13 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		return this.currying(getActivity)(params, context);
 	}
 
-	// biome-ignore lint/suspicious/noExplicitAny: <explanation>
-	private currying<T extends (config: BacklogConfig, ...args: any[]) => any>(
-		func: T,
-	) {
+	private currying<
+		T extends (
+			config: BacklogConfig,
+			// biome-ignore lint/suspicious/noExplicitAny: <explanation>
+			...args: any[]
+		) => ReturnType<T>,
+	>(func: T) {
 		return (...args: TailType<Parameters<T>>) => func(this.config, ...args);
 	}
 }

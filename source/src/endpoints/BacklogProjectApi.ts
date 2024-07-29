@@ -2,11 +2,19 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
+import type { Category } from "../entities/Category";
 import type { IssueStatus } from "../entities/IssueStatus";
+import type { IssueTypeDetailed } from "../entities/IssueTypeDetailed";
+import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
 import type { ProjectActivity } from "../entities/ProjectActivity";
+import type { ProjectDiskUsage } from "../entities/ProjectDiskUsage";
 import type { ProjectStatus } from "../entities/ProjectStatus";
+import type { Resolution } from "../entities/Resolution";
+import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
+import type { Version } from "../entities/Version";
 import {
 	requestApiDelete,
 	requestApiGet,
@@ -14,24 +22,39 @@ import {
 	requestApiPatch,
 	requestApiPost,
 } from "./BacklogApiEndpoint";
+import type { AddCategoryParams } from "./params/AddCategoryParams";
+import type { AddIssueTypeParams } from "./params/AddIssueTypeParams";
 import type { AddProjectAdministratorParams } from "./params/AddProjectAdministratorParams";
 import type { AddProjectParams } from "./params/AddProjectParams";
 import type { AddProjectUserParams } from "./params/AddProjectUserParams";
 import type { AddStatusParams } from "./params/AddStatusParams";
+import type { AddVersionMilestoneParams } from "./params/AddVersionMilestoneParams";
+import type { DeleteCategoryParams } from "./params/DeleteCategoryParams";
+import type { DeleteIssueTypeParams } from "./params/DeleteIssueTypeParams";
 import type { DeleteProjectAdministratorParams } from "./params/DeleteProjectAdministratorParams";
 import type { DeleteProjectParams } from "./params/DeleteProjectParams";
 import type { DeleteProjectUserParams } from "./params/DeleteProjectUserParams";
 import type { DeleteStatusParams } from "./params/DeleteStatusParams";
+import type { DeleteVersionParams } from "./params/DeleteVersionParams";
+import type { GetCategoryListParams } from "./params/GetCategoryListParams";
+import type { GetFileParams } from "./params/GetFileParams";
+import type { GetIssueTypeListParams } from "./params/GetIssueTypeListParams";
 import type { GetListOfProjectAdministratorsParams } from "./params/GetListOfProjectAdministratorsParams";
+import type { GetListOfSharedFilesParams } from "./params/GetListOfSharedFilesParams";
+import type { GetProjectDiskUsageParams } from "./params/GetProjectDiskUsageParams";
 import type { GetProjectIconParams } from "./params/GetProjectIconParams";
 import type { GetProjectListParams } from "./params/GetProjectListParams";
 import type { GetProjectParams } from "./params/GetProjectParams";
 import type { GetProjectRecentUpdatesParams } from "./params/GetProjectRecentUpdatesParams";
 import type { GetProjectUserListParams } from "./params/GetProjectUserListParams";
 import type { GetStatusListOfProjectParams } from "./params/GetStatusListOfProjectParams";
+import type { GetVersionMilestoneListParams } from "./params/GetVersionMilestoneListParams";
+import type { UpdateCategoryParams } from "./params/UpdateCategoryParams";
+import type { UpdateIssueTypeParams } from "./params/UpdateIssueTypeParams";
 import type { UpdateOrderOfStatusParams } from "./params/UpdateOrderOfStatusParams";
 import type { UpdateProjectParams } from "./params/UpdateProjectParams";
 import type { UpdateStatusParams } from "./params/UpdateStatusParams";
+import type { UpdateVersionMilestoneParams } from "./params/UpdateVersionMilestoneParams";
 
 /**
  * Get Status List of Project プロジェクトの状態一覧の取得
@@ -47,6 +70,38 @@ export function getStatusListOfProject(
 		config,
 		path: "projects/:projectIdOrKey/statuses",
 		params,
+		context,
+	});
+}
+
+/**
+ * Get Priority List 優先度一覧の取得
+ *
+ * Returns list of priorities.
+ */
+export function getPriorityList(
+	config: BacklogConfig,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Priority[]>> {
+	return requestApiGet({
+		config,
+		path: "priorities",
+		context,
+	});
+}
+
+/**
+ * Get Resolution List 完了理由一覧の取得
+ *
+ * Returns list of resolutions.
+ */
+export function getResolutionList(
+	config: BacklogConfig,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Resolution[]>> {
+	return requestApiGet({
+		config,
+		path: "resolutions",
 		context,
 	});
 }
@@ -150,7 +205,7 @@ export function getProjectIcon(
 	config: BacklogConfig,
 	params: GetProjectIconParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<BacklogHttpResponse>> {
+): Promise<BacklogResponse<BacklogResponseFile>> {
 	return requestApiGetFile({
 		config,
 		path: "projects/:projectIdOrKey/image",
@@ -356,6 +411,276 @@ export function updateOrderOfStatus(
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey/statuses/updateDisplayOrder",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Issue Type List 種別一覧の取得
+ *
+ * Returns list of Issue Types in the project.
+ */
+export function getIssueTypeList(
+	config: BacklogConfig,
+	params: GetIssueTypeListParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueTypeDetailed[]>> {
+	return requestApiGet({
+		config,
+		path: "projects/:projectIdOrKey/issueTypes",
+		params,
+		context,
+	});
+}
+
+/**
+ * Add Issue Type 種別の追加
+ *
+ * Adds new Issue Type to the project.
+ */
+export function addIssueType(
+	config: BacklogConfig,
+	params: AddIssueTypeParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueTypeDetailed>> {
+	return requestApiPost({
+		config,
+		path: "projects/:projectIdOrKey/issueTypes",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Issue Type 種別情報の更新
+ *
+ * Updates information about Issue Type.
+ */
+export function updateIssueType(
+	config: BacklogConfig,
+	params: UpdateIssueTypeParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueTypeDetailed>> {
+	return requestApiPatch({
+		config,
+		path: "projects/:projectIdOrKey/issueTypes/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Issue Type 種別情報の更新
+ *
+ * Updates information about Issue Type.
+ */
+export function deleteIssueType(
+	config: BacklogConfig,
+	params: DeleteIssueTypeParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueTypeDetailed>> {
+	return requestApiDelete({
+		config,
+		path: "projects/:projectIdOrKey/issueTypes/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Category List カテゴリー一覧の取得
+ *
+ * Returns list of Categories in the project.
+ */
+export function getCategoryList(
+	config: BacklogConfig,
+	params: GetCategoryListParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Category[]>> {
+	return requestApiGet({
+		config,
+		path: "projects/:projectIdOrKey/categories",
+		params,
+		context,
+	});
+}
+
+/**
+ * Add Category カテゴリーの追加
+ *
+ * Adds new Category to the project.
+ */
+export function addCategory(
+	config: BacklogConfig,
+	params: AddCategoryParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Category>> {
+	return requestApiPost({
+		config,
+		path: "projects/:projectIdOrKey/categories",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Category 種別情報の更新
+ *
+ * Updates information about Category.
+ */
+export function updateCategory(
+	config: BacklogConfig,
+	params: UpdateCategoryParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Category>> {
+	return requestApiPatch({
+		config,
+		path: "projects/:projectIdOrKey/categories/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Category 種別情報の更新
+ *
+ * Updates information about Category.
+ */
+export function deleteCategory(
+	config: BacklogConfig,
+	params: DeleteCategoryParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Category>> {
+	return requestApiDelete({
+		config,
+		path: "projects/:projectIdOrKey/categories/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Version/Milestone List バージョン(マイルストーン)一覧の取得
+ *
+ * Returns list of Versions/Milestones in the project.
+ */
+export function getVersionMilestoneList(
+	config: BacklogConfig,
+	params: GetVersionMilestoneListParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Version[]>> {
+	return requestApiGet({
+		config,
+		path: "projects/:projectIdOrKey/versions",
+		params,
+		context,
+	});
+}
+
+/**
+ * Add Version/Milestone バージョン(マイルストーン)の追加
+ *
+ * Adds new Version/Milestone to the project.
+ */
+export function addVersionMilestone(
+	config: BacklogConfig,
+	params: AddVersionMilestoneParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Version>> {
+	return requestApiPost({
+		config,
+		path: "projects/:projectIdOrKey/versions",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Version/Milestone バージョン(マイルストーン)情報の更新
+ *
+ * Updates information about Version/Milestone.
+ */
+export function updateVersionMilestone(
+	config: BacklogConfig,
+	params: UpdateVersionMilestoneParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Version>> {
+	return requestApiPatch({
+		config,
+		path: "projects/:projectIdOrKey/versions/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Delete Version バージョン(マイルストーン)の削除
+ *
+ * Deletes Version.
+ */
+export function deleteVersion(
+	config: BacklogConfig,
+	params: DeleteVersionParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Version>> {
+	return requestApiDelete({
+		config,
+		path: "projects/:projectIdOrKey/versions/:id",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get List of Shared Files 共有ファイル一覧の取得
+ *
+ * Gets list of Shared Files.
+ */
+export function getListOfSharedFiles(
+	config: BacklogConfig,
+	params: GetListOfSharedFilesParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<SharedFile[]>> {
+	return requestApiGet({
+		config,
+		path: "projects/:projectIdOrKey/files/metadata/:path",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get File 共有ファイルのダウンロード
+ *
+ * Downloads the file.
+ */
+export function getFile(
+	config: BacklogConfig,
+	params: GetFileParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<BacklogResponseFile>> {
+	return requestApiGetFile({
+		config,
+		path: "projects/:projectIdOrKey/files/:sharedFileId",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Project Disk Usage プロジェクトの容量使用状況の取得
+ *
+ * Returns information about project disk usage.
+ */
+export function getProjectDiskUsage(
+	config: BacklogConfig,
+	params: GetProjectDiskUsageParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<ProjectDiskUsage>> {
+	return requestApiGet({
+		config,
+		path: "projects/:projectIdOrKey/diskUsage",
 		params,
 		context,
 	});

@@ -29,7 +29,7 @@ export interface Licence {
 	readonly postIssueByMail: boolean;
 	readonly nulabAccount: boolean;
 	readonly attribute: boolean;
-	readonly attributeLimit: 0;
+	readonly attributeLimit: number;
 	readonly startedOn: DateTimeTzString;
 	readonly limitDate: DateTimeTzString;
 	readonly active: boolean;

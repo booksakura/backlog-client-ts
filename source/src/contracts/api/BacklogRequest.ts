@@ -1,7 +1,7 @@
-import type { BacklogApiContext } from "../../contracts/api/BacklogApiContext";
-import type { BacklogHttpResponse } from "./BacklogHttpResponse";
+import type { BacklogApiContext } from "../api/BacklogApiContext";
 import type { BacklogRequestBody } from "./BacklogRequestOption";
 import type { BacklogResponse } from "./BacklogResponse";
+import type { BacklogResponseFile } from "./BacklogResponseFile";
 
 export interface BacklogRequest {
 	get<T extends object>(
@@ -13,7 +13,7 @@ export interface BacklogRequest {
 	getFile(
 		path: string,
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<BacklogHttpResponse>>;
+	): Promise<BacklogResponse<BacklogResponseFile>>;
 
 	post<T extends object>(
 		path: string,

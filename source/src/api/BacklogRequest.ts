@@ -8,6 +8,7 @@ import type {
 } from "../contracts/api/BacklogRequestOption";
 import type { BacklogRequestResolver } from "../contracts/api/BacklogRequestResolver";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogHttpFetcher } from "../contracts/utils/BacklogHttpFetcher";
 import {
 	BacklogApiAuthenticationError,
@@ -23,6 +24,7 @@ import {
 } from "../error/BacklogApiError";
 import { cloneHeader, resolveBacklogContainer } from "../utils/BacklogUtil";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
+import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
 
 export class BacklogRequest implements BacklogRequestContract {
 	private request_resolver: BacklogRequestResolver;
@@ -77,17 +79,21 @@ export class BacklogRequest implements BacklogRequestContract {
 	async getFile(
 		path: string,
 		context?: BacklogApiContext,
-	): Promise<BacklogResponse<BacklogHttpResponse>> {
+	): Promise<BacklogResponse<BacklogResponseFile>> {
 		const { response, url, options } = await this.request({
 			method: "GET",
 			path,
 			context,
 		});
 
+		const f = new BacklogResponseFileImpl({
+			response: response,
+		});
+
 		return new BacklogResponseImpl({
 			request: { url, options },
 			response,
-			data: response,
+			data: f,
 		});
 	}
 

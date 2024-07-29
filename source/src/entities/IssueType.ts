@@ -1,5 +1,5 @@
 export interface IssueType {
-	readonly id: 2;
+	readonly id: number;
 	readonly projectId: number;
 	readonly name: string;
 	readonly color: string;

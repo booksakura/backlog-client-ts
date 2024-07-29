@@ -3,6 +3,7 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequestBody } from "../contracts/api/BacklogRequestOption";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import {
 	createURLSearchParams,
 	joinUrlPath,
@@ -27,10 +28,8 @@ export function replaceUrlPath<T extends object>(
 		if (params) {
 			if (key in params) {
 				const val = (params[key] || "").toString();
-				if (val !== "") {
-					exclude.push(String(key));
-					return encodeURIComponent(val);
-				}
+				exclude.push(String(key));
+				return encodeURIComponent(val);
 			}
 		}
 		throw new Error(`Param ${String(key)} not found: ${path}`);
@@ -82,7 +81,7 @@ export function requestApiGetFile<T extends object>(options: {
 	path: string;
 	params?: T;
 	context?: BacklogApiContext;
-}): Promise<BacklogResponse<BacklogHttpResponse>> {
+}): Promise<BacklogResponse<BacklogResponseFile>> {
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});

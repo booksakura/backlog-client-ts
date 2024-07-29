@@ -1,7 +1,7 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
-import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
@@ -58,7 +58,7 @@ export function getRecentUpdates(
 export function getSpaceLogo(
 	config: BacklogConfig,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<BacklogHttpResponse>> {
+): Promise<BacklogResponse<BacklogResponseFile>> {
 	return requestApiGetFile({
 		config,
 		path: "space/image",
