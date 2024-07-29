@@ -4,7 +4,25 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import { getActivity } from "../endpoints/BacklogActivityApi";
-import { addIssue, getIssue, getIssueList } from "../endpoints/BacklogIssueApi";
+import {
+	addIssue,
+	addIssueComment,
+	addIssuecommentNotification,
+	countIssue,
+	countIssueComment,
+	deleteIssue,
+	deleteIssueAttachment,
+	deleteIssueComment,
+	getIssue,
+	getIssueAttachment,
+	getIssueComment,
+	getIssueCommentList,
+	getIssueList,
+	getListOfIssueAttachments,
+	getListOfIssueCommentNotifications,
+	updateIssue,
+	updateIssueComment,
+} from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
 import {
 	addCategory,
@@ -75,8 +93,10 @@ import {
 	updateWebhook,
 } from "../endpoints/BacklogWebhookApi";
 import type { AddCategoryParams } from "../endpoints/params/AddCategoryParams";
+import type { AddIssueCommentParams } from "../endpoints/params/AddIssueCommentParams";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
 import type { AddIssueTypeParams } from "../endpoints/params/AddIssueTypeParams";
+import type { AddIssuecommentNotificationParams } from "../endpoints/params/AddIssuecommentNotificationParams";
 import type { AddProjectAdministratorParams } from "../endpoints/params/AddProjectAdministratorParams";
 import type { AddProjectParams } from "../endpoints/params/AddProjectParams";
 import type { AddProjectUserParams } from "../endpoints/params/AddProjectUserParams";
@@ -85,8 +105,13 @@ import type { AddRecentlyViewedWikiParams } from "../endpoints/params/AddRecentl
 import type { AddStatusParams } from "../endpoints/params/AddStatusParams";
 import type { AddVersionMilestoneParams } from "../endpoints/params/AddVersionMilestoneParams";
 import type { AddWebhookParams } from "../endpoints/params/AddWebhookParams";
+import type { CountIssueCommentParams } from "../endpoints/params/CountIssueCommentParams";
+import type { CountIssueParams } from "../endpoints/params/CountIssueParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
 import type { DeleteCategoryParams } from "../endpoints/params/DeleteCategoryParams";
+import type { DeleteIssueAttachmentParams } from "../endpoints/params/DeleteIssueAttachmentParams";
+import type { DeleteIssueCommentParams } from "../endpoints/params/DeleteIssueCommentParams";
+import type { DeleteIssueParams } from "../endpoints/params/DeleteIssueParams";
 import type { DeleteIssueTypeParams } from "../endpoints/params/DeleteIssueTypeParams";
 import type { DeleteProjectAdministratorParams } from "../endpoints/params/DeleteProjectAdministratorParams";
 import type { DeleteProjectParams } from "../endpoints/params/DeleteProjectParams";
@@ -95,9 +120,15 @@ import type { DeleteStatusParams } from "../endpoints/params/DeleteStatusParams"
 import type { DeleteVersionParams } from "../endpoints/params/DeleteVersionParams";
 import type { DeleteWebhookParams } from "../endpoints/params/DeleteWebhookParams";
 import type { GetCategoryListParams } from "../endpoints/params/GetCategoryListParams";
+import type { GetIssueCommentListParams } from "../endpoints/params/GetCommentListParams";
 import type { GetFileParams } from "../endpoints/params/GetFileParams";
+import type { GetIssueAttachmentParams } from "../endpoints/params/GetIssueAttachmentParams";
+import type { GetIssueCommentParams } from "../endpoints/params/GetIssueCommentParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
+import type { GetIssueParams } from "../endpoints/params/GetIssueParams";
 import type { GetIssueTypeListParams } from "../endpoints/params/GetIssueTypeListParams";
+import type { GetListOfIssueAttachmentsParams } from "../endpoints/params/GetListOfIssueAttachmentsParams";
+import type { GetListOfIssueCommentNotificationsParams } from "../endpoints/params/GetListOfIssueCommentNotificationsParams";
 import type { GetListOfProjectAdministratorsParams } from "../endpoints/params/GetListOfProjectAdministratorsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfRecentlyViewedProjectsParams } from "../endpoints/params/GetListOfRecentlyViewedProjectsParams";
@@ -118,6 +149,8 @@ import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRece
 import type { GetVersionMilestoneListParams } from "../endpoints/params/GetVersionMilestoneListParams";
 import type { GetWebhookParams } from "../endpoints/params/GetWebhookParams";
 import type { UpdateCategoryParams } from "../endpoints/params/UpdateCategoryParams";
+import type { UpdateIssueCommentParams } from "../endpoints/params/UpdateIssueCommentParams";
+import type { UpdateIssueParams } from "../endpoints/params/UpdateIssueParams";
 import type { UpdateIssueTypeParams } from "../endpoints/params/UpdateIssueTypeParams";
 import type { UpdateOrderOfStatusParams } from "../endpoints/params/UpdateOrderOfStatusParams";
 import type { UpdateProjectParams } from "../endpoints/params/UpdateProjectParams";
@@ -129,6 +162,12 @@ import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Category } from "../entities/Category";
 import type { Issue } from "../entities/Issue";
+import type { IssueAttachmentFile } from "../entities/IssueAttachmentFile";
+import type { IssueComment } from "../entities/IssueComment";
+import type { IssueCommentChangeLog } from "../entities/IssueCommentChangeLog";
+import type { IssueCommentCount } from "../entities/IssueCommentCount";
+import type { IssueCommentNotification } from "../entities/IssueCommentNotification";
+import type { IssueCount } from "../entities/IssueCount";
 import type { IssueStatus } from "../entities/IssueStatus";
 import type { IssueTypeDetailed } from "../entities/IssueTypeDetailed";
 import type { Priority } from "../entities/Priority";
@@ -553,6 +592,125 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		return this.currying(deleteWebhook)(params, context);
 	}
 
+	getIssueList(
+		params?: GetIssueListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue[]>> {
+		return this.currying(getIssueList)(params, context);
+	}
+
+	countIssue(
+		params: CountIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueCount>> {
+		return this.currying(countIssue)(params, context);
+	}
+
+	addIssue(
+		params: AddIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue>> {
+		return this.currying(addIssue)(params, context);
+	}
+
+	getIssue(
+		params: GetIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue>> {
+		return this.currying(getIssue)(params, context);
+	}
+
+	updateIssue(
+		params: UpdateIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue>> {
+		return this.currying(updateIssue)(params, context);
+	}
+
+	deleteIssue(
+		params: DeleteIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Issue>> {
+		return this.currying(deleteIssue)(params, context);
+	}
+
+	getIssueCommentList(
+		params: GetIssueCommentListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueComment[]>> {
+		return this.currying(getIssueCommentList)(params, context);
+	}
+
+	addIssueComment(
+		params: AddIssueCommentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueComment>> {
+		return this.currying(addIssueComment)(params, context);
+	}
+
+	countIssueComment(
+		params: CountIssueCommentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueCommentCount>> {
+		return this.currying(countIssueComment)(params, context);
+	}
+
+	getIssueComment(
+		params: GetIssueCommentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueComment>> {
+		return this.currying(getIssueComment)(params, context);
+	}
+
+	deleteIssueComment(
+		params: DeleteIssueCommentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueComment>> {
+		return this.currying(deleteIssueComment)(params, context);
+	}
+
+	updateIssueComment(
+		params: UpdateIssueCommentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueComment>> {
+		return this.currying(updateIssueComment)(params, context);
+	}
+
+	getListOfIssueCommentNotifications(
+		params: GetListOfIssueCommentNotificationsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueCommentNotification[]>> {
+		return this.currying(getListOfIssueCommentNotifications)(params, context);
+	}
+
+	addIssuecommentNotification(
+		params: AddIssuecommentNotificationParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueComment>> {
+		return this.currying(addIssuecommentNotification)(params, context);
+	}
+
+	getListOfIssueAttachments(
+		params: GetListOfIssueAttachmentsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueAttachmentFile[]>> {
+		return this.currying(getListOfIssueAttachments)(params, context);
+	}
+
+	getIssueAttachment(
+		params: GetIssueAttachmentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogResponseFile>> {
+		return this.currying(getIssueAttachment)(params, context);
+	}
+
+	deleteIssueAttachment(
+		params: DeleteIssueAttachmentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<IssueAttachmentFile>> {
+		return this.currying(deleteIssueAttachment)(params, context);
+	}
+
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
 		return this.currying(getLicence)(context);
 	}
@@ -568,29 +726,6 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<BacklogResponseFile>> {
 		return this.currying(getUserIcon)(params, context);
-	}
-
-	getIssueList(
-		params?: GetIssueListParams,
-		context?: BacklogApiContext,
-	): Promise<BacklogResponse<Issue[]>> {
-		return this.currying(getIssueList)(params, context);
-	}
-
-	getIssue(
-		params: {
-			issueIdOrKey: string | number;
-		},
-		context?: BacklogApiContext,
-	): Promise<BacklogResponse<Issue>> {
-		return this.currying(getIssue)(params, context);
-	}
-
-	addIssue(
-		params: AddIssueParams,
-		context?: BacklogApiContext,
-	): Promise<BacklogResponse<Issue>> {
-		return this.currying(addIssue)(params, context);
 	}
 
 	getListOfTeams(

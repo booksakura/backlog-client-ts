@@ -1,10 +1,38 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Issue } from "../entities/Issue";
-import { requestApiGet, requestApiPost } from "./BacklogApiEndpoint";
+import type { IssueAttachmentFile } from "../entities/IssueAttachmentFile";
+import type { IssueComment } from "../entities/IssueComment";
+import type { IssueCommentChangeLog } from "../entities/IssueCommentChangeLog";
+import type { IssueCommentCount } from "../entities/IssueCommentCount";
+import type { IssueCommentNotification } from "../entities/IssueCommentNotification";
+import type { IssueCount } from "../entities/IssueCount";
+import {
+	requestApiDelete,
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPatch,
+	requestApiPost,
+} from "./BacklogApiEndpoint";
+import type { AddIssueCommentParams } from "./params/AddIssueCommentParams";
 import type { AddIssueParams } from "./params/AddIssueParams";
+import type { AddIssuecommentNotificationParams } from "./params/AddIssuecommentNotificationParams";
+import type { CountIssueCommentParams } from "./params/CountIssueCommentParams";
+import type { CountIssueParams } from "./params/CountIssueParams";
+import type { DeleteIssueAttachmentParams } from "./params/DeleteIssueAttachmentParams";
+import type { DeleteIssueCommentParams } from "./params/DeleteIssueCommentParams";
+import type { DeleteIssueParams } from "./params/DeleteIssueParams";
+import type { GetIssueCommentListParams } from "./params/GetCommentListParams";
+import type { GetIssueAttachmentParams } from "./params/GetIssueAttachmentParams";
+import type { GetIssueCommentParams } from "./params/GetIssueCommentParams";
 import type { GetIssueListParams } from "./params/GetIssueListParams";
+import type { GetIssueParams } from "./params/GetIssueParams";
+import type { GetListOfIssueAttachmentsParams } from "./params/GetListOfIssueAttachmentsParams";
+import type { GetListOfIssueCommentNotificationsParams } from "./params/GetListOfIssueCommentNotificationsParams";
+import type { UpdateIssueCommentParams } from "./params/UpdateIssueCommentParams";
+import type { UpdateIssueParams } from "./params/UpdateIssueParams";
 
 /**
  * Get Issue List 課題一覧の取得
@@ -25,22 +53,20 @@ export function getIssueList(
 }
 
 /**
- * Get Issue List 課題情報の取得
+ * Count Issue 課題数の取得
  *
- * Returns information about issue.
+ * Returns number of issues.
  */
-export function getIssue(
+export function countIssue(
 	config: BacklogConfig,
-	params: {
-		issueIdOrKey: string | number;
-	},
+	params: CountIssueParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<Issue>> {
+): Promise<BacklogResponse<IssueCount>> {
 	return requestApiGet({
 		config,
-		path: "issues/:issueIdOrKey",
+		path: "issues/count",
 		params,
-		context,
+		context: context,
 	});
 }
 
@@ -57,6 +83,262 @@ export function addIssue(
 	return requestApiPost({
 		config,
 		path: "issues",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Issue 課題情報の取得
+ *
+ * Returns information about issue.
+ */
+export function getIssue(
+	config: BacklogConfig,
+	params: GetIssueParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Issue>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update Issue 課題の情報を更新します。
+ *
+ * Updates information about issue.
+ */
+export function updateIssue(
+	config: BacklogConfig,
+	params: UpdateIssueParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Issue>> {
+	return requestApiPatch({
+		config,
+		path: "issues/:issueIdOrKey",
+		params,
+		context,
+	});
+}
+
+/**
+ * Delete Issue 課題の削除
+ *
+ * Deletes issue.
+ */
+export function deleteIssue(
+	config: BacklogConfig,
+	params: DeleteIssueParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<Issue>> {
+	return requestApiDelete({
+		config,
+		path: "issues/:issueIdOrKey",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Comment List 課題コメントの取得
+ *
+ * Returns list of comments in issue.
+ */
+export function getIssueCommentList(
+	config: BacklogConfig,
+	params?: GetIssueCommentListParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueComment[]>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey/comments",
+		params,
+		context,
+	});
+}
+
+/**
+ * Add Comment 課題コメントの追加
+ *
+ * Adds a comment to the issue.
+ */
+export function addIssueComment(
+	config: BacklogConfig,
+	params?: AddIssueCommentParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueComment>> {
+	return requestApiPost({
+		config,
+		path: "issues/:issueIdOrKey/comments",
+		params,
+		context,
+	});
+}
+
+/**
+ * Count Comment 課題コメント数の取得
+ *
+ * Returns number of comments in issue.
+ */
+export function countIssueComment(
+	config: BacklogConfig,
+	params: CountIssueCommentParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueCommentCount>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey/comments/count",
+		params,
+		context: context,
+	});
+}
+
+/**
+ * Get Comment 課題コメントの取得
+ *
+ * Returns information about comment.
+ */
+export function getIssueComment(
+	config: BacklogConfig,
+	params?: GetIssueCommentParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueComment>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey/comments/:commentId",
+		params,
+		context,
+	});
+}
+
+/**
+ * Delete Comment 課題コメントの削除
+ *
+ * Delete comment.
+ *
+ * User can delete own comment.
+ */
+export function deleteIssueComment(
+	config: BacklogConfig,
+	params?: DeleteIssueCommentParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueComment>> {
+	return requestApiDelete({
+		config,
+		path: "issues/:issueIdOrKey/comments/:commentId",
+		params,
+		context,
+	});
+}
+
+/**
+ * Update comment 課題コメント情報の更新
+ *
+ * Updates content of comment.
+ *
+ * User can update own comment.
+ */
+export function updateIssueComment(
+	config: BacklogConfig,
+	params?: UpdateIssueCommentParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueComment>> {
+	return requestApiPatch({
+		config,
+		path: "issues/:issueIdOrKey/comments/:commentId",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get List of Comment Notifications 課題コメントのお知らせ一覧の取得
+ *
+ * Returns the list of comment notifications.
+ */
+export function getListOfIssueCommentNotifications(
+	config: BacklogConfig,
+	params?: GetListOfIssueCommentNotificationsParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueCommentNotification[]>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey/comments/:commentId/notifications",
+		params,
+		context,
+	});
+}
+
+/**
+ * Add Comment Notification 課題コメントにお知らせを追加
+ *
+ * Adds notifications to the comment. Only the user who added the comment can add notifications.
+ */
+export function addIssuecommentNotification(
+	config: BacklogConfig,
+	params?: AddIssuecommentNotificationParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueComment>> {
+	return requestApiPost({
+		config,
+		path: "issues/:issueIdOrKey/comments/:commentId/notifications",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get List of Issue Attachments 課題添付ファイル一覧の取得
+ *
+ * Returns the list of issue attachments.
+ */
+export function getListOfIssueAttachments(
+	config: BacklogConfig,
+	params?: GetListOfIssueAttachmentsParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueAttachmentFile[]>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey/attachments",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Issue Attachment 課題添付ファイルのダウンロード
+ *
+ * Downloads issue’s attachment file.
+ */
+export function getIssueAttachment(
+	config: BacklogConfig,
+	params?: GetIssueAttachmentParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<BacklogResponseFile>> {
+	return requestApiGetFile({
+		config,
+		path: "issues/:issueIdOrKey/attachments/:attachmentId",
+		params,
+		context,
+	});
+}
+
+/**
+ * Delete Issue Attachment 課題添付ファイルの削除
+ *
+ * Returns the list of issue attachments.
+ */
+export function deleteIssueAttachment(
+	config: BacklogConfig,
+	params?: DeleteIssueAttachmentParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<IssueAttachmentFile>> {
+	return requestApiDelete({
+		config,
+		path: "issues/:issueIdOrKey/attachments/:attachmentId",
 		params,
 		context,
 	});
