@@ -4,6 +4,7 @@ import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequestBody } from "../contracts/api/BacklogRequestOption";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
+import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import {
 	createURLSearchParams,
 	joinUrlPath,
@@ -119,6 +120,21 @@ export function requestApiPostData<U extends object>(options: {
 		[],
 	);
 	return request.post<U>(api_path, undefined, options.params, options.context);
+}
+
+export function requestApiPostNoContent<T extends object>(options: {
+	config: BacklogConfig;
+	path: string;
+	params?: T;
+	context?: BacklogApiContext;
+}): Promise<BacklogResponse<BacklogResponseNoContent>> {
+	const request = resolveBacklogContainer("BacklogRequest", {
+		config: options.config,
+	});
+	const exclude: string[] = [];
+	const api_path = createApiPath(options, exclude);
+	const param = createApiParam(options, exclude);
+	return request.postNoContent(api_path, undefined, param, options.context);
 }
 
 export function requestApiPut<T extends object, U extends object>(options: {

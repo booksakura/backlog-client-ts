@@ -1,0 +1,4 @@
+export interface GetWikiPageTagListParams {
+	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
+	projectIdOrKey: string;
+}

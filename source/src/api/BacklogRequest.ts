@@ -9,6 +9,7 @@ import type {
 import type { BacklogRequestResolver } from "../contracts/api/BacklogRequestResolver";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
+import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import type { BacklogHttpFetcher } from "../contracts/utils/BacklogHttpFetcher";
 import {
 	BacklogApiAuthenticationError,
@@ -25,6 +26,7 @@ import {
 import { cloneHeader, resolveBacklogContainer } from "../utils/BacklogUtil";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
+import { BacklogResponseNoContent as BacklogResponseNoContentImpl } from "./BacklogResponseNoContent";
 
 export class BacklogRequest implements BacklogRequestContract {
 	private request_resolver: BacklogRequestResolver;
@@ -117,6 +119,27 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options },
 			response,
 			data: t,
+		});
+	}
+
+	async postNoContent(
+		path: string,
+		query?: URLSearchParams,
+		body?: BacklogRequestBody,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogResponseNoContent>> {
+		const { response, url, options } = await this.request({
+			method: "POST",
+			path,
+			query,
+			body,
+			context,
+		});
+
+		return new BacklogResponseImpl({
+			request: { url, options },
+			response,
+			data: new BacklogResponseNoContentImpl({ response }),
 		});
 	}
 

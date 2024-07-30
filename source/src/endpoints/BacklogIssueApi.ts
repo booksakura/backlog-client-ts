@@ -9,6 +9,8 @@ import type { IssueCommentChangeLog } from "../entities/IssueCommentChangeLog";
 import type { IssueCommentCount } from "../entities/IssueCommentCount";
 import type { IssueCommentNotification } from "../entities/IssueCommentNotification";
 import type { IssueCount } from "../entities/IssueCount";
+import type { SharedFile } from "../entities/SharedFile";
+import type { User } from "../entities/User";
 import {
 	requestApiDelete,
 	requestApiGet,
@@ -29,8 +31,12 @@ import type { GetIssueAttachmentParams } from "./params/GetIssueAttachmentParams
 import type { GetIssueCommentParams } from "./params/GetIssueCommentParams";
 import type { GetIssueListParams } from "./params/GetIssueListParams";
 import type { GetIssueParams } from "./params/GetIssueParams";
+import type { GetIssueParticipantListParams } from "./params/GetIssueParticipantListParams";
 import type { GetListOfIssueAttachmentsParams } from "./params/GetListOfIssueAttachmentsParams";
 import type { GetListOfIssueCommentNotificationsParams } from "./params/GetListOfIssueCommentNotificationsParams";
+import type { GetListOfIssueLinkedSharedFilesParams } from "./params/GetListOfIssueLinkedSharedFilesParams";
+import type { LinkSharedFilesToIssueParams } from "./params/LinkSharedFilesToIssueParams";
+import type { RemoveLinkToSharedFileFromIssueParams } from "./params/RemoveLinkToSharedFileFromIssueParams";
 import type { UpdateIssueCommentParams } from "./params/UpdateIssueCommentParams";
 import type { UpdateIssueParams } from "./params/UpdateIssueParams";
 
@@ -339,6 +345,78 @@ export function deleteIssueAttachment(
 	return requestApiDelete({
 		config,
 		path: "issues/:issueIdOrKey/attachments/:attachmentId",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get Issue Participant List 課題共有ファイル一覧の取得
+ *
+ * Returns list of participants of an issue.
+ */
+export function getIssueParticipantList(
+	config: BacklogConfig,
+	params?: GetIssueParticipantListParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<User[]>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey/participants",
+		params,
+		context,
+	});
+}
+
+/**
+ * Get List of Linked Shared Files 課題の参加者一覧の取得
+ *
+ * Returns the list of linked Shared Files to issues.
+ */
+export function getListOfIssueLinkedSharedFiles(
+	config: BacklogConfig,
+	params?: GetListOfIssueLinkedSharedFilesParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<SharedFile[]>> {
+	return requestApiGet({
+		config,
+		path: "issues/:issueIdOrKey/sharedFiles",
+		params,
+		context,
+	});
+}
+
+/**
+ * Link Shared Files to Issue 課題に共有ファイルをリンク
+ *
+ * Links shared files to issue.
+ */
+export function linkSharedFilesToIssue(
+	config: BacklogConfig,
+	params?: LinkSharedFilesToIssueParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<SharedFile[]>> {
+	return requestApiPost({
+		config,
+		path: "issues/:issueIdOrKey/sharedFiles",
+		params,
+		context,
+	});
+}
+
+/**
+ * Remove Link to Shared File from Issue 課題に共有ファイルをリンク
+ *
+ * Removes link to shared file from issue.
+ */
+export function removeLinkToSharedFileFromIssue(
+	config: BacklogConfig,
+	params?: RemoveLinkToSharedFileFromIssueParams,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<SharedFile>> {
+	return requestApiDelete({
+		config,
+		path: "issues/:issueIdOrKey/sharedFiles/:id",
 		params,
 		context,
 	});

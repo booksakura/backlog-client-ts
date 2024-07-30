@@ -3,6 +3,7 @@ import type { BacklogApiClient as BacklogApiClientContract } from "../contracts/
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
+import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import { getActivity } from "../endpoints/BacklogActivityApi";
 import {
 	addIssue,
@@ -18,12 +19,22 @@ import {
 	getIssueComment,
 	getIssueCommentList,
 	getIssueList,
+	getIssueParticipantList,
 	getListOfIssueAttachments,
 	getListOfIssueCommentNotifications,
+	getListOfIssueLinkedSharedFiles,
+	linkSharedFilesToIssue,
+	removeLinkToSharedFileFromIssue,
 	updateIssue,
 	updateIssueComment,
 } from "../endpoints/BacklogIssueApi";
 import { getLicence } from "../endpoints/BacklogLicenseApi";
+import {
+	countNotification,
+	getNotification,
+	readNotification,
+	resetUnreadNotificationCount,
+} from "../endpoints/BacklogNotificationApi";
 import {
 	addCategory,
 	addIssueType,
@@ -70,6 +81,7 @@ import {
 	postAttachmentFile,
 	updateSpaceNotification,
 } from "../endpoints/BacklogSpaceApi";
+import { addStar } from "../endpoints/BacklogStarApi";
 import { getListOfTeams } from "../endpoints/BacklogTeamApi";
 import {
 	addRecentlyViewedIssue,
@@ -92,6 +104,24 @@ import {
 	getWebhook,
 	updateWebhook,
 } from "../endpoints/BacklogWebhookApi";
+import {
+	addWikiPage,
+	attachFileToWiki,
+	countWikiPage,
+	deleteWikiPage,
+	getListOfSharedFilesOnWiki,
+	getListOfWikiAttachments,
+	getWikiPage,
+	getWikiPageAttachment,
+	getWikiPageHistory,
+	getWikiPageList,
+	getWikiPageStar,
+	getWikiPageTagList,
+	linkSharedFilesToWiki,
+	removeLinkToSharedFileFromWiki,
+	removeWikiAttachment,
+	updateWikiPage,
+} from "../endpoints/BacklogWikiApi";
 import type { AddCategoryParams } from "../endpoints/params/AddCategoryParams";
 import type { AddIssueCommentParams } from "../endpoints/params/AddIssueCommentParams";
 import type { AddIssueParams } from "../endpoints/params/AddIssueParams";
@@ -102,12 +132,17 @@ import type { AddProjectParams } from "../endpoints/params/AddProjectParams";
 import type { AddProjectUserParams } from "../endpoints/params/AddProjectUserParams";
 import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecentlyViewedIssueParams";
 import type { AddRecentlyViewedWikiParams } from "../endpoints/params/AddRecentlyViewedWikiParams";
+import type { AddStarParams } from "../endpoints/params/AddStarParams";
 import type { AddStatusParams } from "../endpoints/params/AddStatusParams";
 import type { AddVersionMilestoneParams } from "../endpoints/params/AddVersionMilestoneParams";
 import type { AddWebhookParams } from "../endpoints/params/AddWebhookParams";
+import type { AddWikiPageParams } from "../endpoints/params/AddWikiPageParams";
+import type { AttachFileToWikiParams } from "../endpoints/params/AttachFileToWikiParams";
 import type { CountIssueCommentParams } from "../endpoints/params/CountIssueCommentParams";
 import type { CountIssueParams } from "../endpoints/params/CountIssueParams";
+import type { CountNotificationParams } from "../endpoints/params/CountNotificationParams";
 import type { CountUserReceivedStarsParams } from "../endpoints/params/CountUserReceivedStarsParams";
+import type { CountWikiPageParams } from "../endpoints/params/CountWikiPageParams";
 import type { DeleteCategoryParams } from "../endpoints/params/DeleteCategoryParams";
 import type { DeleteIssueAttachmentParams } from "../endpoints/params/DeleteIssueAttachmentParams";
 import type { DeleteIssueCommentParams } from "../endpoints/params/DeleteIssueCommentParams";
@@ -119,6 +154,7 @@ import type { DeleteProjectUserParams } from "../endpoints/params/DeleteProjectU
 import type { DeleteStatusParams } from "../endpoints/params/DeleteStatusParams";
 import type { DeleteVersionParams } from "../endpoints/params/DeleteVersionParams";
 import type { DeleteWebhookParams } from "../endpoints/params/DeleteWebhookParams";
+import type { DeleteWikiPageParams } from "../endpoints/params/DeleteWikiPageParams";
 import type { GetCategoryListParams } from "../endpoints/params/GetCategoryListParams";
 import type { GetIssueCommentListParams } from "../endpoints/params/GetCommentListParams";
 import type { GetFileParams } from "../endpoints/params/GetFileParams";
@@ -126,16 +162,21 @@ import type { GetIssueAttachmentParams } from "../endpoints/params/GetIssueAttac
 import type { GetIssueCommentParams } from "../endpoints/params/GetIssueCommentParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
 import type { GetIssueParams } from "../endpoints/params/GetIssueParams";
+import type { GetIssueParticipantListParams } from "../endpoints/params/GetIssueParticipantListParams";
 import type { GetIssueTypeListParams } from "../endpoints/params/GetIssueTypeListParams";
 import type { GetListOfIssueAttachmentsParams } from "../endpoints/params/GetListOfIssueAttachmentsParams";
 import type { GetListOfIssueCommentNotificationsParams } from "../endpoints/params/GetListOfIssueCommentNotificationsParams";
+import type { GetListOfIssueLinkedSharedFilesParams } from "../endpoints/params/GetListOfIssueLinkedSharedFilesParams";
 import type { GetListOfProjectAdministratorsParams } from "../endpoints/params/GetListOfProjectAdministratorsParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfRecentlyViewedProjectsParams } from "../endpoints/params/GetListOfRecentlyViewedProjectsParams";
 import type { GetListOfRecentlyViewedWikisParams } from "../endpoints/params/GetListOfRecentlyViewedWikisParams";
+import type { GetListOfSharedFilesOnWikiParams } from "../endpoints/params/GetListOfSharedFilesOnWikiParams";
 import type { GetListOfSharedFilesParams } from "../endpoints/params/GetListOfSharedFilesParams";
 import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsParams";
 import type { GetListOfWebhooksParams } from "../endpoints/params/GetListOfWebhooksParams";
+import type { GetListOfWikiAttachmentsParams } from "../endpoints/params/GetListOfWikiAttachmentsParams";
+import type { GetNotificationParams } from "../endpoints/params/GetNotificationParams";
 import type { GetProjectDiskUsageParams } from "../endpoints/params/GetProjectDiskUsageParams";
 import type { GetProjectIconParams } from "../endpoints/params/GetProjectIconParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
@@ -148,6 +189,18 @@ import type { GetStatusListOfProjectParams } from "../endpoints/params/GetStatus
 import type { GetUserRecentUpdatesParams } from "../endpoints/params/GetUserRecentUpdatesParams";
 import type { GetVersionMilestoneListParams } from "../endpoints/params/GetVersionMilestoneListParams";
 import type { GetWebhookParams } from "../endpoints/params/GetWebhookParams";
+import type { GetWikiPageAttachmentParams } from "../endpoints/params/GetWikiPageAttachmentParams";
+import type { GetWikiPageHistoryParams } from "../endpoints/params/GetWikiPageHistoryParams";
+import type { GetWikiPageListParams } from "../endpoints/params/GetWikiPageListParams";
+import type { GetWikiPageParams } from "../endpoints/params/GetWikiPageParams";
+import type { GetWikiPageStarParams } from "../endpoints/params/GetWikiPageStarParams";
+import type { GetWikiPageTagListParams } from "../endpoints/params/GetWikiPageTagListParams";
+import type { LinkSharedFilesToIssueParams } from "../endpoints/params/LinkSharedFilesToIssueParams";
+import type { LinkSharedFilesToWikiParams } from "../endpoints/params/LinkSharedFilesToWikiParams";
+import type { ReadNotificationParams } from "../endpoints/params/ReadNotificationParams";
+import type { RemoveLinkToSharedFileFromIssueParams } from "../endpoints/params/RemoveLinkToSharedFileFromIssueParams";
+import type { RemoveLinkToSharedFileFromWikiParams } from "../endpoints/params/RemoveLinkToSharedFileFromWikiParams";
+import type { RemoveWikiAttachmentParams } from "../endpoints/params/RemoveWikiAttachmentParams";
 import type { UpdateCategoryParams } from "../endpoints/params/UpdateCategoryParams";
 import type { UpdateIssueCommentParams } from "../endpoints/params/UpdateIssueCommentParams";
 import type { UpdateIssueParams } from "../endpoints/params/UpdateIssueParams";
@@ -158,18 +211,20 @@ import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSp
 import type { UpdateStatusParams } from "../endpoints/params/UpdateStatusParams";
 import type { UpdateVersionMilestoneParams } from "../endpoints/params/UpdateVersionMilestoneParams";
 import type { UpdateWebhookParams } from "../endpoints/params/UpdateWebhookParams";
+import type { UpdateWikiPageParams } from "../endpoints/params/UpdateWikiPageParams";
 import type { Activity } from "../entities/Activity";
 import type { AttachmentFile } from "../entities/AttachmentFile";
 import type { Category } from "../entities/Category";
 import type { Issue } from "../entities/Issue";
 import type { IssueAttachmentFile } from "../entities/IssueAttachmentFile";
 import type { IssueComment } from "../entities/IssueComment";
-import type { IssueCommentChangeLog } from "../entities/IssueCommentChangeLog";
 import type { IssueCommentCount } from "../entities/IssueCommentCount";
 import type { IssueCommentNotification } from "../entities/IssueCommentNotification";
 import type { IssueCount } from "../entities/IssueCount";
 import type { IssueStatus } from "../entities/IssueStatus";
 import type { IssueTypeDetailed } from "../entities/IssueTypeDetailed";
+import type { NotificationCount } from "../entities/NotificationCount";
+import type { NotificationUnreadCount } from "../entities/NotificationUnreadCount";
 import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
 import type { ProjectActivity } from "../entities/ProjectActivity";
@@ -189,8 +244,14 @@ import type { StarCount } from "../entities/StarCount";
 import type { Team } from "../entities/Team";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
+import type { UserNotification } from "../entities/UserNotification";
 import type { Version } from "../entities/Version";
 import type { Webhook } from "../entities/Webhook";
+import type { Wiki } from "../entities/Wiki";
+import type { WikiAttachmentFile } from "../entities/WikiAttachmentFile";
+import type { WikiCount } from "../entities/WikiCount";
+import type { WikiHistory } from "../entities/WikiHistory";
+import type { WikiTag } from "../entities/WikiTag";
 import type { TailType } from "../utils/TailType";
 
 export class BacklogApiClient implements BacklogApiClientContract {
@@ -214,6 +275,15 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<SpaceActivity[]>> {
 		return this.currying(getRecentUpdates)(params, context);
+	}
+
+	getActivity(
+		params: {
+			activityId: number;
+		},
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Activity>> {
+		return this.currying(getActivity)(params, context);
 	}
 
 	getSpaceNotification(
@@ -256,6 +326,19 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<User>> {
 		return this.currying(getUser)(params, context);
+	}
+
+	getOwnUser(context?: BacklogApiContext): Promise<BacklogResponse<User>> {
+		return this.currying(getOwnUser)(context);
+	}
+
+	getUserIcon(
+		params: {
+			userId: number;
+		},
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogResponseFile>> {
+		return this.currying(getUserIcon)(params, context);
 	}
 
 	getUserRecentUpdates(
@@ -711,21 +794,182 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		return this.currying(deleteIssueAttachment)(params, context);
 	}
 
-	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
-		return this.currying(getLicence)(context);
+	getIssueParticipantList(
+		params: GetIssueParticipantListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<User[]>> {
+		return this.currying(getIssueParticipantList)(params, context);
 	}
 
-	getOwnUser(context?: BacklogApiContext): Promise<BacklogResponse<User>> {
-		return this.currying(getOwnUser)(context);
+	getListOfIssueLinkedSharedFiles(
+		params: GetListOfIssueLinkedSharedFilesParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SharedFile[]>> {
+		return this.currying(getListOfIssueLinkedSharedFiles)(params, context);
 	}
 
-	getUserIcon(
-		params: {
-			userId: number;
-		},
+	linkSharedFilesToIssue(
+		params: LinkSharedFilesToIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SharedFile[]>> {
+		return this.currying(linkSharedFilesToIssue)(params, context);
+	}
+
+	removeLinkToSharedFileFromIssue(
+		params: RemoveLinkToSharedFileFromIssueParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SharedFile>> {
+		return this.currying(removeLinkToSharedFileFromIssue)(params, context);
+	}
+
+	getWikiPageList(
+		params: GetWikiPageListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Wiki[]>> {
+		return this.currying(getWikiPageList)(params, context);
+	}
+
+	countWikiPage(
+		params: CountWikiPageParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<WikiCount>> {
+		return this.currying(countWikiPage)(params, context);
+	}
+
+	getWikiPageTagList(
+		params: GetWikiPageTagListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<WikiTag[]>> {
+		return this.currying(getWikiPageTagList)(params, context);
+	}
+
+	addWikiPage(
+		params: AddWikiPageParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Wiki>> {
+		return this.currying(addWikiPage)(params, context);
+	}
+
+	getWikiPage(
+		params: GetWikiPageParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Wiki>> {
+		return this.currying(getWikiPage)(params, context);
+	}
+
+	updateWikiPage(
+		params: UpdateWikiPageParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Wiki>> {
+		return this.currying(updateWikiPage)(params, context);
+	}
+
+	deleteWikiPage(
+		params: DeleteWikiPageParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Wiki>> {
+		return this.currying(deleteWikiPage)(params, context);
+	}
+
+	getListOfWikiAttachments(
+		params: GetListOfWikiAttachmentsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<WikiAttachmentFile[]>> {
+		return this.currying(getListOfWikiAttachments)(params, context);
+	}
+
+	attachFileToWiki(
+		params: AttachFileToWikiParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<WikiAttachmentFile[]>> {
+		return this.currying(attachFileToWiki)(params, context);
+	}
+
+	getWikiPageAttachment(
+		params: GetWikiPageAttachmentParams,
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<BacklogResponseFile>> {
-		return this.currying(getUserIcon)(params, context);
+		return this.currying(getWikiPageAttachment)(params, context);
+	}
+
+	removeWikiAttachment(
+		params: RemoveWikiAttachmentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<WikiAttachmentFile>> {
+		return this.currying(removeWikiAttachment)(params, context);
+	}
+
+	getListOfSharedFilesOnWiki(
+		params: GetListOfSharedFilesOnWikiParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SharedFile[]>> {
+		return this.currying(getListOfSharedFilesOnWiki)(params, context);
+	}
+
+	linkSharedFilesToWiki(
+		params: LinkSharedFilesToWikiParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SharedFile[]>> {
+		return this.currying(linkSharedFilesToWiki)(params, context);
+	}
+
+	removeLinkToSharedFileFromWiki(
+		params: RemoveLinkToSharedFileFromWikiParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<SharedFile>> {
+		return this.currying(removeLinkToSharedFileFromWiki)(params, context);
+	}
+
+	getWikiPageHistory(
+		params: GetWikiPageHistoryParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<WikiHistory[]>> {
+		return this.currying(getWikiPageHistory)(params, context);
+	}
+
+	getWikiPageStar(
+		params: GetWikiPageStarParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Star[]>> {
+		return this.currying(getWikiPageStar)(params, context);
+	}
+
+	addStar(
+		params: AddStarParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogResponseNoContent>> {
+		return this.currying(addStar)(params, context);
+	}
+
+	getNotification(
+		params: GetNotificationParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<UserNotification[]>> {
+		return this.currying(getNotification)(params, context);
+	}
+
+	countNotification(
+		params: CountNotificationParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<NotificationCount>> {
+		return this.currying(countNotification)(params, context);
+	}
+
+	resetUnreadNotificationCount(
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<NotificationUnreadCount>> {
+		return this.currying(resetUnreadNotificationCount)(context);
+	}
+
+	readNotification(
+		params: ReadNotificationParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogResponseNoContent>> {
+		return this.currying(readNotification)(params, context);
+	}
+
+	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
+		return this.currying(getLicence)(context);
 	}
 
 	getListOfTeams(
@@ -733,15 +977,6 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<Team>> {
 		return this.currying(getListOfTeams)(params, context);
-	}
-
-	getActivity(
-		params: {
-			activityId: number;
-		},
-		context?: BacklogApiContext,
-	): Promise<BacklogResponse<Activity>> {
-		return this.currying(getActivity)(params, context);
 	}
 
 	private currying<
