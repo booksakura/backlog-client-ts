@@ -73,6 +73,22 @@ import {
 } from "../endpoints/BacklogProjectApi";
 import { getProjectUserList } from "../endpoints/BacklogProjectApi";
 import {
+	addPullRequest,
+	addPullRequestComment,
+	deletePullRequestAttachments,
+	downloadPullRequestAttachment,
+	getGitRepository,
+	getListOfGitRepositories,
+	getListOfPullRequestAttachment,
+	getNumberOfPullRequestComments,
+	getNumberOfPullRequests,
+	getPullRequest,
+	getPullRequestComment,
+	getPullRequestList,
+	updatePullRequest,
+	updatePullRequestCommentInformation,
+} from "../endpoints/BacklogRepositoryApi";
+import {
 	getRecentUpdates,
 	getSpace,
 	getSpaceDiskUsage,
@@ -130,6 +146,8 @@ import type { AddIssuecommentNotificationParams } from "../endpoints/params/AddI
 import type { AddProjectAdministratorParams } from "../endpoints/params/AddProjectAdministratorParams";
 import type { AddProjectParams } from "../endpoints/params/AddProjectParams";
 import type { AddProjectUserParams } from "../endpoints/params/AddProjectUserParams";
+import type { AddPullRequestCommentParams } from "../endpoints/params/AddPullRequestCommentParams";
+import type { AddPullRequestParams } from "../endpoints/params/AddPullRequestParams";
 import type { AddRecentlyViewedIssueParams } from "../endpoints/params/AddRecentlyViewedIssueParams";
 import type { AddRecentlyViewedWikiParams } from "../endpoints/params/AddRecentlyViewedWikiParams";
 import type { AddStarParams } from "../endpoints/params/AddStarParams";
@@ -151,23 +169,28 @@ import type { DeleteIssueTypeParams } from "../endpoints/params/DeleteIssueTypeP
 import type { DeleteProjectAdministratorParams } from "../endpoints/params/DeleteProjectAdministratorParams";
 import type { DeleteProjectParams } from "../endpoints/params/DeleteProjectParams";
 import type { DeleteProjectUserParams } from "../endpoints/params/DeleteProjectUserParams";
+import type { DeletePullRequestAttachmentsParams } from "../endpoints/params/DeletePullRequestAttachmentsParams";
 import type { DeleteStatusParams } from "../endpoints/params/DeleteStatusParams";
 import type { DeleteVersionParams } from "../endpoints/params/DeleteVersionParams";
 import type { DeleteWebhookParams } from "../endpoints/params/DeleteWebhookParams";
 import type { DeleteWikiPageParams } from "../endpoints/params/DeleteWikiPageParams";
+import type { DownloadPullRequestAttachmentParams } from "../endpoints/params/DownloadPullRequestAttachmentParams";
 import type { GetCategoryListParams } from "../endpoints/params/GetCategoryListParams";
 import type { GetIssueCommentListParams } from "../endpoints/params/GetCommentListParams";
 import type { GetFileParams } from "../endpoints/params/GetFileParams";
+import type { GetGitRepositoryParams } from "../endpoints/params/GetGitRepositoryParams";
 import type { GetIssueAttachmentParams } from "../endpoints/params/GetIssueAttachmentParams";
 import type { GetIssueCommentParams } from "../endpoints/params/GetIssueCommentParams";
 import type { GetIssueListParams } from "../endpoints/params/GetIssueListParams";
 import type { GetIssueParams } from "../endpoints/params/GetIssueParams";
 import type { GetIssueParticipantListParams } from "../endpoints/params/GetIssueParticipantListParams";
 import type { GetIssueTypeListParams } from "../endpoints/params/GetIssueTypeListParams";
+import type { GetListOfGitRepositoriesParams } from "../endpoints/params/GetListOfGitRepositoriesParams";
 import type { GetListOfIssueAttachmentsParams } from "../endpoints/params/GetListOfIssueAttachmentsParams";
 import type { GetListOfIssueCommentNotificationsParams } from "../endpoints/params/GetListOfIssueCommentNotificationsParams";
 import type { GetListOfIssueLinkedSharedFilesParams } from "../endpoints/params/GetListOfIssueLinkedSharedFilesParams";
 import type { GetListOfProjectAdministratorsParams } from "../endpoints/params/GetListOfProjectAdministratorsParams";
+import type { GetListOfPullRequestAttachmentParams } from "../endpoints/params/GetListOfPullRequestAttachmentParams";
 import type { GetListOfRecentlyViewedIssuesParams } from "../endpoints/params/GetListOfRecentlyViewedIssuesParams";
 import type { GetListOfRecentlyViewedProjectsParams } from "../endpoints/params/GetListOfRecentlyViewedProjectsParams";
 import type { GetListOfRecentlyViewedWikisParams } from "../endpoints/params/GetListOfRecentlyViewedWikisParams";
@@ -177,12 +200,17 @@ import type { GetListOfTeamsParams } from "../endpoints/params/GetListOfTeamsPar
 import type { GetListOfWebhooksParams } from "../endpoints/params/GetListOfWebhooksParams";
 import type { GetListOfWikiAttachmentsParams } from "../endpoints/params/GetListOfWikiAttachmentsParams";
 import type { GetNotificationParams } from "../endpoints/params/GetNotificationParams";
+import type { GetNumberOfPullRequestCommentsParams } from "../endpoints/params/GetNumberOfPullRequestCommentsParams";
+import type { GetNumberOfPullRequestsParams } from "../endpoints/params/GetNumberOfPullRequestsParams";
 import type { GetProjectDiskUsageParams } from "../endpoints/params/GetProjectDiskUsageParams";
 import type { GetProjectIconParams } from "../endpoints/params/GetProjectIconParams";
 import type { GetProjectListParams } from "../endpoints/params/GetProjectListParams";
 import type { GetProjectParams } from "../endpoints/params/GetProjectParams";
 import type { GetProjectRecentUpdatesParams } from "../endpoints/params/GetProjectRecentUpdatesParams";
 import type { GetProjectUserListParams } from "../endpoints/params/GetProjectUserListParams";
+import type { GetPullRequestCommentParams } from "../endpoints/params/GetPullRequestCommentParams";
+import type { GetPullRequestListParams } from "../endpoints/params/GetPullRequestListParams";
+import type { GetPullRequestParams } from "../endpoints/params/GetPullRequestParams";
 import type { GetReceivedStarListParams } from "../endpoints/params/GetReceivedStarListParams";
 import type { GetRecentUpdatesParams } from "../endpoints/params/GetRecentUpdatesParams";
 import type { GetStatusListOfProjectParams } from "../endpoints/params/GetStatusListOfProjectParams";
@@ -207,6 +235,8 @@ import type { UpdateIssueParams } from "../endpoints/params/UpdateIssueParams";
 import type { UpdateIssueTypeParams } from "../endpoints/params/UpdateIssueTypeParams";
 import type { UpdateOrderOfStatusParams } from "../endpoints/params/UpdateOrderOfStatusParams";
 import type { UpdateProjectParams } from "../endpoints/params/UpdateProjectParams";
+import type { UpdatePullRequestCommentInformationParams } from "../endpoints/params/UpdatePullRequestCommentInformationParams";
+import type { UpdatePullRequestParams } from "../endpoints/params/UpdatePullRequestParams";
 import type { UpdateSpaceNotificationParams } from "../endpoints/params/UpdateSpaceNotificationParams";
 import type { UpdateStatusParams } from "../endpoints/params/UpdateStatusParams";
 import type { UpdateVersionMilestoneParams } from "../endpoints/params/UpdateVersionMilestoneParams";
@@ -230,9 +260,15 @@ import type { Project } from "../entities/Project";
 import type { ProjectActivity } from "../entities/ProjectActivity";
 import type { ProjectDiskUsage } from "../entities/ProjectDiskUsage";
 import type { ProjectStatus } from "../entities/ProjectStatus";
+import type { PullRequest } from "../entities/PullRequest";
+import type { PullRequestAttachmentFile } from "../entities/PullRequestAttachmentFile";
+import type { PullRequestComment } from "../entities/PullRequestComment";
+import type { PullRequestCommentCount } from "../entities/PullRequestCommentCount";
+import type { PullRequestCount } from "../entities/PullRequestCount";
 import type { RecentlyViewedIssue } from "../entities/RecentlyViewedIssue";
 import type { RecentlyViewedProject } from "../entities/RecentlyViewedProject";
 import type { RecentlyViewedWiki } from "../entities/RecentlyViewedWiki";
+import type { Repository } from "../entities/Repository";
 import type { Resolution } from "../entities/Resolution";
 import type { SharedFile } from "../entities/SharedFile";
 import type { Space } from "../entities/Space";
@@ -966,6 +1002,104 @@ export class BacklogApiClient implements BacklogApiClientContract {
 		context?: BacklogApiContext,
 	): Promise<BacklogResponse<BacklogResponseNoContent>> {
 		return this.currying(readNotification)(params, context);
+	}
+
+	getListOfGitRepositories(
+		params: GetListOfGitRepositoriesParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Repository[]>> {
+		return this.currying(getListOfGitRepositories)(params, context);
+	}
+
+	getGitRepository(
+		params: GetGitRepositoryParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<Repository>> {
+		return this.currying(getGitRepository)(params, context);
+	}
+
+	getPullRequestList(
+		params: GetPullRequestListParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequest>> {
+		return this.currying(getPullRequestList)(params, context);
+	}
+
+	getNumberOfPullRequests(
+		params: GetNumberOfPullRequestsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequestCount>> {
+		return this.currying(getNumberOfPullRequests)(params, context);
+	}
+
+	addPullRequest(
+		params: AddPullRequestParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequest>> {
+		return this.currying(addPullRequest)(params, context);
+	}
+
+	getPullRequest(
+		params: GetPullRequestParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequest>> {
+		return this.currying(getPullRequest)(params, context);
+	}
+
+	updatePullRequest(
+		params: UpdatePullRequestParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequest>> {
+		return this.currying(updatePullRequest)(params, context);
+	}
+
+	getPullRequestComment(
+		params: GetPullRequestCommentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequestComment>> {
+		return this.currying(getPullRequestComment)(params, context);
+	}
+
+	addPullRequestComment(
+		params: AddPullRequestCommentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequestComment>> {
+		return this.currying(addPullRequestComment)(params, context);
+	}
+
+	getNumberOfPullRequestComments(
+		params: GetNumberOfPullRequestCommentsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequestCommentCount>> {
+		return this.currying(getNumberOfPullRequestComments)(params, context);
+	}
+
+	updatePullRequestCommentInformation(
+		params: UpdatePullRequestCommentInformationParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequestComment>> {
+		return this.currying(updatePullRequestCommentInformation)(params, context);
+	}
+
+	getListOfPullRequestAttachment(
+		params: GetListOfPullRequestAttachmentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequestAttachmentFile[]>> {
+		return this.currying(getListOfPullRequestAttachment)(params, context);
+	}
+
+	downloadPullRequestAttachment(
+		params: DownloadPullRequestAttachmentParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<BacklogResponseFile>> {
+		return this.currying(downloadPullRequestAttachment)(params, context);
+	}
+
+	deletePullRequestAttachments(
+		params: DeletePullRequestAttachmentsParams,
+		context?: BacklogApiContext,
+	): Promise<BacklogResponse<PullRequestAttachmentFile>> {
+		return this.currying(deletePullRequestAttachments)(params, context);
 	}
 
 	getLicence(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {
