@@ -8,7 +8,7 @@ export type IssueCommentChangeLog =
 	| IssueCommentChangeLogCommit;
 
 interface IssueCommentChangeLogString {
-	field:
+	readonly field:
 		| "description"
 		| "component"
 		| "version"
@@ -18,50 +18,50 @@ interface IssueCommentChangeLogString {
 		| "status"
 		| "assigner"
 		| "issueType";
-	newValue: string | null;
-	originalValue: string | null;
-	attachmentInfo: null;
-	attributeInfo: null;
-	notificationInfo: null;
+	readonly newValue: string | null;
+	readonly originalValue: string | null;
+	readonly attachmentInfo: null;
+	readonly attributeInfo: null;
+	readonly notificationInfo: null;
 }
 
 interface IssueCommentChangeLogDate {
-	field: "limitDate";
-	newValue: DateString | null;
-	originalValue: DateString | null;
-	attachmentInfo: null;
-	attributeInfo: null;
-	notificationInfo: null;
+	readonly field: "limitDate";
+	readonly newValue: DateString | null;
+	readonly originalValue: DateString | null;
+	readonly attachmentInfo: null;
+	readonly attributeInfo: null;
+	readonly notificationInfo: null;
 }
 
 interface IssueCommentChangeLogAttachment {
-	field: "attachment";
-	newValue: string | null;
-	originalValue: string | null;
-	attachmentInfo: {
-		id: number;
-		name: string;
+	readonly field: "attachment";
+	readonly newValue: string | null;
+	readonly originalValue: string | null;
+	readonly attachmentInfo: {
+		readonly id: number;
+		readonly name: string;
 	};
-	attributeInfo: null;
-	notificationInfo: null;
+	readonly attributeInfo: null;
+	readonly notificationInfo: null;
 }
 
 interface IssueCommentChangeLogNotification {
-	field: "notification";
-	newValue: null;
-	originalValue: null;
-	attachmentInfo: null;
-	attributeInfo: null;
-	notificationInfo: {
-		type: "issue.create";
+	readonly field: "notification";
+	readonly newValue: null;
+	readonly originalValue: null;
+	readonly attachmentInfo: null;
+	readonly attributeInfo: null;
+	readonly notificationInfo: {
+		readonly type: "issue.create";
 	};
 }
 
 interface IssueCommentChangeLogCommit {
-	field: "commit";
-	newValue: string;
-	originalValue: null;
-	attachmentInfo: null;
-	attributeInfo: null;
-	notificationInfo: null;
+	readonly field: "commit";
+	readonly newValue: string;
+	readonly originalValue: null;
+	readonly attachmentInfo: null;
+	readonly attributeInfo: null;
+	readonly notificationInfo: null;
 }

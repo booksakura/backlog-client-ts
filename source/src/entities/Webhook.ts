@@ -4,14 +4,14 @@ import type { URlString } from "../types/URlString";
 import type { User } from "./User";
 
 export interface Webhook {
-	id: number;
-	name: string;
-	description: string;
-	hookUrl: URlString;
-	allEvent: boolean;
-	activityTypeIds: ActivityTypeId[];
-	created: DateTimeTzString;
-	createdUser: User;
-	updated: DateTimeTzString;
-	updatedUser: User;
+	readonly id: number;
+	readonly name: string;
+	readonly description: string;
+	readonly hookUrl: URlString;
+	readonly allEvent: boolean;
+	readonly activityTypeIds: ActivityTypeId[];
+	readonly created: DateTimeTzString;
+	readonly createdUser: User;
+	readonly updated: DateTimeTzString;
+	readonly updatedUser: User;
 }

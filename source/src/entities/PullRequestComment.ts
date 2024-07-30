@@ -5,16 +5,16 @@ import type { Star } from "./Star";
 import type { User } from "./User";
 
 export interface PullRequestComment {
-	id: number;
-	oldBlobId: string | null;
-	newBlobId: string | null;
-	filePath: string | null;
-	position: number | null;
-	content: string;
-	changeLog: PullRequestCommentChangeLog[];
-	createdUser: User;
-	created: DateTimeTzString;
-	updated: DateTimeTzString;
-	stars: Star[];
-	notifications: PullRequestCommentNotification[];
+	readonly id: number;
+	readonly oldBlobId: string | null;
+	readonly newBlobId: string | null;
+	readonly filePath: string | null;
+	readonly position: number | null;
+	readonly content: string;
+	readonly changeLog: PullRequestCommentChangeLog[];
+	readonly createdUser: User;
+	readonly created: DateTimeTzString;
+	readonly updated: DateTimeTzString;
+	readonly stars: Star[];
+	readonly notifications: PullRequestCommentNotification[];
 }
