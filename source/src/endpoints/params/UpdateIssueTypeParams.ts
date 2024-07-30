@@ -2,7 +2,7 @@ import type { IssueTypeColor } from "../../types/IssueTypeColor";
 
 export interface UpdateIssueTypeParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 	/** Issue Type ID 種別のID */
 	id: number;
 	/** Status name 状態の名前 */

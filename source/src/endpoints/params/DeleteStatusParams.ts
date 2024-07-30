@@ -1,6 +1,6 @@
 export interface DeleteStatusParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 	/** Status ID 状態のID */
 	id: number;
 	/**

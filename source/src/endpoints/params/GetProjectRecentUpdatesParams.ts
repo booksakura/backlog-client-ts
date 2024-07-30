@@ -4,7 +4,7 @@ import type { PaginateCount } from "./PaginateCount";
 
 export interface GetProjectRecentUpdatesParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 	/** type(1-26)  */
 	activityTypeId?: ActivityTypeId[];
 	/** minimum ID 最小ID */

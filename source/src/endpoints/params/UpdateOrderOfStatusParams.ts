@@ -1,6 +1,6 @@
 export interface UpdateOrderOfStatusParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 
 	/**
 	 * Status ID List to order them. You have to send all status of project. It has following restrictions as below.

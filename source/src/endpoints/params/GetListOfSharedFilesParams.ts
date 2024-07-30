@@ -3,7 +3,7 @@ import type { PaginateCount } from "./PaginateCount";
 
 export interface GetListOfSharedFilesParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 	/** Directory path ディレクトリのパス */
 	path: string;
 	/** ”asc” or “desc” default=“desc” ”asc”または”desc” 指定が無い場合は”desc” */

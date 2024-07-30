@@ -2,7 +2,7 @@ import type { ProjectStatusColor } from "../../types/ProjectStatusColor";
 
 export interface UpdateStatusParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 	/** Status ID 状態のID */
 	id: number;
 	/** Status name 状態の名前 */

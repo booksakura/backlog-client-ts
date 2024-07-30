@@ -2,7 +2,7 @@ import type { DateString } from "../../types/DateString";
 
 export interface AddVersionMilestoneParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 	/** Version name バージョンの名前 */
 	name: string;
 	/** Version description バージョンの説明 */

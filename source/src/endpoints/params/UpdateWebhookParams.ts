@@ -7,7 +7,7 @@ export type UpdateWebhookParams =
 
 interface UpdateWebhookActivityEventParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey?: string;
+	projectIdOrKey?: string | number;
 	/** Webhook ID WebhookのID */
 	webhookId?: string;
 	/** Name 名前 */

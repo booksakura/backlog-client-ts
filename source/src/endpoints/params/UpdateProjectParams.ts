@@ -2,7 +2,7 @@ import type { TextFormattingRule } from "../../types/TextFormattingRule";
 
 export interface UpdateProjectParams {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
-	projectIdOrKey: string;
+	projectIdOrKey: string | number;
 	/** Project Name プロジェクト名 */
 	name?: string;
 	/** Project Key プロジェクトキー */
