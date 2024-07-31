@@ -1,6 +1,12 @@
+import {
+	requestApiDelete,
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPatch,
+	requestApiPost,
+} from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
-import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Category } from "../entities/Category";
@@ -15,13 +21,7 @@ import type { Resolution } from "../entities/Resolution";
 import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
 import type { Version } from "../entities/Version";
-import {
-	requestApiDelete,
-	requestApiGet,
-	requestApiGetFile,
-	requestApiPatch,
-	requestApiPost,
-} from "./BacklogApiEndpoint";
+import type { EmptyObject } from "../types/EmptyObject";
 import type { AddCategoryParams } from "./params/AddCategoryParams";
 import type { AddIssueTypeParams } from "./params/AddIssueTypeParams";
 import type { AddProjectAdministratorParams } from "./params/AddProjectAdministratorParams";
@@ -57,13 +57,28 @@ import type { UpdateStatusParams } from "./params/UpdateStatusParams";
 import type { UpdateVersionMilestoneParams } from "./params/UpdateVersionMilestoneParams";
 
 /**
+ * Get Status List 状態一覧の取得
+ *
+ * Returns list of statuses.
+ *
+ * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Status List of Project.
+ */
+export function getStatusList(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("not supported.");
+}
+
+/**
  * Get Status List of Project プロジェクトの状態一覧の取得
  *
  * Returns list of status in the project.
  */
 export function getStatusListOfProject(
 	config: BacklogConfig,
-	params?: GetStatusListOfProjectParams,
+	params: GetStatusListOfProjectParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<ProjectStatus[]>> {
 	return requestApiGet({
@@ -525,7 +540,7 @@ export function addCategory(
 }
 
 /**
- * Update Category 種別情報の更新
+ * Update Category カテゴリー情報の更新
  *
  * Updates information about Category.
  */
@@ -543,9 +558,9 @@ export function updateCategory(
 }
 
 /**
- * Update Category 種別情報の更新
+ * Delete Category カテゴリーの削除
  *
- * Updates information about Category.
+ * Deletes Category.
  */
 export function deleteCategory(
 	config: BacklogConfig,
@@ -630,6 +645,100 @@ export function deleteVersion(
 		params,
 		context,
 	});
+}
+
+/**
+ * Get Custom Field List カスタム属性一覧の取得
+ *
+ * Returns list of Custom Fields in the project.
+ *
+ */
+export function getCustomFieldList(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("Method not implemented.");
+}
+
+/**
+ * Add Custom Field カスタム属性の追加
+ *
+ * Adds new Custom Field to the project.
+ */
+export function addCustomField(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("Method not implemented.");
+}
+
+/**
+ * Update Custom Field カスタム属性の更新
+ *
+ * Updates Custom Field.
+ */
+export function updateCustomField(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("Method not implemented.");
+}
+
+/**
+ * Delete Custom Field カスタム属性の削除
+ *
+ * Deletes Custom Field.
+ */
+export function deleteCustomField(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("Method not implemented.");
+}
+
+/**
+ * Add List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の追加
+ *
+ * Adds new list item for list type custom field.
+ * Only administrator can call this API if the option “Add items in adding or editing issues” is disabled in settings.
+ * Calling API fails if specified custom field’s type is not a list.
+ */
+export function addListItemForListTypeCustomField(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("Method not implemented.");
+}
+
+/**
+ * Update List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の更新
+ *
+ * Updates list item for list type custom field. Calling API fails if specified custom field’s type is not a list.
+ */
+export function updateListItemForListTypeCustomField(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("Method not implemented.");
+}
+
+/**
+ * Delete List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の削除
+ *
+ * Deletes list item for list type custom field. Calling API fails if specified custom field’s type is not a list.
+ */
+export function deleteListItemForListTypeCustomField(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("Method not implemented.");
 }
 
 /**

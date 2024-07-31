@@ -1,3 +1,10 @@
+import {
+	requestApiDelete,
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPatch,
+	requestApiPost,
+} from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
@@ -9,13 +16,6 @@ import type { WikiAttachmentFile } from "../entities/WikiAttachmentFile";
 import type { WikiCount } from "../entities/WikiCount";
 import type { WikiHistory } from "../entities/WikiHistory";
 import type { WikiTag } from "../entities/WikiTag";
-import {
-	requestApiDelete,
-	requestApiGet,
-	requestApiGetFile,
-	requestApiPatch,
-	requestApiPost,
-} from "./BacklogApiEndpoint";
 import type { AddWikiPageParams } from "./params/AddWikiPageParams";
 import type { AttachFileToWikiParams } from "./params/AttachFileToWikiParams";
 import type { CountWikiPageParams } from "./params/CountWikiPageParams";
@@ -204,7 +204,7 @@ export function attachFileToWiki(
  */
 export function getWikiPageAttachment(
 	config: BacklogConfig,
-	params?: GetWikiPageAttachmentParams,
+	params: GetWikiPageAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
 	return requestApiGetFile({

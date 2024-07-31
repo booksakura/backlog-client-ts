@@ -1,6 +1,10 @@
+import {
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPost,
+} from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
-import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Issue } from "../entities/Issue";
@@ -11,11 +15,7 @@ import type { Star } from "../entities/Star";
 import type { StarCount } from "../entities/StarCount";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
-import {
-	requestApiGet,
-	requestApiGetFile,
-	requestApiPost,
-} from "./BacklogApiEndpoint";
+import type { EmptyObject } from "../types/EmptyObject";
 import type { AddRecentlyViewedIssueParams } from "./params/AddRecentlyViewedIssueParams";
 import type { AddRecentlyViewedWikiParams } from "./params/AddRecentlyViewedWikiParams";
 import type { CountUserReceivedStarsParams } from "./params/CountUserReceivedStarsParams";
@@ -23,6 +23,8 @@ import type { GetListOfRecentlyViewedIssuesParams } from "./params/GetListOfRece
 import type { GetListOfRecentlyViewedProjectsParams } from "./params/GetListOfRecentlyViewedProjectsParams";
 import type { GetListOfRecentlyViewedWikisParams } from "./params/GetListOfRecentlyViewedWikisParams";
 import type { GetReceivedStarListParams } from "./params/GetReceivedStarListParams";
+import type { GetUserIconParams } from "./params/GetUserIconParams";
+import type { GetUserParams } from "./params/GetUserParams";
 import type { GetUserRecentUpdatesParams } from "./params/GetUserRecentUpdatesParams";
 
 /**
@@ -48,9 +50,7 @@ export function getUserList(
  */
 export function getUser(
 	config: BacklogConfig,
-	params: {
-		userId: number;
-	},
+	params: GetUserParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User>> {
 	return requestApiGet({
@@ -59,6 +59,48 @@ export function getUser(
 		params,
 		context: context,
 	});
+}
+
+/**
+ * Add User ユーザーの追加
+ *
+ * Adds new user to the space. “Project Administrator” cannot add “Admin” user. You can’t use this API at new plan space.
+ *
+ */
+export function addUser(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("not supported.");
+}
+
+/**
+ * Update User ユーザーの更新
+ *
+ * Updates information about user. You can’t use this API at new plan space.
+ *
+ */
+export function updateUser(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("not supported.");
+}
+
+/**
+ * Delete User ユーザーの削除
+ *
+ * Deletes user from the space. You can’t use this API at new plan space.
+ *
+ */
+export function deleteUser(
+	config: BacklogConfig,
+	params: EmptyObject,
+	context?: BacklogApiContext,
+): Promise<BacklogResponse<EmptyObject>> {
+	throw new Error("not supported.");
 }
 
 /**
@@ -84,9 +126,7 @@ export function getOwnUser(
  */
 export function getUserIcon(
 	config: BacklogConfig,
-	params: {
-		userId: number;
-	},
+	params: GetUserIconParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
 	return requestApiGetFile({

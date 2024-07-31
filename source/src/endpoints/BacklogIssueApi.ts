@@ -1,3 +1,10 @@
+import {
+	requestApiDelete,
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPatch,
+	requestApiPost,
+} from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
@@ -5,19 +12,11 @@ import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Issue } from "../entities/Issue";
 import type { IssueAttachmentFile } from "../entities/IssueAttachmentFile";
 import type { IssueComment } from "../entities/IssueComment";
-import type { IssueCommentChangeLog } from "../entities/IssueCommentChangeLog";
 import type { IssueCommentCount } from "../entities/IssueCommentCount";
 import type { IssueCommentNotification } from "../entities/IssueCommentNotification";
 import type { IssueCount } from "../entities/IssueCount";
 import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
-import {
-	requestApiDelete,
-	requestApiGet,
-	requestApiGetFile,
-	requestApiPatch,
-	requestApiPost,
-} from "./BacklogApiEndpoint";
 import type { AddIssueCommentParams } from "./params/AddIssueCommentParams";
 import type { AddIssueParams } from "./params/AddIssueParams";
 import type { AddIssuecommentNotificationParams } from "./params/AddIssuecommentNotificationParams";
@@ -50,6 +49,7 @@ export function getIssueList(
 	params?: GetIssueListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue[]>> {
+
 	return requestApiGet({
 		config,
 		path: "issues",
@@ -65,9 +65,10 @@ export function getIssueList(
  */
 export function countIssue(
 	config: BacklogConfig,
-	params: CountIssueParams,
+	params?: CountIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueCount>> {
+
 	return requestApiGet({
 		config,
 		path: "issues/count",
@@ -83,9 +84,10 @@ export function countIssue(
  */
 export function addIssue(
 	config: BacklogConfig,
-	params?: AddIssueParams,
+	params: AddIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
+
 	return requestApiPost({
 		config,
 		path: "issues",
@@ -104,6 +106,7 @@ export function getIssue(
 	params: GetIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
+
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey",
@@ -122,6 +125,7 @@ export function updateIssue(
 	params: UpdateIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
+
 	return requestApiPatch({
 		config,
 		path: "issues/:issueIdOrKey",
@@ -140,6 +144,7 @@ export function deleteIssue(
 	params: DeleteIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
+
 	return requestApiDelete({
 		config,
 		path: "issues/:issueIdOrKey",
@@ -155,9 +160,10 @@ export function deleteIssue(
  */
 export function getIssueCommentList(
 	config: BacklogConfig,
-	params?: GetIssueCommentListParams,
+	params: GetIssueCommentListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment[]>> {
+
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/comments",
@@ -173,7 +179,7 @@ export function getIssueCommentList(
  */
 export function addIssueComment(
 	config: BacklogConfig,
-	params?: AddIssueCommentParams,
+	params: AddIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
 	return requestApiPost({
@@ -209,7 +215,7 @@ export function countIssueComment(
  */
 export function getIssueComment(
 	config: BacklogConfig,
-	params?: GetIssueCommentParams,
+	params: GetIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
 	return requestApiGet({
@@ -229,7 +235,7 @@ export function getIssueComment(
  */
 export function deleteIssueComment(
 	config: BacklogConfig,
-	params?: DeleteIssueCommentParams,
+	params: DeleteIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
 	return requestApiDelete({
@@ -249,7 +255,7 @@ export function deleteIssueComment(
  */
 export function updateIssueComment(
 	config: BacklogConfig,
-	params?: UpdateIssueCommentParams,
+	params: UpdateIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
 	return requestApiPatch({
@@ -267,7 +273,7 @@ export function updateIssueComment(
  */
 export function getListOfIssueCommentNotifications(
 	config: BacklogConfig,
-	params?: GetListOfIssueCommentNotificationsParams,
+	params: GetListOfIssueCommentNotificationsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueCommentNotification[]>> {
 	return requestApiGet({
@@ -285,7 +291,7 @@ export function getListOfIssueCommentNotifications(
  */
 export function addIssuecommentNotification(
 	config: BacklogConfig,
-	params?: AddIssuecommentNotificationParams,
+	params: AddIssuecommentNotificationParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
 	return requestApiPost({
@@ -303,7 +309,7 @@ export function addIssuecommentNotification(
  */
 export function getListOfIssueAttachments(
 	config: BacklogConfig,
-	params?: GetListOfIssueAttachmentsParams,
+	params: GetListOfIssueAttachmentsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueAttachmentFile[]>> {
 	return requestApiGet({
@@ -321,7 +327,7 @@ export function getListOfIssueAttachments(
  */
 export function getIssueAttachment(
 	config: BacklogConfig,
-	params?: GetIssueAttachmentParams,
+	params: GetIssueAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
 	return requestApiGetFile({
@@ -339,7 +345,7 @@ export function getIssueAttachment(
  */
 export function deleteIssueAttachment(
 	config: BacklogConfig,
-	params?: DeleteIssueAttachmentParams,
+	params: DeleteIssueAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueAttachmentFile>> {
 	return requestApiDelete({
@@ -357,7 +363,7 @@ export function deleteIssueAttachment(
  */
 export function getIssueParticipantList(
 	config: BacklogConfig,
-	params?: GetIssueParticipantListParams,
+	params: GetIssueParticipantListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User[]>> {
 	return requestApiGet({
@@ -375,7 +381,7 @@ export function getIssueParticipantList(
  */
 export function getListOfIssueLinkedSharedFiles(
 	config: BacklogConfig,
-	params?: GetListOfIssueLinkedSharedFilesParams,
+	params: GetListOfIssueLinkedSharedFilesParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile[]>> {
 	return requestApiGet({
@@ -393,7 +399,7 @@ export function getListOfIssueLinkedSharedFiles(
  */
 export function linkSharedFilesToIssue(
 	config: BacklogConfig,
-	params?: LinkSharedFilesToIssueParams,
+	params: LinkSharedFilesToIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile[]>> {
 	return requestApiPost({
@@ -411,7 +417,7 @@ export function linkSharedFilesToIssue(
  */
 export function removeLinkToSharedFileFromIssue(
 	config: BacklogConfig,
-	params?: RemoveLinkToSharedFileFromIssueParams,
+	params: RemoveLinkToSharedFileFromIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile>> {
 	return requestApiDelete({

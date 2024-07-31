@@ -1,4 +1,5 @@
-import { BacklogClassName, BindSignature } from "./BacklogService";
+import { BacklogAssertionError } from "../errors/BacklogAssertionError";
+import type { BacklogClassName, BindSignature } from "./BacklogService";
 import type {
 	BacklogDependenciesType,
 	Constructor,
@@ -137,9 +138,12 @@ export function cloneHeader(
 	return new Headers(headers);
 }
 
-export const resolveBacklogContainer: BindSignature = <T>(className: BacklogClassName, dependencies?: object,): T => {
+export const resolveBacklogContainer: BindSignature = <T>(
+	className: BacklogClassName,
+	dependencies?: object,
+): T => {
 	return resolve(className, dependencies);
-}
+};
 
 export function bindBacklogContainer(
 	className: BacklogClassName,
@@ -147,6 +151,12 @@ export function bindBacklogContainer(
 	dependencies?: BacklogDependenciesType,
 ): void {
 	bind(className, classRef, dependencies);
+}
+
+export function assert<T>(condition: T): asserts condition is NonNullable<T> {
+	if (!condition) {
+		throw new BacklogAssertionError();
+	}
 }
 
 // export function isBrowser(){

@@ -1,10 +1,10 @@
-export * from "./endpoints/index";
-export * from "./endpoints/params/index";
-export * from "./entities/index";
-export * from "./error/index";
-export * from "./types/index";
+export * as Endpoints from "./endpoints/indexnedted";
+export * as Entities from "./entities/index";
+export * as Errors from "./errors/index";
+export * as Types from "./types/index";
+export * as Contracts from "./contracts/index";
+export * as Utils from "./utils/index";
 
 export * from "./BacklogConfig";
-export * from "./api/BacklogApiClient";
-export * from "./contracts/api/BacklogApiContext";
-export * from "./utils/index";
+export * from "./BacklogApiClient";
+export * from "./endpoints/index";

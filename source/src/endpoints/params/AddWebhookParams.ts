@@ -2,10 +2,10 @@ import type { ActivityTypeId } from "../../types/ActivityTypeId";
 import type { URlString } from "../../types/URlString";
 
 export type AddWebhookParams =
-	| AddWebhookActivityEventParams
-	| AddWebhookAllEventParams;
+	| AddWebhookParamsActivityEvent
+	| AddWebhookParamsAllEvent;
 
-interface AddWebhookActivityEventParams {
+export interface AddWebhookParamsActivityEvent {
 	/** Project ID or Project Key プロジェクトのID または プロジェクトキー */
 	projectIdOrKey: string | number;
 	/** Name 名前 */
@@ -20,8 +20,8 @@ interface AddWebhookActivityEventParams {
 	activityTypeIds: ActivityTypeId[];
 }
 
-type AddWebhookAllEventParams = Omit<
-	AddWebhookActivityEventParams,
+export type AddWebhookParamsAllEvent = Omit<
+	AddWebhookParamsActivityEvent,
 	"allEvent" | "activityTypeIds"
 > & {
 	/** True to make all events notified 全てのイベントを通知 */

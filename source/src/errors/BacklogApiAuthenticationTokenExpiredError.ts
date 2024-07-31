@@ -1,9 +1,8 @@
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import { BacklogApiAuthenticationError } from "./BacklogApiAuthenticationError";
-import type { BacklogApiErrorDetailList } from "./BacklogApiError";
+import type { BacklogApiErrorDetailList } from "./BacklogApiErrorDetailList";
 
-
-export class BacklogApiAuthenticationInvalidTokenError extends BacklogApiAuthenticationError {
+export class BacklogApiAuthenticationTokenExpiredError extends BacklogApiAuthenticationError {
 	constructor(options: {
 		response: BacklogHttpResponse;
 		error_details: BacklogApiErrorDetailList;
@@ -11,7 +10,7 @@ export class BacklogApiAuthenticationInvalidTokenError extends BacklogApiAuthent
 		super({
 			response: options.response,
 			error_details: options.error_details,
-			message: "BacklogApiAuthenticationInvalidTokenError",
+			message: "BacklogApiAuthenticationTokenExpiredError",
 		});
 	}
 }

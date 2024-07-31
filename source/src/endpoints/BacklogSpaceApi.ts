@@ -1,3 +1,9 @@
+import {
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPostData,
+	requestApiPut,
+} from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
@@ -7,13 +13,8 @@ import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceDiskUsage } from "../entities/SpaceDiskUsage";
 import type { SpaceNotification } from "../entities/SpaceNotification";
-import {
-	requestApiGet,
-	requestApiGetFile,
-	requestApiPostData,
-	requestApiPut,
-} from "./BacklogApiEndpoint";
 import type { GetRecentUpdatesParams } from "./params/GetRecentUpdatesParams";
+import type { PostAttachmentFileParams } from "./params/PostAttachmentFileParams";
 import type { UpdateSpaceNotificationParams } from "./params/UpdateSpaceNotificationParams";
 
 /**
@@ -83,9 +84,9 @@ export function getSpaceNotification(
 }
 
 /**
- * Get Space Notification スペースのお知らせの取得
+ * Update Space Notification スペースのお知らせの更新
  *
- * Returns space notification.
+ * Updates space notification.
  */
 export function updateSpaceNotification(
 	config: BacklogConfig,
@@ -125,10 +126,7 @@ export function getSpaceDiskUsage(
  */
 export function postAttachmentFile(
 	config: BacklogConfig,
-	params: {
-		contents: Blob | string;
-		filename?: string;
-	},
+	params: PostAttachmentFileParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<AttachmentFile>> {
 	const data = new FormData();

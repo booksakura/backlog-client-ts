@@ -1,3 +1,10 @@
+import {
+	requestApiDelete,
+	requestApiGet,
+	requestApiGetFile,
+	requestApiPatch,
+	requestApiPost,
+} from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
@@ -8,13 +15,6 @@ import type { PullRequestComment } from "../entities/PullRequestComment";
 import type { PullRequestCommentCount } from "../entities/PullRequestCommentCount";
 import type { PullRequestCount } from "../entities/PullRequestCount";
 import type { Repository } from "../entities/Repository";
-import {
-	requestApiDelete,
-	requestApiGet,
-	requestApiGetFile,
-	requestApiPatch,
-	requestApiPost,
-} from "./BacklogApiEndpoint";
 import type { AddPullRequestCommentParams } from "./params/AddPullRequestCommentParams";
 import type { AddPullRequestParams } from "./params/AddPullRequestParams";
 import type { DeletePullRequestAttachmentsParams } from "./params/DeletePullRequestAttachmentsParams";

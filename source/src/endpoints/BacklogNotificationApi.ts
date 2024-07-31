@@ -1,3 +1,8 @@
+import {
+	requestApiGet,
+	requestApiPost,
+	requestApiPostNoContent,
+} from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
@@ -5,11 +10,6 @@ import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseN
 import type { NotificationCount } from "../entities/NotificationCount";
 import type { NotificationUnreadCount } from "../entities/NotificationUnreadCount";
 import type { UserNotification } from "../entities/UserNotification";
-import {
-	requestApiGet,
-	requestApiPost,
-	requestApiPostNoContent,
-} from "./BacklogApiEndpoint";
 import type { CountNotificationParams } from "./params/CountNotificationParams";
 import type { GetNotificationParams } from "./params/GetNotificationParams";
 import type { ReadNotificationParams } from "./params/ReadNotificationParams";
@@ -73,7 +73,7 @@ export function resetUnreadNotificationCount(
  */
 export function readNotification(
 	config: BacklogConfig,
-	params?: ReadNotificationParams,
+	params: ReadNotificationParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseNoContent>> {
 	return requestApiPostNoContent({

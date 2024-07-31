@@ -11,18 +11,14 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import type { BacklogHttpFetcher } from "../contracts/utils/BacklogHttpFetcher";
-import {
-	BacklogApiAuthenticationError,
-	BacklogApiAuthenticationTokenExpiredError,
-} from "../error/BacklogApiAuthenticationError";
-import { BacklogApiAuthenticationInvalidTokenError } from "../error/BacklogApiAuthenticationInvalidTokenError";
-import {
-	BacklogApiAbortError,
-	BacklogApiError,
-	type BacklogApiErrorDetailList,
-	BacklogApiTooManyRequestsError,
-	BacklogApiUnexpectedError,
-} from "../error/BacklogApiError";
+import { BacklogApiAbortError } from "../errors/BacklogApiAbortError";
+import { BacklogApiAuthenticationError } from "../errors/BacklogApiAuthenticationError";
+import { BacklogApiAuthenticationInvalidTokenError } from "../errors/BacklogApiAuthenticationInvalidTokenError";
+import { BacklogApiAuthenticationTokenExpiredError } from "../errors/BacklogApiAuthenticationTokenExpiredError";
+import { BacklogApiError } from "../errors/BacklogApiError";
+import type { BacklogApiErrorDetailList } from "../errors/BacklogApiErrorDetailList";
+import { BacklogApiTooManyRequestsError } from "../errors/BacklogApiTooManyRequestsError";
+import { BacklogApiUnexpectedError } from "../errors/BacklogApiUnexpectedError";
 import { cloneHeader, resolveBacklogContainer } from "../utils/BacklogUtil";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";

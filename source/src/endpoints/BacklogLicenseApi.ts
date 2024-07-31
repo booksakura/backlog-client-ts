@@ -1,8 +1,8 @@
+import { requestApiGet } from "../api/BacklogApiEndpoint";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { Space } from "../entities/Space";
-import { requestApiGet } from "./BacklogApiEndpoint";
+import type { Licence } from "../entities/Licence";
 
 /**
  * Get Licence ライセンス情報の取得
@@ -12,10 +12,12 @@ import { requestApiGet } from "./BacklogApiEndpoint";
 export function getLicence(
 	config: BacklogConfig,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<Space>> {
+): Promise<BacklogResponse<Licence>> {
 	return requestApiGet({
 		config,
 		path: "space/licence",
 		context,
 	});
 }
+
+

@@ -1,13 +1,13 @@
-import type { BacklogConfig } from "../contracts/BacklogConfig";
-import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
-import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { Webhook } from "../entities/Webhook";
 import {
 	requestApiDelete,
 	requestApiGet,
 	requestApiPatch,
 	requestApiPost,
-} from "./BacklogApiEndpoint";
+} from "../api/BacklogApiEndpoint";
+import type { BacklogConfig } from "../contracts/BacklogConfig";
+import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
+import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import type { Webhook } from "../entities/Webhook";
 import type { AddWebhookParams } from "./params/AddWebhookParams";
 import type { DeleteWebhookParams } from "./params/DeleteWebhookParams";
 import type { GetListOfWebhooksParams } from "./params/GetListOfWebhooksParams";
