@@ -11,6 +11,7 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import type { WatchingItem } from "../entities/WatchingItem";
 import type { WatchingItemCount } from "../entities/WatchingItemCount";
+import { assert } from "../utils/BacklogUtil";
 import type { AddWatchingParams } from "./params/AddWatchingParams";
 import type { CountWatchingParams } from "./params/CountWatchingParams";
 import type { DeleteWatchingParams } from "./params/DeleteWatchingParams";
@@ -29,6 +30,7 @@ export function getWatchingList(
 	params: GetWatchingListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WatchingItem[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "users/:userId/watchings",
@@ -47,6 +49,7 @@ export function countWatching(
 	params: CountWatchingParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WatchingItemCount>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "users/:userId/watchings/count",
@@ -65,6 +68,7 @@ export function getWatching(
 	params: GetWatchingParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WatchingItem>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "watchings/:watchingId",
@@ -83,6 +87,7 @@ export function addWatching(
 	params: AddWatchingParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WatchingItem>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "watchings",
@@ -101,6 +106,7 @@ export function updateWatching(
 	params: UpdateWatchingParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WatchingItem>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "watchings/:watchingId",
@@ -119,6 +125,7 @@ export function deleteWatching(
 	params: DeleteWatchingParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WatchingItem>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "watchings/:watchingId",
@@ -137,6 +144,7 @@ export function markWatchingAsRead(
 	params: MarkWatchingAsReadParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseNoContent>> {
+	assert(params);
 	return requestApiPostNoContent({
 		config,
 		path: "watchings/:watchingId/markAsRead",

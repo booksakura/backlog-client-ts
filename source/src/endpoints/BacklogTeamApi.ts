@@ -10,6 +10,7 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Team } from "../entities/Team";
 import type { EmptyObject } from "../types/EmptyObject";
+import { assert } from "../utils/BacklogUtil";
 import type { AddProjectTeamParams } from "./params/AddProjectTeamParams";
 import type { DeleteProjectTeamParams } from "./params/DeleteProjectTeamParams";
 import type { GetListOfTeamsParams } from "./params/GetListOfTeamsParams";
@@ -59,6 +60,7 @@ export function getTeam(
 	params: GetTeamParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Team>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "teams/:teamId",
@@ -105,6 +107,7 @@ export function getTeamIcon(
 	params: GetTeamIconParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(params);
 	return requestApiGetFile({
 		config,
 		path: "teams/:teamId/icon",
@@ -123,6 +126,7 @@ export function getProjectTeamList(
 	params: GetProjectTeamListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Team[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/teams",
@@ -141,6 +145,7 @@ export function addProjectTeam(
 	params: AddProjectTeamParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Team>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/teams",
@@ -159,6 +164,7 @@ export function deleteProjectTeam(
 	params: DeleteProjectTeamParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Team>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/teams",

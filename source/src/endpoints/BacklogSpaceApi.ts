@@ -13,6 +13,7 @@ import type { Space } from "../entities/Space";
 import type { SpaceActivity } from "../entities/SpaceActivity";
 import type { SpaceDiskUsage } from "../entities/SpaceDiskUsage";
 import type { SpaceNotification } from "../entities/SpaceNotification";
+import { assert } from "../utils/BacklogUtil";
 import type { GetRecentUpdatesParams } from "./params/GetRecentUpdatesParams";
 import type { PostAttachmentFileParams } from "./params/PostAttachmentFileParams";
 import type { UpdateSpaceNotificationParams } from "./params/UpdateSpaceNotificationParams";
@@ -93,6 +94,7 @@ export function updateSpaceNotification(
 	params: UpdateSpaceNotificationParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SpaceNotification>> {
+	assert(params);
 	return requestApiPut({
 		config,
 		path: "space/notification",
@@ -129,6 +131,7 @@ export function postAttachmentFile(
 	params: PostAttachmentFileParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<AttachmentFile>> {
+	assert(params);
 	const data = new FormData();
 
 	let contents: Blob;

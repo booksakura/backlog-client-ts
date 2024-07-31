@@ -16,6 +16,7 @@ import type { StarCount } from "../entities/StarCount";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
 import type { EmptyObject } from "../types/EmptyObject";
+import { assert } from "../utils/BacklogUtil";
 import type { AddRecentlyViewedIssueParams } from "./params/AddRecentlyViewedIssueParams";
 import type { AddRecentlyViewedWikiParams } from "./params/AddRecentlyViewedWikiParams";
 import type { CountUserReceivedStarsParams } from "./params/CountUserReceivedStarsParams";
@@ -53,6 +54,7 @@ export function getUser(
 	params: GetUserParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "users/:userId",
@@ -129,6 +131,7 @@ export function getUserIcon(
 	params: GetUserIconParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(params);
 	return requestApiGetFile({
 		config,
 		path: "users/:userId/icon",
@@ -147,6 +150,7 @@ export function getUserRecentUpdates(
 	params: GetUserRecentUpdatesParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<UserActivity[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "users/:userId/activities",
@@ -165,6 +169,7 @@ export function getReceivedStarList(
 	params: GetReceivedStarListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Star[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "users/:userId/stars",
@@ -183,6 +188,7 @@ export function countUserReceivedStars(
 	params: CountUserReceivedStarsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<StarCount>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "users/:userId/stars/count",
@@ -219,6 +225,7 @@ export function addRecentlyViewedIssue(
 	params: AddRecentlyViewedIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "users/myself/recentlyViewedIssues",
@@ -273,6 +280,7 @@ export function addRecentlyViewedWiki(
 	params: AddRecentlyViewedWikiParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<RecentlyViewedWiki>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "users/myself/recentlyViewedWikis",

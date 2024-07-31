@@ -22,6 +22,7 @@ import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
 import type { Version } from "../entities/Version";
 import type { EmptyObject } from "../types/EmptyObject";
+import { assert } from "../utils/BacklogUtil";
 import type { AddCategoryParams } from "./params/AddCategoryParams";
 import type { AddIssueTypeParams } from "./params/AddIssueTypeParams";
 import type { AddProjectAdministratorParams } from "./params/AddProjectAdministratorParams";
@@ -81,6 +82,7 @@ export function getStatusListOfProject(
 	params: GetStatusListOfProjectParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<ProjectStatus[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/statuses",
@@ -149,6 +151,7 @@ export function addProject(
 	params: AddProjectParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Project>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects",
@@ -167,6 +170,7 @@ export function getProject(
 	params: GetProjectParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Project>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey",
@@ -185,6 +189,7 @@ export function updateProject(
 	params: UpdateProjectParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Project>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey",
@@ -203,6 +208,7 @@ export function deleteProject(
 	params: DeleteProjectParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Project>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey",
@@ -221,6 +227,7 @@ export function getProjectIcon(
 	params: GetProjectIconParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(params);
 	return requestApiGetFile({
 		config,
 		path: "projects/:projectIdOrKey/image",
@@ -239,6 +246,7 @@ export function getProjectRecentUpdates(
 	params: GetProjectRecentUpdatesParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<ProjectActivity[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/activities",
@@ -257,6 +265,7 @@ export function addProjectUser(
 	params: AddProjectUserParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/users",
@@ -275,6 +284,7 @@ export function getProjectUserList(
 	params: GetProjectUserListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/users",
@@ -293,6 +303,7 @@ export function deleteProjectUser(
 	params: DeleteProjectUserParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/users",
@@ -311,6 +322,7 @@ export function addProjectAdministrator(
 	params: AddProjectAdministratorParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/administrators",
@@ -329,6 +341,7 @@ export function getListOfProjectAdministrators(
 	params: GetListOfProjectAdministratorsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/administrators",
@@ -347,6 +360,7 @@ export function deleteProjectAdministrator(
 	params: DeleteProjectAdministratorParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/administrators",
@@ -365,6 +379,7 @@ export function addStatus(
 	params: AddStatusParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueStatus>> {
+	assert(params);
 	// TODO: unconfirmed
 	return requestApiPost({
 		config,
@@ -384,6 +399,7 @@ export function updateStatus(
 	params: UpdateStatusParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueStatus>> {
+	assert(params);
 	// TODO: unconfirmed
 	return requestApiPatch({
 		config,
@@ -403,6 +419,7 @@ export function deleteStatus(
 	params: DeleteStatusParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueStatus>> {
+	assert(params);
 	// TODO: unconfirmed
 	return requestApiDelete({
 		config,
@@ -422,6 +439,7 @@ export function updateOrderOfStatus(
 	params: UpdateOrderOfStatusParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueStatus[]>> {
+	assert(params);
 	// TODO: unconfirmed
 	return requestApiPatch({
 		config,
@@ -441,6 +459,7 @@ export function getIssueTypeList(
 	params: GetIssueTypeListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueTypeDetailed[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/issueTypes",
@@ -459,6 +478,7 @@ export function addIssueType(
 	params: AddIssueTypeParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueTypeDetailed>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/issueTypes",
@@ -477,6 +497,7 @@ export function updateIssueType(
 	params: UpdateIssueTypeParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueTypeDetailed>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey/issueTypes/:id",
@@ -495,6 +516,7 @@ export function deleteIssueType(
 	params: DeleteIssueTypeParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueTypeDetailed>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/issueTypes/:id",
@@ -513,6 +535,7 @@ export function getCategoryList(
 	params: GetCategoryListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Category[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/categories",
@@ -531,6 +554,7 @@ export function addCategory(
 	params: AddCategoryParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Category>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/categories",
@@ -549,6 +573,7 @@ export function updateCategory(
 	params: UpdateCategoryParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Category>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey/categories/:id",
@@ -567,6 +592,7 @@ export function deleteCategory(
 	params: DeleteCategoryParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Category>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/categories/:id",
@@ -585,6 +611,7 @@ export function getVersionMilestoneList(
 	params: GetVersionMilestoneListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Version[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/versions",
@@ -603,6 +630,7 @@ export function addVersionMilestone(
 	params: AddVersionMilestoneParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Version>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/versions",
@@ -621,6 +649,7 @@ export function updateVersionMilestone(
 	params: UpdateVersionMilestoneParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Version>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey/versions/:id",
@@ -639,6 +668,7 @@ export function deleteVersion(
 	params: DeleteVersionParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Version>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/versions/:id",
@@ -751,6 +781,7 @@ export function getListOfSharedFiles(
 	params: GetListOfSharedFilesParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/files/metadata/:path",
@@ -769,6 +800,7 @@ export function getFile(
 	params: GetFileParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(params);
 	return requestApiGetFile({
 		config,
 		path: "projects/:projectIdOrKey/files/:sharedFileId",
@@ -787,6 +819,7 @@ export function getProjectDiskUsage(
 	params: GetProjectDiskUsageParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<ProjectDiskUsage>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/diskUsage",

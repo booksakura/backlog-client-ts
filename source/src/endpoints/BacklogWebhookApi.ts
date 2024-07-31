@@ -8,6 +8,7 @@ import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { Webhook } from "../entities/Webhook";
+import { assert } from "../utils/BacklogUtil";
 import type { AddWebhookParams } from "./params/AddWebhookParams";
 import type { DeleteWebhookParams } from "./params/DeleteWebhookParams";
 import type { GetListOfWebhooksParams } from "./params/GetListOfWebhooksParams";
@@ -24,6 +25,7 @@ export function getListOfWebhooks(
 	params: GetListOfWebhooksParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Webhook[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/webhooks",
@@ -42,6 +44,7 @@ export function addWebhook(
 	params: AddWebhookParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Webhook>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/webhooks",
@@ -60,6 +63,7 @@ export function getWebhook(
 	params: GetWebhookParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Webhook>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/webhooks/:webhookId",
@@ -78,6 +82,7 @@ export function updateWebhook(
 	params: UpdateWebhookParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Webhook>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey/webhooks/:webhookId",
@@ -96,6 +101,7 @@ export function deleteWebhook(
 	params: DeleteWebhookParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Webhook>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/webhooks/:webhookId",

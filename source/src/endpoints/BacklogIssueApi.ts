@@ -17,6 +17,7 @@ import type { IssueCommentNotification } from "../entities/IssueCommentNotificat
 import type { IssueCount } from "../entities/IssueCount";
 import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
+import { assert } from "../utils/BacklogUtil";
 import type { AddIssueCommentParams } from "./params/AddIssueCommentParams";
 import type { AddIssueParams } from "./params/AddIssueParams";
 import type { AddIssuecommentNotificationParams } from "./params/AddIssuecommentNotificationParams";
@@ -49,7 +50,6 @@ export function getIssueList(
 	params?: GetIssueListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue[]>> {
-
 	return requestApiGet({
 		config,
 		path: "issues",
@@ -68,7 +68,6 @@ export function countIssue(
 	params?: CountIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueCount>> {
-
 	return requestApiGet({
 		config,
 		path: "issues/count",
@@ -87,7 +86,7 @@ export function addIssue(
 	params: AddIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
-
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "issues",
@@ -106,7 +105,7 @@ export function getIssue(
 	params: GetIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
-
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey",
@@ -125,7 +124,7 @@ export function updateIssue(
 	params: UpdateIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
-
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "issues/:issueIdOrKey",
@@ -144,7 +143,7 @@ export function deleteIssue(
 	params: DeleteIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Issue>> {
-
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "issues/:issueIdOrKey",
@@ -163,7 +162,7 @@ export function getIssueCommentList(
 	params: GetIssueCommentListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment[]>> {
-
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/comments",
@@ -182,6 +181,7 @@ export function addIssueComment(
 	params: AddIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "issues/:issueIdOrKey/comments",
@@ -200,6 +200,7 @@ export function countIssueComment(
 	params: CountIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueCommentCount>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/comments/count",
@@ -218,6 +219,7 @@ export function getIssueComment(
 	params: GetIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/comments/:commentId",
@@ -238,6 +240,7 @@ export function deleteIssueComment(
 	params: DeleteIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "issues/:issueIdOrKey/comments/:commentId",
@@ -258,6 +261,7 @@ export function updateIssueComment(
 	params: UpdateIssueCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "issues/:issueIdOrKey/comments/:commentId",
@@ -276,6 +280,7 @@ export function getListOfIssueCommentNotifications(
 	params: GetListOfIssueCommentNotificationsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueCommentNotification[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/comments/:commentId/notifications",
@@ -294,6 +299,7 @@ export function addIssuecommentNotification(
 	params: AddIssuecommentNotificationParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueComment>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "issues/:issueIdOrKey/comments/:commentId/notifications",
@@ -312,6 +318,7 @@ export function getListOfIssueAttachments(
 	params: GetListOfIssueAttachmentsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueAttachmentFile[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/attachments",
@@ -330,6 +337,7 @@ export function getIssueAttachment(
 	params: GetIssueAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(params);
 	return requestApiGetFile({
 		config,
 		path: "issues/:issueIdOrKey/attachments/:attachmentId",
@@ -348,6 +356,7 @@ export function deleteIssueAttachment(
 	params: DeleteIssueAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<IssueAttachmentFile>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "issues/:issueIdOrKey/attachments/:attachmentId",
@@ -366,6 +375,7 @@ export function getIssueParticipantList(
 	params: GetIssueParticipantListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<User[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/participants",
@@ -384,6 +394,7 @@ export function getListOfIssueLinkedSharedFiles(
 	params: GetListOfIssueLinkedSharedFilesParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "issues/:issueIdOrKey/sharedFiles",
@@ -402,6 +413,7 @@ export function linkSharedFilesToIssue(
 	params: LinkSharedFilesToIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile[]>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "issues/:issueIdOrKey/sharedFiles",
@@ -420,6 +432,7 @@ export function removeLinkToSharedFileFromIssue(
 	params: RemoveLinkToSharedFileFromIssueParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "issues/:issueIdOrKey/sharedFiles/:id",

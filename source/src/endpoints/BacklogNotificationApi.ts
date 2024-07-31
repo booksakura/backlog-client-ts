@@ -10,6 +10,7 @@ import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseN
 import type { NotificationCount } from "../entities/NotificationCount";
 import type { NotificationUnreadCount } from "../entities/NotificationUnreadCount";
 import type { UserNotification } from "../entities/UserNotification";
+import { assert } from "../utils/BacklogUtil";
 import type { CountNotificationParams } from "./params/CountNotificationParams";
 import type { GetNotificationParams } from "./params/GetNotificationParams";
 import type { ReadNotificationParams } from "./params/ReadNotificationParams";
@@ -76,6 +77,7 @@ export function readNotification(
 	params: ReadNotificationParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseNoContent>> {
+	assert(params);
 	return requestApiPostNoContent({
 		config,
 		path: "notifications/:id/markAsRead",

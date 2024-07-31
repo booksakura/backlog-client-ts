@@ -5,6 +5,7 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import {
+	assert,
 	createURLSearchParams,
 	joinUrlPath,
 	resolveBacklogContainer,
@@ -14,7 +15,7 @@ function v2path(path: string): string {
 	return joinUrlPath("/api/v2/", path);
 }
 
-export function replaceUrlPath<T extends object>(
+function replaceUrlPath<T extends object>(
 	options: {
 		path: string;
 		params?: T;
@@ -82,6 +83,9 @@ export function requestApiGetFile<T extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(options);
+	assert(options.config);
+	assert(options.path);
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
@@ -94,6 +98,10 @@ export function requestApiPost<T extends object, U extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
+	assert(options);
+	assert(options.config);
+	assert(options.path);
+
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
@@ -109,6 +117,10 @@ export function requestApiPostData<U extends object>(options: {
 	params: BacklogRequestBody;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
+	assert(options);
+	assert(options.config);
+	assert(options.path);
+
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
@@ -127,6 +139,10 @@ export function requestApiPostNoContent<T extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<BacklogResponseNoContent>> {
+	assert(options);
+	assert(options.config);
+	assert(options.path);
+
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
@@ -142,6 +158,10 @@ export function requestApiPut<T extends object, U extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
+	assert(options);
+	assert(options.config);
+	assert(options.path);
+
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
@@ -157,6 +177,10 @@ export function requestApiPatch<T extends object, U extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
+	assert(options);
+	assert(options.config);
+	assert(options.path);
+
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
@@ -172,6 +196,10 @@ export function requestApiDelete<T extends object, U extends object>(options: {
 	params?: T;
 	context?: BacklogApiContext;
 }): Promise<BacklogResponse<U>> {
+	assert(options);
+	assert(options.config);
+	assert(options.path);
+
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});

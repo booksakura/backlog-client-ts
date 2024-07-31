@@ -19,7 +19,11 @@ import { BacklogApiError } from "../errors/BacklogApiError";
 import type { BacklogApiErrorDetailList } from "../errors/BacklogApiErrorDetailList";
 import { BacklogApiTooManyRequestsError } from "../errors/BacklogApiTooManyRequestsError";
 import { BacklogApiUnexpectedError } from "../errors/BacklogApiUnexpectedError";
-import { cloneHeader, resolveBacklogContainer } from "../utils/BacklogUtil";
+import {
+	assert,
+	cloneHeader,
+	resolveBacklogContainer,
+} from "../utils/BacklogUtil";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
 import { BacklogResponseNoContent as BacklogResponseNoContentImpl } from "./BacklogResponseNoContent";
@@ -34,13 +38,19 @@ export class BacklogRequest implements BacklogRequestContract {
 			fetcher?: BacklogHttpFetcher;
 		},
 	) {
+		assert(this.options);
 		this.request_resolver =
 			this.options.request_resolver ??
 			resolveBacklogContainer("BacklogRequestResolver", {
 				config: this.options.config,
 			});
+
+		assert(this.request_resolver);
+
 		this.fetcher =
 			this.options.fetcher ?? resolveBacklogContainer("BacklogHttpFetcher");
+
+		assert(this.fetcher);
 	}
 
 	async get<T extends object>(

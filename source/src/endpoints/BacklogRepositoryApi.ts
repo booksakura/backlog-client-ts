@@ -15,6 +15,7 @@ import type { PullRequestComment } from "../entities/PullRequestComment";
 import type { PullRequestCommentCount } from "../entities/PullRequestCommentCount";
 import type { PullRequestCount } from "../entities/PullRequestCount";
 import type { Repository } from "../entities/Repository";
+import { assert } from "../utils/BacklogUtil";
 import type { AddPullRequestCommentParams } from "./params/AddPullRequestCommentParams";
 import type { AddPullRequestParams } from "./params/AddPullRequestParams";
 import type { DeletePullRequestAttachmentsParams } from "./params/DeletePullRequestAttachmentsParams";
@@ -40,6 +41,7 @@ export function getListOfGitRepositories(
 	params: GetListOfGitRepositoriesParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Repository[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories",
@@ -58,6 +60,7 @@ export function getGitRepository(
 	params: GetGitRepositoryParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Repository>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName",
@@ -76,6 +79,7 @@ export function getPullRequestList(
 	params: GetPullRequestListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequest>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests",
@@ -94,6 +98,7 @@ export function getNumberOfPullRequests(
 	params: GetNumberOfPullRequestsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequestCount>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/count",
@@ -112,6 +117,7 @@ export function addPullRequest(
 	params: AddPullRequestParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequest>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests",
@@ -130,6 +136,7 @@ export function getPullRequest(
 	params: GetPullRequestParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequest>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number",
@@ -148,6 +155,7 @@ export function updatePullRequest(
 	params: UpdatePullRequestParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequest>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number",
@@ -166,6 +174,7 @@ export function getPullRequestComment(
 	params: GetPullRequestCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequestComment>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments",
@@ -184,6 +193,7 @@ export function addPullRequestComment(
 	params: AddPullRequestCommentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequestComment>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments",
@@ -202,6 +212,7 @@ export function getNumberOfPullRequestComments(
 	params: GetNumberOfPullRequestCommentsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequestCommentCount>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments/count",
@@ -222,6 +233,7 @@ export function updatePullRequestCommentInformation(
 	params: UpdatePullRequestCommentInformationParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequestComment>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments/:commentId",
@@ -240,6 +252,7 @@ export function getListOfPullRequestAttachment(
 	params: GetListOfPullRequestAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequestAttachmentFile[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/attachments",
@@ -258,6 +271,7 @@ export function downloadPullRequestAttachment(
 	params: DownloadPullRequestAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(params);
 	return requestApiGetFile({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/attachments/:attachmentId",
@@ -276,6 +290,7 @@ export function deletePullRequestAttachments(
 	params: DeletePullRequestAttachmentsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<PullRequestAttachmentFile>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/attachments/:attachmentId",

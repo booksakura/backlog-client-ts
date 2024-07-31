@@ -16,6 +16,7 @@ import type { WikiAttachmentFile } from "../entities/WikiAttachmentFile";
 import type { WikiCount } from "../entities/WikiCount";
 import type { WikiHistory } from "../entities/WikiHistory";
 import type { WikiTag } from "../entities/WikiTag";
+import { assert } from "../utils/BacklogUtil";
 import type { AddWikiPageParams } from "./params/AddWikiPageParams";
 import type { AttachFileToWikiParams } from "./params/AttachFileToWikiParams";
 import type { CountWikiPageParams } from "./params/CountWikiPageParams";
@@ -43,6 +44,7 @@ export function getWikiPageList(
 	params: GetWikiPageListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Wiki[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis",
@@ -61,6 +63,7 @@ export function countWikiPage(
 	params: CountWikiPageParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WikiCount>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis/count",
@@ -80,6 +83,7 @@ export function getWikiPageTagList(
 	params: GetWikiPageTagListParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WikiTag[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis/tags",
@@ -98,6 +102,7 @@ export function addWikiPage(
 	params: AddWikiPageParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Wiki>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "wikis",
@@ -116,6 +121,7 @@ export function getWikiPage(
 	params: GetWikiPageParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Wiki>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis/:wikiId",
@@ -134,6 +140,7 @@ export function updateWikiPage(
 	params: UpdateWikiPageParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Wiki>> {
+	assert(params);
 	return requestApiPatch({
 		config,
 		path: "wikis/:wikiId",
@@ -152,6 +159,7 @@ export function deleteWikiPage(
 	params: DeleteWikiPageParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Wiki>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "wikis/:wikiId",
@@ -170,6 +178,7 @@ export function getListOfWikiAttachments(
 	params: GetListOfWikiAttachmentsParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WikiAttachmentFile[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis/:wikiId/attachments",
@@ -188,6 +197,7 @@ export function attachFileToWiki(
 	params: AttachFileToWikiParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WikiAttachmentFile[]>> {
+	assert(params);
 	// TODO: unconfirmed
 	return requestApiPost({
 		config,
@@ -207,6 +217,7 @@ export function getWikiPageAttachment(
 	params: GetWikiPageAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<BacklogResponseFile>> {
+	assert(params);
 	return requestApiGetFile({
 		config,
 		path: "wikis/:wikiId/attachments/:attachmentId",
@@ -225,6 +236,7 @@ export function removeWikiAttachment(
 	params: RemoveWikiAttachmentParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WikiAttachmentFile>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "wikis/:wikiId/attachments/:attachmentId",
@@ -243,6 +255,7 @@ export function getListOfSharedFilesOnWiki(
 	params: GetListOfSharedFilesOnWikiParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis/:wikiId/sharedFiles",
@@ -261,6 +274,7 @@ export function linkSharedFilesToWiki(
 	params: LinkSharedFilesToWikiParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile[]>> {
+	assert(params);
 	return requestApiPost({
 		config,
 		path: "wikis/:wikiId/sharedFiles",
@@ -279,6 +293,7 @@ export function removeLinkToSharedFileFromWiki(
 	params: RemoveLinkToSharedFileFromWikiParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<SharedFile>> {
+	assert(params);
 	return requestApiDelete({
 		config,
 		path: "wikis/:wikiId/sharedFiles/:id",
@@ -297,6 +312,7 @@ export function getWikiPageHistory(
 	params: GetWikiPageHistoryParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<WikiHistory[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis/:wikiId/history",
@@ -315,6 +331,7 @@ export function getWikiPageStar(
 	params: GetWikiPageStarParams,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<Star[]>> {
+	assert(params);
 	return requestApiGet({
 		config,
 		path: "wikis/:wikiId/stars",
