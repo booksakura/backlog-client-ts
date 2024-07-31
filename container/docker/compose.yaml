@@ -10,6 +10,7 @@ services:
       # データ格納場所
       - ../../:/workspace/
       - node-modules:/workspace/source/node_modules
+      - node-modules2:/workspace/sample/node_modules
       - vscode:/home/node/.vscode-server
 
   sample:
@@ -21,6 +22,7 @@ services:
     volumes:
       # データ格納場所
       - ../../:/workspace/
+      - node-modules:/workspace/source/node_modules
       - node-modules2:/workspace/sample/node_modules
       - vscode2:/home/node/.vscode-server
 

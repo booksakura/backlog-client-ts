@@ -22,7 +22,8 @@
 				"GitLab.gitlab-workflow",
 				"eamodio.gitlens",
 				"oderwat.indent-rainbow",
-				"humao.rest-client"
+				"humao.rest-client",
+				"ms-vscode.live-server"
 			]
 		}
 	}
