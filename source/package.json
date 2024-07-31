@@ -15,6 +15,7 @@
     "ts-loader": "^9.5.1",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
+    "typedoc": "^0.26.5",
     "typescript": "^5.5.3",
     "vitest": "^2.0.3",
     "webpack": "^5.93.0",
@@ -26,6 +27,7 @@
     "build:esm": "npx tsc --project tsconfig.esm.json",
     "build:umd": "npx webpack --mode production --config webpack.config.js && npx webpack --mode development --config webpack.config.js",
     "clean": "command rm -rf dist",
+    "docs": "npx typedoc --tsconfig tsconfig.cjs.json --out docs src/index.ts",
     "test": "vitest --config ./vitest/vitest.config.ts",
     "test:spec": "vitest --config ./vitest/spec.vitest.config.ts",
     "ts-node": "npx ts-node --require tsconfig-paths/register --project tsconfig.cjs.json"
@@ -43,5 +45,6 @@
     "url": "https://gitlab.com/booksakura/backlog-client-ts/-/issues"
   },
   "repository": "gitlab:booksakura/backlog-client-ts",
-  "private" : true
+  "private": true,
+  "sideEffects": false
 }
