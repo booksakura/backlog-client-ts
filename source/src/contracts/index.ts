@@ -1,3 +1,3 @@
-export * as Api from "./api";
-export * as Utils from "./utils";
+export * as api from "./api";
+export * as utils from "./utils";
 export * from "./BacklogConfig";

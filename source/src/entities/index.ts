@@ -1,6 +1,6 @@
-export * as Activities from "./activities";
-export * as Changelogs from "./changelogs";
-export * as WatchingItems from "./watchingitems";
+export * as activities from "./activities";
+export * as changelogs from "./changelogs";
+export * as watchingitems from "./watchingitems";
 export * from "./Activity";
 export * from "./ActivityProject";
 export * from "./ApiRateLimit";

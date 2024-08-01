@@ -1,4 +1,4 @@
-export * as Params from "./params/index";
+export * as params from "./params/index";
 export * from "./BacklogActivityApi";
 export * from "./BacklogGroupApi";
 export * from "./BacklogIssueApi";

@@ -1,9 +1,9 @@
-export * as Endpoints from "./endpoints/indexnedted";
-export * as Entities from "./entities/index";
-export * as Errors from "./errors/index";
-export * as Types from "./types/index";
-export * as Contracts from "./contracts/index";
-export * as Utils from "./utils/index";
+export * as endpoints from "./endpoints/indexnedted";
+export * as entities from "./entities/index";
+export * as errors from "./errors/index";
+export * as types from "./types/index";
+export * as contracts from "./contracts/index";
+export * as utils from "./utils/index";
 
 export * from "./BacklogConfig";
 export * from "./BacklogApiClient";
