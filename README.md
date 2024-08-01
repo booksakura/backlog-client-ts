@@ -24,7 +24,7 @@ npx jsr add @booksakura/backlog-client-ts
 
 Install using the npm package manager:
 
-[@booksakura/backlog-client-ts](https://jsr.io/@booksakura/backlog-client-ts)
+[@booksakura/backlog-client-ts](https://www.npmjs.com/package/@booksakura/backlog-client-ts)
 
 ```bash
 npm install --save @booksakura/backlog-client-ts
@@ -171,7 +171,7 @@ try {
 ### Custom Fetch
 
 ```js
-const { BacklogConfig, getOwnUser, Utils: { bindBacklogContainer, resolveBacklogContainer } } = require("@booksakura/backlog-client-ts");
+const { BacklogConfig, getOwnUser, utils: { bindBacklogContainer, resolveBacklogContainer } } = require("@booksakura/backlog-client-ts");
 
 class CustomFetcher {
     /**
