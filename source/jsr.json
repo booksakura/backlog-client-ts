@@ -3,15 +3,7 @@
 	"version": "0.1.0",
 	"exports": "./src/mod.ts",
 	"publish": {
-		"include": [
-			"LICENSE",
-			"README.md",
-			"src/**/*.ts"
-		],
-		"exclude": [
-			"tests",
-			"src/**/*.test.ts",
-			"src/**/*.spec.ts"
-		]
+		"include": ["LICENSE", "README.md", "src/**/*.ts"],
+		"exclude": ["tests", "src/**/*.test.ts", "src/**/*.spec.ts"]
 	}
 }
