@@ -2,18 +2,34 @@
 
 ## What is Backlog Client TS?
 
-Backlog Client TS is a JavaScript (TypeScript) client library for using the Backlog API v2 (https://developer.nulab.com/ja/docs/backlog/#). 
-This library allows you to easily interact with the Backlog API.
+Backlog Client TS is a JavaScript (TypeScript) client library for using the Backlog API v2 (https://developer.nulab.com/ja/docs/backlog). 
+
+This library allows you to easily interact with the Backlog API v2.
 
 ## Installation
 
-### Node.js
+### JSR
+
+Install using the JSR package manager:
+
+[@booksakura/backlog-client-ts](https://jsr.io/@booksakura/backlog-client-ts)
+
+#### npm
+
+```bash
+npx jsr add @booksakura/backlog-client-ts
+```
+
+### npm
 
 Install using the npm package manager:
 
+[@booksakura/backlog-client-ts](https://jsr.io/@booksakura/backlog-client-ts)
+
 ```bash
-npm install --save backlog-client-ts
+npm install --save @booksakura/backlog-client-ts
 ```
+
 
 ### Browser
 
@@ -30,6 +46,11 @@ After building, include the script in your HTML:
 ```html
 <script src="path/to/dist/umd/backlog-client-ts.min.js"></script>
 ```
+<!-- 
+## Documents
+
+API Docs
+ -->
 
 ## Usage
 
@@ -38,13 +59,19 @@ After building, include the script in your HTML:
 Load the library as follows:
 
 ```js
-const backlogclient = require("backlog-client-ts");
+const backlogclient = require("@booksakura/backlog-client-ts");
+
+// or 
+const { BacklogConfig, BacklogApiClient } = require("@booksakura/backlog-client-ts");
 ```
 
 Or in TypeScript:
 
 ```ts
-import * as backlogclient from "backlog-client-ts";
+import * as backlogclient from "@booksakura/backlog-client-ts";
+
+// or
+import {BacklogConfig, BacklogApiClient} from "@booksakura/backlog-client-ts";
 ```
 
 #### Client Configuration and Usage Example
@@ -85,7 +112,7 @@ fetchProjects();
 #### Functional Style Usage Example
 
 ```js
-const { BacklogConfig, getSpace } = require("backlog-client-ts");
+const { BacklogConfig, getSpace } = require("@booksakura/backlog-client-ts");
 
 const config = new BacklogConfig({
   host: "****.backlog.com",
@@ -144,28 +171,34 @@ try {
 ### Custom Fetch
 
 ```js
-const { bindBacklogContainer, resolveBacklogContainer } = require("backlog-client-ts");
+const { BacklogConfig, getOwnUser, Utils: { bindBacklogContainer, resolveBacklogContainer } } = require("@booksakura/backlog-client-ts");
 
 class CustomFetcher {
-  /**
-   * @param {URL} url
-   * @param {object} options
-   * @returns {Promise<BacklogHttpResponse>}
-   */
-  async fetch(url, options) {
-    console.log(url, options);
-    const fetch_response = await fetch(url, options);
-    const response = resolveBacklogContainer("BacklogHttpResponse", {
-      response: fetch_response,
-    });
-    return response;
-  }
+    /**
+     * @param {URL} url
+     * @param {object} options
+     * @returns {Promise<BacklogHttpResponse>}
+     */
+    async fetch(url, options) {
+        console.log("srat-log", url, options);
+        const fetch_response = await fetch(url, options);
+        const response = resolveBacklogContainer("BacklogHttpResponse", {
+            response: fetch_response,
+        });
+        return response;
+    }
 }
 bindBacklogContainer("BacklogHttpFetcher", CustomFetcher);
 
 async function fetchUserData() {
-  const date = (await client.getOwnUser({})).data();
-  console.log(date);
+    const config = new BacklogConfig(
+        {
+          host: "****.backlog.com",
+          apiKey: "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+        }
+    );
+    const date = (await getOwnUser(config)).data();
+    console.log(date);
 }
 
 fetchUserData();
@@ -173,5 +206,5 @@ fetchUserData();
 
 ## TODO
 
+- [ ] add Unit Tests
 - [ ] OAuth 2.0 Support
-
