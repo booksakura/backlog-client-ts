@@ -20,9 +20,18 @@ build(){
     git add -Af dist
 }
 
+
+copy_resource(){
+    cp -v "$ROOT_DIR/../README.md" "README.md"
+    git add -Af "README.md"
+    cp -v "$ROOT_DIR/../LICENSE" "LICENSE"
+    git add -Af "LICENSE"
+}
+
 main(){
     sync_version
     build
+    copy_resource
 }
 
 main
