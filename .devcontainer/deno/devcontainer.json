@@ -1,0 +1,29 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/debian
+{
+	"name": "Backlog Client TS Deno",
+	"dockerComposeFile": [
+		"../../container/docker/compose.yaml"
+	],
+	"service": "deno",
+	"workspaceFolder": "/workspace",
+	"remoteUser": "root",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"denoland.vscode-deno",
+				"EditorConfig.EditorConfig",
+				"wmaurer.change-case",
+				"waderyan.gitblame",
+				"mhutchie.git-graph",
+				"donjayamanne.githistory",
+				"huizhou.githd",
+				"GitLab.gitlab-workflow",
+				"eamodio.gitlens",
+				"oderwat.indent-rainbow",
+				"humao.rest-client",
+				"ms-vscode.live-server"
+			]
+		}
+	}
+}

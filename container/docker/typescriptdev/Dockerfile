@@ -1,13 +1,16 @@
-FROM node:lts-bullseye
-
-RUN : \
-    && npm install -g npm@latest \
-    && :
+FROM node:lts-bullseye-slim
 
 RUN : \
     && apt-get update \
     && apt-get install -y \
+        busybox-static \
+        curl \
+        git \
         jq \
+    && :
+
+RUN : \
+    && npm install -g npm@latest \
     && :
 
 RUN : \
