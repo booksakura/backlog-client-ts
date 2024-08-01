@@ -8,6 +8,13 @@ ROOT_DIR="$SCRIPT_DIR/.."
 declare -r PACKAGE_JSON_PATH="${ROOT_DIR}/package.json"
 declare -r CURRENT_VERSION="$(jq --raw-output ".version" "$PACKAGE_JSON_PATH")"
 
+work_around(){
+    # npm version
+    # sub directory work around
+    # https://github.com/npm/cli/issues/2010#issuecomment-1806105554
+    mkdir -p "$ROOT_DIR/.git"
+}
+
 sync_version(){
     local tmpfile=$(mktemp)
     local jsr_path="${ROOT_DIR}/jsr.json"
@@ -30,6 +37,7 @@ copy_resource(){
 }
 
 main(){
+    work_around
     sync_version
     build
     copy_resource
