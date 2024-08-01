@@ -22,15 +22,16 @@
     "webpack-cli": "^5.1.4"
   },
   "scripts": {
+    "clean": "command rm -rf dist",
     "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run build:umd",
     "build:cjs": "npx tsc --project tsconfig.cjs.json",
     "build:esm": "npx tsc --project tsconfig.esm.json",
     "build:umd": "npx webpack --mode production --config webpack.config.js && npx webpack --mode development --config webpack.config.js",
-    "clean": "command rm -rf dist",
-    "docs": "npx typedoc --tsconfig tsconfig.cjs.json --out docs src/index.ts",
+    "build:docs": "npx typedoc --tsconfig tsconfig.cjs.json --out docs src/index.ts",
     "test": "vitest --config ./vitest/vitest.config.ts",
     "test:spec": "vitest --config ./vitest/spec.vitest.config.ts",
-    "ts-node": "npx ts-node --require tsconfig-paths/register --project tsconfig.cjs.json"
+    "ts-node": "npx ts-node --require tsconfig-paths/register --project tsconfig.cjs.json",
+    "version": "bash ./build/version.sh"
   },
   "files": [
     "dist"

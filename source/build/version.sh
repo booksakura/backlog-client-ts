@@ -16,9 +16,8 @@ sync_version(){
 }
 
 build(){
-    :
-    # npm build
-    # git add -A dist
+    npm run build
+    git add -Af dist
     # git add -A docs
 }
 
