@@ -13,6 +13,7 @@ sync_version(){
     local jsr_path="${ROOT_DIR}/jsr.json"
     cat "$jsr_path" | jq --indent 4 ".version|=\"${CURRENT_VERSION}\"" > "$tmpfile"
     mv -v "$tmpfile" "$jsr_path"
+    git add -Af "jsr.json"
 }
 
 build(){
