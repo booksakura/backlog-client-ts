@@ -1,51 +1,46 @@
 {
-  "name": "backlog-client-ts",
-  "description": "",
-  "version": "0.0.1",
-  "author": "sawamura",
-  "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
-  "exports": {
-    "import": "./dist/esm/index.js",
-    "require": "./dist/cjs/index.js"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^1.8.3",
-    "@types/node": "^20.14.10",
-    "ts-loader": "^9.5.1",
-    "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
-    "typedoc": "^0.26.5",
-    "typescript": "^5.5.3",
-    "vitest": "^2.0.3",
-    "webpack": "^5.93.0",
-    "webpack-cli": "^5.1.4"
-  },
-  "scripts": {
-    "clean": "command rm -rf dist",
-    "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run build:umd",
-    "build:cjs": "npx tsc --project tsconfig.cjs.json",
-    "build:esm": "npx tsc --project tsconfig.esm.json",
-    "build:umd": "npx webpack --mode production --config webpack.config.js && npx webpack --mode development --config webpack.config.js",
-    "build:docs": "npx typedoc --tsconfig tsconfig.cjs.json --out docs src/index.ts",
-    "test": "vitest --config ./vitest/vitest.config.ts",
-    "test:spec": "vitest --config ./vitest/spec.vitest.config.ts",
-    "ts-node": "npx ts-node --require tsconfig-paths/register --project tsconfig.cjs.json",
-    "version": "bash ./build/version.sh"
-  },
-  "files": [
-    "dist"
-  ],
-  "keywords": [
-    "backlog",
-    "api"
-  ],
-  "license": "MIT",
-  "homepage": "https://gitlab.com/booksakura/backlog-client-ts",
-  "bugs": {
-    "url": "https://gitlab.com/booksakura/backlog-client-ts/-/issues"
-  },
-  "repository": "gitlab:booksakura/backlog-client-ts",
-  "private": true,
-  "sideEffects": false
+	"name": "backlog-client-ts",
+	"description": "",
+	"version": "0.1.1",
+	"author": "sawamura",
+	"main": "dist/cjs/index.js",
+	"module": "dist/esm/index.js",
+	"exports": {
+		"import": "./dist/esm/index.js",
+		"require": "./dist/cjs/index.js"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^1.8.3",
+		"@types/node": "^20.14.10",
+		"ts-loader": "^9.5.1",
+		"ts-node": "^10.9.2",
+		"tsconfig-paths": "^4.2.0",
+		"typedoc": "^0.26.5",
+		"typescript": "^5.5.3",
+		"vitest": "^2.0.3",
+		"webpack": "^5.93.0",
+		"webpack-cli": "^5.1.4"
+	},
+	"scripts": {
+		"clean": "command rm -rf dist",
+		"build": "npm run clean && npm run build:cjs && npm run build:esm && npm run build:umd",
+		"build:cjs": "npx tsc --project tsconfig.cjs.json",
+		"build:esm": "npx tsc --project tsconfig.esm.json",
+		"build:umd": "npx webpack --mode production --config webpack.config.js && npx webpack --mode development --config webpack.config.js",
+		"build:docs": "npx typedoc --tsconfig tsconfig.cjs.json --out docs src/index.ts",
+		"test": "vitest --config ./vitest/vitest.config.ts",
+		"test:spec": "vitest --config ./vitest/spec.vitest.config.ts",
+		"ts-node": "npx ts-node --require tsconfig-paths/register --project tsconfig.cjs.json",
+		"version": "bash ./build/version.sh"
+	},
+	"files": ["dist"],
+	"keywords": ["backlog", "api"],
+	"license": "MIT",
+	"homepage": "https://gitlab.com/booksakura/backlog-client-ts",
+	"bugs": {
+		"url": "https://gitlab.com/booksakura/backlog-client-ts/-/issues"
+	},
+	"repository": "gitlab:booksakura/backlog-client-ts",
+	"private": true,
+	"sideEffects": false
 }

@@ -18,12 +18,11 @@ sync_version(){
 build(){
     npm run build
     git add -Af dist
-    # git add -A docs
 }
 
 main(){
     sync_version
-    # build
+    build
 }
 
 main
