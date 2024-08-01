@@ -6,6 +6,11 @@ import type {
 } from "./di/BacklogDIContainer";
 import { bind, resolve } from "./di/BacklogInstantiation";
 
+/**
+ * join url path
+ * @param pathnames url path
+ * @returns path
+ */
 export function joinUrlPath(...pathnames: string[]): string {
 	// normalize slash
 	const path = pathnames
@@ -21,7 +26,7 @@ export function parseHttpWWWAuthenticate(
 	scheme: string;
 	params: Map<string, string>;
 } {
-	const pattern = /(\w+)\s+(.*)/;
+	const pattern = /^\s*([^\s+]+)(\s+.+)?$/;
 	const match = (http_www_authenticate_header || "").match(pattern);
 
 	if (!match) {
@@ -32,17 +37,19 @@ export function parseHttpWWWAuthenticate(
 	}
 
 	const scheme = match[1];
-	const params_string = match[2];
+	const params_string = match[2]?.trim() || "";
 
-	const params_pattern = /(\w+)="([^"]*)"/g;
+	const params_pattern = /([^\s+=,]+)(?:\=("[^"]*"|[^\s+=,]*))?/g;
 	const params = new Map<string, string>();
 
+	let lastIndex = -1;
 	while (true) {
 		const param_match = params_pattern.exec(params_string);
-		if (param_match === null) {
+		if (param_match === null || lastIndex === params_pattern.lastIndex) {
 			break;
 		}
-		params.set(param_match[1], param_match[2]);
+		lastIndex = params_pattern.lastIndex;
+		params.set(param_match[1], param_match[2] ?? "");
 	}
 
 	return {
@@ -57,7 +64,6 @@ export function parseHttpContentType(
 	mediaType: string;
 	params: Map<string, string>;
 } {
-	// 正規表現パターン
 	const pattern = /^([^;]+)(?:;\s*(.*))?$/;
 	const match = (http_content_type_header || "").match(pattern);
 
