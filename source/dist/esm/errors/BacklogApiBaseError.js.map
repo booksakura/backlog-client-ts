@@ -1,0 +1,1 @@
+{"version":3,"file":"BacklogApiBaseError.js","sourceRoot":"","sources":["../../../src/errors/BacklogApiBaseError.ts"],"names":[],"mappings":"AAEA,MAAM,OAAO,mBAAoB,SAAQ,KAAK;IAE7C,YACoB,OAGlB;QAED,KAAK,CAAC,OAAO,CAAC,OAAO,CAAC,CAAC;QALJ,YAAO,GAAP,OAAO,CAGzB;QAGD,IAAI,CAAC,QAAQ,GAAG,OAAO,CAAC,QAAQ,CAAC;IAClC,CAAC;CACD"}

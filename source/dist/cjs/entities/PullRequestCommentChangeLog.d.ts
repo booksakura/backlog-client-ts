@@ -1,0 +1,2 @@
+import type { PullRequestCommentChangeLogNotificationPullRequestCreate, PullRequestCommentChangeLogUpdate } from "./changelogs/PullRequestCommentChangeLogs";
+export type PullRequestCommentChangeLog = PullRequestCommentChangeLogUpdate | PullRequestCommentChangeLogNotificationPullRequestCreate;

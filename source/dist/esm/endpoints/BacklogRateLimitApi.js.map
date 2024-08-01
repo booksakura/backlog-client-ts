@@ -1,0 +1,1 @@
+{"version":3,"file":"BacklogRateLimitApi.js","sourceRoot":"","sources":["../../../src/endpoints/BacklogRateLimitApi.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,aAAa,EAAE,MAAM,2BAA2B,CAAC;AAM1D;;;;GAIG;AAEH,MAAM,UAAU,YAAY,CAC3B,MAAqB,EACrB,OAA2B;IAE3B,OAAO,aAAa,CAAC;QACpB,MAAM;QACN,IAAI,EAAE,WAAW;QACjB,OAAO;KACP,CAAC,CAAC;AACJ,CAAC"}

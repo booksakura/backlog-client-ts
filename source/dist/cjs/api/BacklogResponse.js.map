@@ -1,0 +1,1 @@
+{"version":3,"file":"BacklogResponse.js","sourceRoot":"","sources":["../../../src/api/BacklogResponse.ts"],"names":[],"mappings":";;;AAIA,MAAa,eAAe;IAG3B,YACS,OAOP;QAPO,YAAO,GAAP,OAAO,CAOd;IACC,CAAC;IAEJ,IAAI;QACH,OAAO,IAAI,CAAC,OAAO,CAAC,IAAI,CAAC;IAC1B,CAAC;IAED,WAAW;QACV,OAAO,IAAI,CAAC,OAAO,CAAC,QAAQ,CAAC;IAC9B,CAAC;CACD;AArBD,0CAqBC"}

@@ -1,0 +1,1 @@
+{"version":3,"file":"BacklogStarApi.js","sourceRoot":"","sources":["../../../src/endpoints/BacklogStarApi.ts"],"names":[],"mappings":";;AAaA,0BAYC;AAzBD,kEAAoE;AAKpE,sDAA8C;AAG9C;;;;GAIG;AACH,SAAgB,OAAO,CACtB,MAAqB,EACrB,MAAqB,EACrB,OAA2B;IAE3B,IAAA,oBAAM,EAAC,MAAM,CAAC,CAAC;IACf,OAAO,IAAA,4CAAuB,EAAC;QAC9B,MAAM;QACN,IAAI,EAAE,OAAO;QACb,MAAM;QACN,OAAO;KACP,CAAC,CAAC;AACJ,CAAC"}
