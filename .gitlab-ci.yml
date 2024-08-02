@@ -1,4 +1,4 @@
-build_document_job:
+pages:
   stage: deploy
   image: node:lts-slim
   rules:
