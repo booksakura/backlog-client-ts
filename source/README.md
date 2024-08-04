@@ -1,39 +1,52 @@
 # Backlog Client TS
 
+[GitLab repository](https://gitlab.com/booksakura/backlog-client-ts)
+
 ## What is Backlog Client TS?
 
 Backlog Client TS is a JavaScript (TypeScript) client library for using the Backlog API v2 (https://developer.nulab.com/ja/docs/backlog). 
 
 This library allows you to easily interact with the Backlog API v2.
 
+## Documentation
+
+* [API Docs](https://booksakura.gitlab.io/backlog-client-ts/)
+
 ## Installation
 
 ### JSR
 
-Install using the JSR package manager:
-
-[@booksakura/backlog-client-ts](https://jsr.io/@booksakura/backlog-client-ts)
-
-#### npm
+Install using the [@booksakura/backlog-client-ts](https://jsr.io/@booksakura/backlog-client-ts) package manager:
 
 ```bash
+# npm
 npx jsr add @booksakura/backlog-client-ts
+# deno
+deno add @booksakura/backlog-client-ts
+# bun
+bunx jsr add @booksakura/backlog-client-ts
 ```
 
-### npm
+### NPM
 
-Install using the npm package manager:
-
-[@booksakura/backlog-client-ts](https://www.npmjs.com/package/@booksakura/backlog-client-ts)
+Install using the [npm](https://www.npmjs.com/package/@booksakura/backlog-client-ts) package manager:
 
 ```bash
 npm install --save @booksakura/backlog-client-ts
 ```
 
-
 ### Browser
 
-To use it in a browser, you need to build the UMD version:
+#### CDN
+
+```html
+<!-- UNPKG -->
+<script src="https://unpkg.com/@booksakura/backlog-client-ts/dist/umd/backlog-client-ts.min.js"></script>
+<!-- jsDelivr -->
+<script src="https://cdn.jsdelivr.net/npm/@booksakura/backlog-client-ts/dist/umd/backlog-client-ts.min.js"></script>
+```
+
+#### Manual Build
 
 ```bash
 # UMD build
@@ -46,11 +59,6 @@ After building, include the script in your HTML:
 ```html
 <script src="path/to/dist/umd/backlog-client-ts.min.js"></script>
 ```
-<!-- 
-## Documents
-
-API Docs
- -->
 
 ## Usage
 
