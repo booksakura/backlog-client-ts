@@ -1,6 +1,6 @@
 export interface PostAttachmentFileParams {
 	/** content */
-	contents: Blob | string;
+	contents: File | Blob | string;
 	/** filename */
 	filename?: string;
 }

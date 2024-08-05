@@ -1,4 +1,5 @@
 import {
+	createUploadParam,
 	requestApiGet,
 	requestApiGetFile,
 	requestApiPostData,
@@ -134,13 +135,9 @@ export function postAttachmentFile(
 	assert(params);
 	const data = new FormData();
 
-	let contents: Blob;
-	if (params.contents instanceof Blob) {
-		contents = params.contents;
-	} else {
-		contents = new Blob([params.contents], { type: "text/plain" });
-	}
-	data.append("file", contents, params.filename);
+	const { contents, filename } = createUploadParam({ params });
+
+	data.append("file", contents, filename);
 
 	return requestApiPostData({
 		config,

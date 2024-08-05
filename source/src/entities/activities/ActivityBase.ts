@@ -14,7 +14,7 @@ import type { ActivityTypeProjectGroupParty } from "./ActivityTypeProjectGroupPa
 import type { ActivityTypeProjectGroupProjectActivities } from "./ActivityTypeProjectGroupProjectActivities";
 
 interface ActivityBase {
-	readonly id?: number;
+	readonly id: number;
 	readonly project?: ActivityProject;
 	readonly type: ActivityTypeId;
 	readonly content: unknown;
