@@ -308,7 +308,11 @@ export class BacklogRequest implements BacklogRequestContract {
 
 		const data = await res.json();
 
-		if (!(data instanceof Object)) {
+		if (!(typeof data === "object")) {
+			throw new BacklogApiUnexpectedError({ response: res });
+		}
+
+		if (data == null) {
 			throw new BacklogApiUnexpectedError({ response: res });
 		}
 
