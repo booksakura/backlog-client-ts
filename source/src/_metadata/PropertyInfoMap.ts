@@ -1,20 +1,28 @@
-import type { PropertyInfoJson } from "../utils/metadata/PropertyInfoJson";
+import { MetadataPropertyInfo } from "../utils/metadata/MetadataPropertyInfo";
+import { MetadataPropertyInfoTypeType } from "../utils/metadata/MetadataPropertyInfoTypeType";
+import { MetadataTypeInfo } from "../utils/metadata/MetadataTypeInfo";
+import { EntityPropertyMap } from "./EntityPropertyMap";
+import type { MetadataJson, MetadataJsonTypeInfo } from "./MetadataJson";
 
-export function getPropertyInfoJson(
-	path: string,
-): PropertyInfoJson[] | undefined {
-	const c = PropertyInfoMap.get(path) ?? [];
-	return c.map((v) => {
-		return { name: v[0], type: v[1], optional: v[2] };
-	});
+export function getEntityProperty(path: string): MetadataJson | undefined {
+	const prop = EntityPropertyMap.get(path);
+	return prop;
 }
 
-type PropertyInfoJsonIn = [
-	string, // name
-	"boolean" | "number" | "string" | "array" | "object" | "undefined", // type
-	boolean, //optional
-];
-
-const PropertyInfoMap: Map<string, PropertyInfoJsonIn[]> = new Map([
-	["AddCategoryParams", [["aaa", "boolean", false]]],
-]);
+export function createMetadataTypeInfo<T extends object>(
+	type_info_list: MetadataJsonTypeInfo[],
+): MetadataTypeInfo<T>[] {
+	return type_info_list.map(
+		(v) =>
+			new MetadataTypeInfo(
+				v.properties.map(
+					(p) =>
+						new MetadataPropertyInfo(
+							p.name as keyof T,
+							p.types.map((t) => new MetadataPropertyInfoTypeType(t)),
+							p.optional,
+						),
+				),
+			),
+	);
+}

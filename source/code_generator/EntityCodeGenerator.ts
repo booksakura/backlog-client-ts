@@ -1,22 +1,18 @@
 import * as ts from "typescript";
+import type {
+	MetadataJsonPropertyInfo,
+	MetadataJsonTypeInfo,
+} from "../src/_metadata/MetadataJson";
 
-interface Info {
-	filename: string;
-	typename: string;
-	union: PropertyInfoList[];
+export interface EntityCodeGeneratorInfo {
+	readonly file_path: string;
+	readonly type_name: string;
+	readonly type_info_list: MetadataJsonTypeInfo[];
 }
 
-interface PropertyInfoList {
-	properties: PropertyInfo[];
-}
+type MetadataJsonPropertyInfoType = MetadataJsonPropertyInfo["types"][number];
 
-interface PropertyInfo {
-	name: string;
-	type: string[];
-	optional: boolean;
-}
-
-class EntityCodeGenerator {
+export class EntityCodeGenerator {
 	private readonly host: ts.CompilerHost;
 	private readonly program: ts.Program;
 	private readonly checker: ts.TypeChecker;
@@ -36,16 +32,23 @@ class EntityCodeGenerator {
 		this.checker = this.program.getTypeChecker();
 	}
 
-	public visitAllFiles() {
-		const list: Info[] = [];
+	public visitAllFiles(): EntityCodeGeneratorInfo[] {
+		const list: EntityCodeGeneratorInfo[] = [];
 		const visit = (node: ts.Node, sourceFile: ts.SourceFile) => {
 			const info = this.visit(node, sourceFile);
 			if (info) {
+				if (info.type_info_list.length === 0) {
+					throw new Error(
+						`Unsupported ${sourceFile.fileName} : ${node.getText()}`,
+					);
+				}
 				list.push(info);
 			}
-			ts.forEachChild(node, (n: ts.Node) => {
-				visit(n, sourceFile);
-			});
+			if (info !== false) {
+				ts.forEachChild(node, (n: ts.Node) => {
+					visit(n, sourceFile);
+				});
+			}
 		};
 		this.program
 			.getSourceFiles()
@@ -60,20 +63,27 @@ class EntityCodeGenerator {
 				});
 			});
 
-		console.log(JSON.stringify(list));
+		return list;
 	}
 
 	private isTargetFile(fileName: string): boolean {
 		return fileName.startsWith(`${process.cwd()}/src/entities`);
 	}
 
-	private visit(node: ts.Node, sourceFile: ts.SourceFile): Info | null {
+	private visit(
+		node: ts.Node,
+		sourceFile: ts.SourceFile,
+	): EntityCodeGeneratorInfo | null | false {
+		if (!this.isExported(node)) {
+			// Skip nodes that are not exported
+			return false;
+		}
 		if (ts.isInterfaceDeclaration(node)) {
 			//
 			return {
-				filename: sourceFile.fileName,
-				typename: node.name.text,
-				union: [
+				file_path: sourceFile.fileName,
+				type_name: node.name.text,
+				type_info_list: [
 					{ properties: this.getInterfaceProperties(node, this.checker) },
 				],
 			};
@@ -81,19 +91,28 @@ class EntityCodeGenerator {
 		if (ts.isTypeAliasDeclaration(node)) {
 			//
 			return {
-				filename: sourceFile.fileName,
-				typename: node.name.text,
-				union: this.getTypeAliasProperties(node, this.checker),
+				file_path: sourceFile.fileName,
+				type_name: node.name.text,
+				type_info_list: this.getTypeAliasProperties(node, this.checker),
 			};
 		}
 		return null;
 	}
 
+	isExported(node: ts.Node): boolean {
+		if (ts.isDeclarationStatement(node)) {
+			return (
+				(ts.getCombinedModifierFlags(node) & ts.ModifierFlags.Export) !== 0
+			);
+		}
+		return true;
+	}
+
 	private getInterfaceProperties(
 		node: ts.InterfaceDeclaration,
 		checker: ts.TypeChecker,
-	): PropertyInfo[] {
-		const properties: PropertyInfo[] = [];
+	): MetadataJsonPropertyInfo[] {
+		const properties: MetadataJsonPropertyInfo[] = [];
 
 		const collectProperties = (type: ts.Type) => {
 			for (const baseType of type.getBaseTypes() ?? []) {
@@ -113,22 +132,36 @@ class EntityCodeGenerator {
 					new Set(this.extractTypes(propType, checker)),
 				);
 				const optional = !!(prop.flags & ts.SymbolFlags.Optional);
-				properties.push({ name: prop.getName(), type: typeName, optional });
+				if (typeName.length === 0) {
+					throw new Error(`Unsupported ${prop.getName()}`);
+				}
+				properties.push({ name: prop.getName(), types: typeName, optional });
 			}
 		};
 		const type = checker.getTypeAtLocation(node);
 		collectProperties(type);
+
+		if (properties.length === 0) {
+			throw new Error(`Unsupported ${node.getText()}`);
+		}
+
 		return properties;
 	}
 
-	private extractTypes(type: ts.Type, checker: ts.TypeChecker): string[] {
+	private extractTypes(
+		type: ts.Type,
+		checker: ts.TypeChecker,
+	): MetadataJsonPropertyInfoType[] {
 		if (type.isUnion()) {
 			return type.types.flatMap((t) => this.classifyType(t, checker));
 		}
 		return this.classifyType(type, checker);
 	}
 
-	private classifyType(type: ts.Type, checker: ts.TypeChecker): string[] {
+	private classifyType(
+		type: ts.Type,
+		checker: ts.TypeChecker,
+	): MetadataJsonPropertyInfoType[] {
 		if (
 			(type.flags & ts.TypeFlags.String) |
 			(type.flags & ts.TypeFlags.StringLiteral)
@@ -168,13 +201,13 @@ class EntityCodeGenerator {
 			}
 			return ["object"];
 		}
-		throw new Error(`${typeName} : ${type}`);
+		throw new Error(`Unsupported ${typeName} : ${type}`);
 	}
 
 	private getTypeAliasProperties(
 		node: ts.TypeAliasDeclaration,
 		checker: ts.TypeChecker,
-	): PropertyInfoList[] {
+	): MetadataJsonTypeInfo[] {
 		node.name.text;
 		const type = node.type;
 		if (ts.isUnionTypeNode(type)) {
@@ -199,13 +232,13 @@ class EntityCodeGenerator {
 			}
 			return [{ properties: this.getPropertiesOfType(type, checker) }];
 		}
-		throw new Error(`${type}`);
+		throw new Error(`Unsupported ${type}`);
 	}
 
 	private getOmittedProperties(
 		type: ts.TypeReferenceNode,
 		checker: ts.TypeChecker,
-	): PropertyInfo[] {
+	): MetadataJsonPropertyInfo[] {
 		const [targetType, omitKeys] = type.typeArguments as unknown as [
 			ts.TypeNode,
 			ts.TypeNode,
@@ -240,8 +273,8 @@ class EntityCodeGenerator {
 	private getPropertiesOfType(
 		node: ts.TypeNode,
 		checker: ts.TypeChecker,
-	): PropertyInfo[] {
-		const properties = new Map<string, PropertyInfo>();
+	): MetadataJsonPropertyInfo[] {
+		const properties = new Map<string, MetadataJsonPropertyInfo>();
 
 		const collectProperties = (type: ts.Type) => {
 			for (const baseType of type.getBaseTypes() ?? []) {
@@ -251,13 +284,14 @@ class EntityCodeGenerator {
 			for (const prop of props) {
 				const propType = checker.getTypeOfSymbolAtLocation(prop, node);
 
-				const typeName = Array.from(
+				const typeNames = Array.from(
 					new Set(this.extractTypes(propType, checker)),
 				);
+
 				const optional = !!(prop.flags & ts.SymbolFlags.Optional);
 				properties.set(prop.getName(), {
 					name: prop.getName(),
-					type: typeName,
+					types: typeNames,
 					optional,
 				});
 			}
@@ -265,9 +299,10 @@ class EntityCodeGenerator {
 		const type = checker.getTypeAtLocation(node);
 		collectProperties(type);
 
+		if (properties.size === 0) {
+			throw new Error(`Unsupported ${node.getText()}`);
+		}
+
 		return Array.from(properties.values());
 	}
 }
-
-const c = new EntityCodeGenerator("./tsconfig.cjs.json");
-c.visitAllFiles();

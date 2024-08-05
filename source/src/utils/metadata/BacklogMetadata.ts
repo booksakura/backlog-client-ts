@@ -1,14 +1,23 @@
-import { getPropertyInfoJson } from "../../_metadata/PropertyInfoMap";
-import type { PropertySignature } from "../../_metadata/PropertySignature";
-import { PropertyInfo } from "./PropertyInfo";
+import type { EntityPropertySignature } from "../../_metadata/EntityPropertySignature";
+import {
+	createMetadataTypeInfo,
+	getEntityProperty,
+} from "../../_metadata/PropertyInfoMap";
+import { BacklogEntityMetadata } from "./BacklogEntityMetadata";
+
+export type BacklogMetadataPropertySignature = EntityPropertySignature;
 
 export class BacklogMetadata {
-	getPropertyList: PropertySignature = <T extends object>(
+	getEntityMetadata: BacklogMetadataPropertySignature = <T extends object>(
 		path: string,
-	): PropertyInfo<T>[] => {
-		const tmp = getPropertyInfoJson(path) ?? [];
-		return tmp.map(
-			(v) => new PropertyInfo(v.name as unknown as keyof T, v.type, v.optional),
-		);
+	): BacklogEntityMetadata<T> => {
+		const prop = getEntityProperty(path);
+		if (!prop) {
+			return new BacklogEntityMetadata(path, "", []);
+		}
+
+		const type_info_list = createMetadataTypeInfo(prop.type_info_list);
+
+		return new BacklogEntityMetadata(prop.path, prop.type_name, type_info_list);
 	};
 }
