@@ -40,6 +40,7 @@ export function getUserList(
 	return requestApiGet({
 		config,
 		path: "users",
+		params: undefined,
 		context,
 	});
 }
@@ -117,6 +118,7 @@ export function getOwnUser(
 	return requestApiGet({
 		config,
 		path: "users/myself",
+		params: undefined,
 		context: context,
 	});
 }

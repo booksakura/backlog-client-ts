@@ -31,6 +31,7 @@ export function getSpace(
 	return requestApiGet({
 		config,
 		path: "space",
+		params: undefined,
 		context,
 	});
 }
@@ -65,6 +66,7 @@ export function getSpaceLogo(
 	return requestApiGetFile({
 		config,
 		path: "space/image",
+		params: undefined,
 		context,
 	});
 }
@@ -81,6 +83,7 @@ export function getSpaceNotification(
 	return requestApiGet({
 		config,
 		path: "space/notification",
+		params: undefined,
 		context,
 	});
 }
@@ -116,6 +119,7 @@ export function getSpaceDiskUsage(
 	return requestApiGet({
 		config,
 		path: "space/diskUsage",
+		params: undefined,
 		context,
 	});
 }

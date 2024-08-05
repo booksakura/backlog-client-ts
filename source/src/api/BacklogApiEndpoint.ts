@@ -66,8 +66,8 @@ function createApiParam<T extends object>(
 export function requestApiGet<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<U>> {
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
@@ -75,14 +75,18 @@ export function requestApiGet<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.get<U>(api_path, param, options.context);
+	return request.get<U>({
+		path: api_path,
+		query: param,
+		context: options.context,
+	});
 }
 
 export function requestApiGetFile<T extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<BacklogResponseFile>> {
 	assert(options);
 	assert(options.config);
@@ -90,14 +94,17 @@ export function requestApiGetFile<T extends object>(options: {
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
-	return request.getFile(createApiPath(options, []), options.context);
+	return request.getFile({
+		path: createApiPath(options, []),
+		context: options.context,
+	});
 }
 
 export function requestApiPost<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -109,14 +116,19 @@ export function requestApiPost<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.post<U>(api_path, undefined, param, options.context);
+	return request.post<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+	});
 }
 
 export function requestApiPostData<U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
 	params: BacklogRequestBody;
-	context?: BacklogApiContext;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -131,14 +143,19 @@ export function requestApiPostData<U extends object>(options: {
 		},
 		[],
 	);
-	return request.post<U>(api_path, undefined, options.params, options.context);
+	return request.post<U>({
+		path: api_path,
+		query: undefined,
+		body: options.params,
+		context: options.context,
+	});
 }
 
 export function requestApiPostNoContent<T extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<BacklogResponseNoContent>> {
 	assert(options);
 	assert(options.config);
@@ -150,14 +167,19 @@ export function requestApiPostNoContent<T extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.postNoContent(api_path, undefined, param, options.context);
+	return request.postNoContent({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+	});
 }
 
 export function requestApiPut<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -169,14 +191,19 @@ export function requestApiPut<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.put<U>(api_path, undefined, param, options.context);
+	return request.put<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+	});
 }
 
 export function requestApiPatch<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -188,14 +215,19 @@ export function requestApiPatch<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.patch<U>(api_path, undefined, param, options.context);
+	return request.patch<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+	});
 }
 
 export function requestApiDelete<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -207,7 +239,12 @@ export function requestApiDelete<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.delete<U>(api_path, undefined, param, options.context);
+	return request.delete<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+	});
 }
 
 export function createUploadParam(options: {

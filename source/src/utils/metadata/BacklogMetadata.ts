@@ -13,11 +13,15 @@ export class BacklogMetadata {
 	): BacklogEntityMetadata<T> => {
 		const prop = getEntityProperty(path);
 		if (!prop) {
-			return new BacklogEntityMetadata(path, "", []);
+			return this.createEmptyEntityMetadata(path);
 		}
 
 		const type_info_list = createMetadataTypeInfo(prop.type_info_list);
 
 		return new BacklogEntityMetadata(prop.path, prop.type_name, type_info_list);
 	};
+
+	createEmptyEntityMetadata<T>(path: string): BacklogEntityMetadata<T> {
+		return new BacklogEntityMetadata(path, "", []);
+	}
 }

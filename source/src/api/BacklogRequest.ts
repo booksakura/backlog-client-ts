@@ -5,6 +5,8 @@ import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/
 import type {
 	BacklogRequestBody,
 	BacklogRequestOption,
+	BacklogRequestOptions,
+	BacklogRequestOptionsGet,
 } from "../contracts/api/BacklogRequestOption";
 import type { BacklogRequestResolver } from "../contracts/api/BacklogRequestResolver";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
@@ -24,6 +26,7 @@ import {
 	cloneHeader,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
+import { BacklogDataVerifierConstant } from "./BacklogDataVerifierConstant";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
 import { BacklogResponseNoContent as BacklogResponseNoContentImpl } from "./BacklogResponseNoContent";
@@ -54,23 +57,30 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	async get<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptionsGet,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "GET",
-			path,
-			query,
-			context,
+			path: options.path,
+			query: options.query,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
+		return new BacklogResponseImpl<T>({
+			request: { url, options: opt },
 			response,
 			data: t,
+			verify: {
+				verifier: new BacklogDataVerifierConstant({
+					verify: false,
+				}),
+			},
 		});
 	}
 
@@ -85,136 +95,174 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	async getFile(
-		path: string,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptionsGet,
 	): Promise<BacklogResponse<BacklogResponseFile>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "GET",
-			path,
-			context,
+			path: options.path,
+			context: options.context,
 		});
 
 		const f = new BacklogResponseFileImpl({
 			response: response,
 		});
 
-		return new BacklogResponseImpl({
-			request: { url, options },
+		return new BacklogResponseImpl<BacklogResponseFile>({
+			request: { url, options: opt },
 			response,
 			data: f,
+			verify: {
+				verifier: new BacklogDataVerifierConstant({
+					verify: true,
+				}),
+			},
 		});
 	}
 
 	async post<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "POST",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
+		return new BacklogResponseImpl<T>({
+			request: { url, options: opt },
 			response,
 			data: t,
+			verify: {
+				verifier: new BacklogDataVerifierConstant({
+					verify: false,
+				}),
+			},
 		});
 	}
 
 	async postNoContent(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions,
 	): Promise<BacklogResponse<BacklogResponseNoContent>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "POST",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
-		return new BacklogResponseImpl({
-			request: { url, options },
+		return new BacklogResponseImpl<BacklogResponseNoContent>({
+			request: { url, options: opt },
 			response,
 			data: new BacklogResponseNoContentImpl({ response }),
+			verify: {
+				verifier: new BacklogDataVerifierConstant({
+					verify: true,
+				}),
+			},
 		});
 	}
 
 	async put<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "PUT",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
+		return new BacklogResponseImpl<T>({
+			request: { url, options: opt },
 			response,
 			data: t,
+			verify: {
+				verifier: new BacklogDataVerifierConstant({
+					verify: false,
+				}),
+			},
 		});
 	}
 
 	async patch<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "PATCH",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
+		return new BacklogResponseImpl<T>({
+			request: { url, options: opt },
 			response,
 			data: t,
+			verify: {
+				verifier: new BacklogDataVerifierConstant({
+					verify: false,
+				}),
+			},
 		});
 	}
 
 	async delete<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "DELETE",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
+		return new BacklogResponseImpl<T>({
+			request: { url, options: opt },
 			response,
 			data: t,
+			verify: {
+				verifier: new BacklogDataVerifierConstant({
+					verify: false,
+				}),
+			},
 		});
 	}
 

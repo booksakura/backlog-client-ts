@@ -15,6 +15,10 @@ export class BacklogEntityMetadata<T> {
 		return this.type_name;
 	}
 
+	verify(value: unknown, options?: { strict: boolean }): boolean {
+		return 0 < this.getTypeInfo(value, options).length;
+	}
+
 	getTypeInfo(
 		value: unknown,
 		options?: { strict: boolean },

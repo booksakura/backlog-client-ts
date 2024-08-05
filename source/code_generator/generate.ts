@@ -85,6 +85,7 @@ ${signature.join("\n")}
 }
 
 function main() {
+	// TODO: remove dup def
 	const c = new EntityCodeGenerator("./tsconfig.cjs.json");
 
 	const infos = c.visitAllFiles();

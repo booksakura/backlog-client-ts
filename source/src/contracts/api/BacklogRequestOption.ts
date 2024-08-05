@@ -1,3 +1,5 @@
+import type { BacklogApiContext } from "./BacklogApiContext";
+
 export type BacklogTypedArray =
 	| Int8Array
 	| Uint8Array
@@ -29,3 +31,13 @@ export type BacklogRequestOption = {
 	signal?: AbortSignal;
 	[key: string]: unknown;
 };
+
+export interface BacklogRequestOptions {
+	path: string;
+	query?: URLSearchParams;
+	body?: BacklogRequestBody;
+	context?: BacklogApiContext;
+}
+
+export interface BacklogRequestOptionsGet
+	extends Omit<BacklogRequestOptions, "body"> {}
