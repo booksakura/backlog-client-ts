@@ -4,6 +4,7 @@ import type { BacklogRequestBody } from "../contracts/api/BacklogRequestOption";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
+import type { PostAttachmentFileParams } from "../endpoints/params/PostAttachmentFileParams";
 import {
 	assert,
 	createURLSearchParams,
@@ -207,4 +208,31 @@ export function requestApiDelete<T extends object, U extends object>(options: {
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
 	return request.delete<U>(api_path, undefined, param, options.context);
+}
+
+export function createUploadParam(options: {
+	params: PostAttachmentFileParams;
+}): {
+	contents: Blob;
+	filename?: string;
+} {
+	assert(options.params);
+	assert(options.params.contents);
+	let contents = options.params.contents;
+	let filename = options.params.filename;
+
+	if (contents instanceof File) {
+		if (!filename) {
+			filename = contents.name;
+		}
+	} else if (contents instanceof Blob) {
+		// NOP
+	} else {
+		contents = new Blob([contents], { type: "text/plain" });
+	}
+
+	return {
+		contents,
+		filename,
+	};
 }
