@@ -16,7 +16,7 @@ This library allows you to easily interact with the Backlog API v2.
 
 ### JSR
 
-Install using the [@booksakura/backlog-client-ts](https://jsr.io/@booksakura/backlog-client-ts) package manager:
+Install using the [JSR](https://jsr.io/@booksakura/backlog-client-ts) package manager:
 
 ```bash
 # npm
@@ -157,13 +157,78 @@ async function fetchSpace() {
 fetchSpace();
 ```
 
-## Samples
+
+## Example
+
+### Download File
+
+```js
+// Node.js
+const { BacklogConfig, getSpaceLogo } = require("@booksakura/backlog-client-ts");
+const fs = require("node:fs");
+
+const date = (await getSpaceLogo(config)).data();
+const buffer = Buffer.from(await date.arrayBuffer());
+
+fs.writeFileSync("spacelogo.png", buffer);
+
+// browser
+const date = (await client.getSpaceLogo()).data();
+const blob = await date.blob();
+
+const object_url = URL.createObjectURL(blob);
+const element = window.document.querySelector("#logo");
+element.src = object_url;
+```
+
+### Uoload File
+
+```js
+// Node.js
+const { BacklogConfig, postAttachmentFile } = require("@booksakura/backlog-client-ts");
+const fs = require("node:fs");
+const { Blob } = require("node:buffer");
+
+const buffer = fs.readFileSync("logo.png");
+const blob = new Blob([buffer]);
+
+const date = (
+  await postAttachmentFile(config, {
+    contents: blob,
+    filename: "logo.png",
+  })
+).data();
+console.log(date); // { id: 1234567890, name: 'logo.png', size: 12345 }
+
+// text file
+const contents = "AttachmentFile Sample Text";
+const date = (
+  await postAttachmentFile(config, {
+    contents: contents,
+    filename: "sample.txt",
+  })
+).data();
+console.log(date); // { id: 1234567890, name: 'sample.txt', size: 26 }
+
+// browser
+// <input type="file" id="upload_file" >
+const element = window.document.querySelector("#upload_file");
+const file = element.files[0];
+
+const date = (
+  await client.postAttachmentFile({
+    contents: file,
+    // filename omitted, file.name is used.
+  })
+).data();
+console.log(date); // { id: 1234567890, name: 'abc.png', size: 12345 }
+```
 
 ### Aborting Requests
 
 ```js
 try {
-  const space = await client.getSpace({
+  const space = await getSpace(config, {
     requestOptions: {
       signal: AbortSignal.timeout(1000 * 5), // timeout 5 sec.
     },
