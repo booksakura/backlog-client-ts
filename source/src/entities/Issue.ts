@@ -27,11 +27,11 @@ export interface Issue {
 	readonly category: Category[];
 	readonly versions: Version[];
 	readonly milestone: Milestone[];
-	readonly startDate?: DateTimeTzString;
-	readonly dueDate?: DateTimeTzString;
-	readonly estimatedHours?: number;
-	readonly actualHours?: number;
-	readonly parentIssueId?: number;
+	readonly startDate: DateTimeTzString | null;
+	readonly dueDate: DateTimeTzString | null;
+	readonly estimatedHours: number | null;
+	readonly actualHours: number | null;
+	readonly parentIssueId: number | null;
 	readonly createdUser: User;
 	readonly created: DateTimeTzString;
 	readonly updatedUser: User;
