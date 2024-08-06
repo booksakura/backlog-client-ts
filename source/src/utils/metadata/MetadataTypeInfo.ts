@@ -5,16 +5,23 @@ export interface MatchDetail {
 	matchStrict: boolean;
 	extraKeys: string[];
 	missingKeys: string[];
-	differenceKeys: {
-		key: string;
-		actual: unknown;
-		expected: string;
-	}[];
+	differenceKeys: MatchDetailDifferenceKey[];
+}
+
+interface MatchDetailDifferenceKey {
+	key: string;
+	actual: unknown;
+	expected: string;
 }
 
 //
 export class MetadataTypeInfo<T> {
-	constructor(private readonly properties: MetadataPropertyInfo<T>[]) {}
+	private readonly props: Map<string, MetadataPropertyInfo<T>>;
+	constructor(private readonly properties: MetadataPropertyInfo<T>[]) {
+		this.props = new Map<string, MetadataPropertyInfo<T>>(
+			this.properties.map((v) => [String(v.getName()), v]),
+		);
+	}
 
 	matchType(
 		value: unknown,
@@ -28,33 +35,39 @@ export class MetadataTypeInfo<T> {
 	}
 
 	matchTypeDetail(value: unknown): MatchDetail {
-		const defkeys = this.properties.map((v) => `${String(v.getName())}`);
+		// const defkeys = this.properties.map((v) => `${String(v.getName())}`);
 
 		if (value == null || typeof value !== "object") {
 			return {
 				match: false,
 				matchStrict: false,
 				extraKeys: [],
-				missingKeys: defkeys,
+				missingKeys: Array.from(this.props.keys()),
 				differenceKeys: [],
 			};
 		}
-		const extra_keys = new Set(Object.keys(value) as (keyof object)[]);
-		const missing_keys = new Set(defkeys);
-		const difference_keys: {
-			key: string;
-			actual: unknown;
-			expected: string;
-		}[] = [];
 
-		for (const datakey of extra_keys) {
-			const prop = this.getPropertyInfoByName(datakey);
+		const extra_keys = new Set<string>();
+		const missing_keys = new Set<string>();
+		const difference_keys: MatchDetailDifferenceKey[] = [];
+
+		const all_keys = new Set([
+			...(this.props.keys() as keyof object),
+			...(Object.keys(value) as keyof object),
+		]);
+
+		for (const datakey of all_keys) {
+			const prop = this.props.get(datakey);
 			if (!prop) {
+				extra_keys.add(datakey);
 				continue;
 			}
-			extra_keys.delete(datakey);
-			missing_keys.delete(datakey);
-
+			if (!(datakey in value)) {
+				if (!prop.isOptional()) {
+					missing_keys.add(datakey);
+				}
+				continue;
+			}
 			const val = value[datakey];
 			if (prop.matchProperty(val)) {
 				continue;
