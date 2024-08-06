@@ -241,6 +241,21 @@ try {
 }
 ```
 
+### Get Response Header
+
+```js
+const space = await getSpace(config);
+
+const response = space.getResponse();
+// Get Response Header
+console.log(response.getHeader("date"));
+// Rate Limit
+console.log(response.getRateLimitLimit());
+console.log(response.getRateLimitRemaining());
+console.log(response.getRateLimitReset());
+
+```
+
 ### Custom Fetch
 
 ```js
