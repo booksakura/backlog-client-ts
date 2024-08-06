@@ -15,15 +15,16 @@ export class MetadataPropertyInfo<T> {
 		return this.optional;
 	}
 
-	matchProperty(propName: string | keyof T, value: unknown): boolean {
-		if (`${String(this.name)}` !== `${String(propName)}`) {
-			return false;
-		}
+	matchProperty(value: unknown): boolean {
 		for (const type of this.types) {
 			if (type.matchType(value)) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	toString(): string {
+		return `${String(this.name)}${this.isOptional() ? "?" : ""}: ${this.types.join("|")}`;
 	}
 }

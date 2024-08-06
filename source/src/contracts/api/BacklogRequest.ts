@@ -9,7 +9,7 @@ import type { BacklogResponseNoContent } from "./BacklogResponseNoContent";
 
 export interface BacklogRequest {
 	get<T extends object>(
-		options: BacklogRequestOptionsGet,
+		options: BacklogRequestOptionsGet<T>,
 	): Promise<BacklogResponse<T>>;
 
 	getFile(options: { path: string; context?: BacklogApiContext }): Promise<
@@ -17,22 +17,22 @@ export interface BacklogRequest {
 	>;
 
 	post<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>>;
 
 	postNoContent(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<object>,
 	): Promise<BacklogResponse<BacklogResponseNoContent>>;
 
 	put<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>>;
 
 	patch<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>>;
 
 	delete<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>>;
 }

@@ -55,7 +55,7 @@ ${JSON.stringify(property_map)}
 	);
 }
 
-function createEntityPropertySignature(infos: EntityCodeGeneratorInfo[]) {
+function createEntityPath2TypeSignature(infos: EntityCodeGeneratorInfo[]) {
 	const import_statements: string[] = [];
 	const signature: string[] = [];
 	for (const info of infos) {
@@ -66,30 +66,30 @@ function createEntityPropertySignature(infos: EntityCodeGeneratorInfo[]) {
 		import_statements.push(
 			`import type { ${type_name} as ${alias} } from "${import_path}";`,
 		);
-		signature.push(`(path: "${path}"): BacklogEntityMetadata<${alias}>;`);
+		signature.push(`(path: "${path}"): MetaTypeKey<${alias}>;`);
+		signature.push(`(path: "${path}[]"): MetaTypeKey<${alias}[]>;`); // array type
 	}
 
 	const file_content = `// automatically generated
-import type { BacklogEntityMetadata } from "../utils/metadata/BacklogEntityMetadata";
+import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
 ${import_statements.join("\n")}
 
-export type EntityPropertySignature = {
+export type EntityPath2TypeSignature = {
 ${signature.join("\n")}
 };
 `;
 
 	fs.writeFileSync(
-		`${SRC_PATH_BASE}/_metadata/EntityPropertySignature.ts`,
+		`${SRC_PATH_BASE}/_metadata/EntityPath2TypeSignature.ts`,
 		file_content,
 	);
 }
 
 function main() {
-	// TODO: remove dup def
 	const c = new EntityCodeGenerator("./tsconfig.cjs.json");
 
 	const infos = c.visitAllFiles();
-	createEntityPropertySignature(infos);
+	createEntityPath2TypeSignature(infos);
 	createEntityPropertyMap(infos);
 }
 

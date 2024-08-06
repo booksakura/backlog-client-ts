@@ -26,7 +26,7 @@ import {
 	cloneHeader,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
-import { BacklogDataVerifierConstant } from "./BacklogDataVerifierConstant";
+import { BacklogDataValidatorConstant } from "./BacklogDataValidatorConstant";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
 import { BacklogResponseNoContent as BacklogResponseNoContentImpl } from "./BacklogResponseNoContent";
@@ -57,7 +57,7 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	async get<T extends object>(
-		options: BacklogRequestOptionsGet,
+		options: BacklogRequestOptionsGet<T>,
 	): Promise<BacklogResponse<T>> {
 		const {
 			response,
@@ -76,10 +76,12 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options: opt },
 			response,
 			data: t,
-			verify: {
-				verifier: new BacklogDataVerifierConstant({
-					verify: false,
-				}),
+			validate: {
+				validator:
+					options.validator?.entity_key ??
+					new BacklogDataValidatorConstant({
+						validate: false,
+					}),
 			},
 		});
 	}
@@ -95,7 +97,7 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	async getFile(
-		options: BacklogRequestOptionsGet,
+		options: BacklogRequestOptionsGet<object>,
 	): Promise<BacklogResponse<BacklogResponseFile>> {
 		const {
 			response,
@@ -115,16 +117,16 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options: opt },
 			response,
 			data: f,
-			verify: {
-				verifier: new BacklogDataVerifierConstant({
-					verify: true,
+			validate: {
+				validator: new BacklogDataValidatorConstant({
+					validate: true,
 				}),
 			},
 		});
 	}
 
 	async post<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
 		const {
 			response,
@@ -144,16 +146,16 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options: opt },
 			response,
 			data: t,
-			verify: {
-				verifier: new BacklogDataVerifierConstant({
-					verify: false,
+			validate: {
+				validator: new BacklogDataValidatorConstant({
+					validate: false,
 				}),
 			},
 		});
 	}
 
 	async postNoContent(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<object>,
 	): Promise<BacklogResponse<BacklogResponseNoContent>> {
 		const {
 			response,
@@ -171,16 +173,16 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options: opt },
 			response,
 			data: new BacklogResponseNoContentImpl({ response }),
-			verify: {
-				verifier: new BacklogDataVerifierConstant({
-					verify: true,
+			validate: {
+				validator: new BacklogDataValidatorConstant({
+					validate: true,
 				}),
 			},
 		});
 	}
 
 	async put<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
 		const {
 			response,
@@ -200,16 +202,16 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options: opt },
 			response,
 			data: t,
-			verify: {
-				verifier: new BacklogDataVerifierConstant({
-					verify: false,
+			validate: {
+				validator: new BacklogDataValidatorConstant({
+					validate: false,
 				}),
 			},
 		});
 	}
 
 	async patch<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
 		const {
 			response,
@@ -229,16 +231,16 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options: opt },
 			response,
 			data: t,
-			verify: {
-				verifier: new BacklogDataVerifierConstant({
-					verify: false,
+			validate: {
+				validator: new BacklogDataValidatorConstant({
+					validate: false,
 				}),
 			},
 		});
 	}
 
 	async delete<T extends object>(
-		options: BacklogRequestOptions,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
 		const {
 			response,
@@ -258,9 +260,9 @@ export class BacklogRequest implements BacklogRequestContract {
 			request: { url, options: opt },
 			response,
 			data: t,
-			verify: {
-				verifier: new BacklogDataVerifierConstant({
-					verify: false,
+			validate: {
+				validator: new BacklogDataValidatorConstant({
+					validate: false,
 				}),
 			},
 		});

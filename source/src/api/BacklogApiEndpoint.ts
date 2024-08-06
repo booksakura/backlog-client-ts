@@ -11,6 +11,7 @@ import {
 	joinUrlPath,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
+import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
 
 function v2path(path: string): string {
 	return joinUrlPath("/api/v2/", path);
@@ -68,6 +69,9 @@ export function requestApiGet<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
@@ -79,6 +83,9 @@ export function requestApiGet<T extends object, U extends object>(options: {
 		path: api_path,
 		query: param,
 		context: options.context,
+		validator: {
+			entity_key: options.validator?.entity_key,
+		},
 	});
 }
 

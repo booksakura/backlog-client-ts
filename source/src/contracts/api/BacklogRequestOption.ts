@@ -1,3 +1,4 @@
+import type { MetaTypeKey } from "../../utils/metadata/MetaTypeKey";
 import type { BacklogApiContext } from "./BacklogApiContext";
 
 export type BacklogTypedArray =
@@ -32,12 +33,15 @@ export type BacklogRequestOption = {
 	[key: string]: unknown;
 };
 
-export interface BacklogRequestOptions {
+export interface BacklogRequestOptions<T> {
 	path: string;
 	query?: URLSearchParams;
 	body?: BacklogRequestBody;
 	context?: BacklogApiContext;
+	validator?: {
+		entity_key?: MetaTypeKey<T>;
+	};
 }
 
-export interface BacklogRequestOptionsGet
-	extends Omit<BacklogRequestOptions, "body"> {}
+export interface BacklogRequestOptionsGet<T>
+	extends Omit<BacklogRequestOptions<T>, "body"> {}

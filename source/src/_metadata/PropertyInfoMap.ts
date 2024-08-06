@@ -9,7 +9,7 @@ export function getEntityProperty(path: string): MetadataJson | undefined {
 	return prop;
 }
 
-export function createMetadataTypeInfo<T extends object>(
+export function createMetadataTypeInfo<T>(
 	type_info_list: MetadataJsonTypeInfo[],
 ): MetadataTypeInfo<T>[] {
 	return type_info_list.map(

@@ -1,8 +1,8 @@
 import { BacklogAuthRequestResolver as BacklogAuthRequestResolverImple } from "../api/BacklogAuthRequestResolver";
-import { BacklogDataVerifier as BacklogDataVerifierImple } from "../api/BacklogDataVerifier";
+import { BacklogDataValidator as BacklogDataValidatorImple } from "../api/BacklogDataValidator";
 import { BacklogHttpResponse as BacklogHttpResponseImple } from "../api/BacklogHttpResponse";
 import { BacklogRequest as BacklogRequestImple } from "../api/BacklogRequest";
-import type { BacklogDataVerifier as BacklogDataVerifierContract } from "../contracts/api/BacklogDataVerifier";
+import type { BacklogDataValidator as BacklogDataValidatorContract } from "../contracts/api/BacklogDataValidator";
 import type { BacklogHttpResponse as BacklogHttpResponseContract } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
 import type { BacklogRequestResolver as BacklogRequestResolverContract } from "../contracts/api/BacklogRequestResolver";
@@ -15,7 +15,7 @@ import type {
 } from "./di/BacklogDIContainer";
 
 export type BacklogClassName =
-	| "BacklogDataVerifier"
+	| "BacklogDataValidator"
 	| "BacklogHttpFetcher"
 	| "BacklogHttpResponse"
 	| "BacklogRequestResolver"
@@ -23,9 +23,9 @@ export type BacklogClassName =
 
 export type BindSignature = {
 	<T extends object>(
-		className: "BacklogDataVerifier",
+		className: "BacklogDataValidator",
 		dependencies?: object,
-	): BacklogDataVerifierContract<T>;
+	): BacklogDataValidatorContract<T>;
 	(
 		className: "BacklogHttpFetcher",
 		dependencies?: object,
@@ -42,7 +42,7 @@ export type BindSignature = {
 };
 
 export function initBacklogService(container: BacklogDIContainer) {
-	bind(container, "BacklogDataVerifier", BacklogDataVerifierImple);
+	bind(container, "BacklogDataValidator", BacklogDataValidatorImple);
 	bind(container, "BacklogHttpFetcher", BacklogHttpFetcherImple);
 	bind(container, "BacklogHttpResponse", BacklogHttpResponseImple);
 	bind(container, "BacklogRequestResolver", BacklogAuthRequestResolverImple);

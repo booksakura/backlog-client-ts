@@ -34,4 +34,8 @@ export class MetadataPropertyInfoTypeType implements MetadataPropertyInfoType {
 				return typeof value === "object";
 		}
 	}
+
+	toString(): string {
+		return this.type;
+	}
 }

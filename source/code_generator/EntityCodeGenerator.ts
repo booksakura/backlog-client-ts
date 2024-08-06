@@ -112,7 +112,7 @@ export class EntityCodeGenerator {
 		node: ts.InterfaceDeclaration,
 		checker: ts.TypeChecker,
 	): MetadataJsonPropertyInfo[] {
-		const properties: MetadataJsonPropertyInfo[] = [];
+		const properties = new Map<string, MetadataJsonPropertyInfo>();
 
 		const collectProperties = (type: ts.Type) => {
 			for (const baseType of type.getBaseTypes() ?? []) {
@@ -135,17 +135,21 @@ export class EntityCodeGenerator {
 				if (typeName.length === 0) {
 					throw new Error(`Unsupported ${prop.getName()}`);
 				}
-				properties.push({ name: prop.getName(), types: typeName, optional });
+				properties.set(prop.getName(), {
+					name: prop.getName(),
+					types: typeName,
+					optional,
+				});
 			}
 		};
 		const type = checker.getTypeAtLocation(node);
 		collectProperties(type);
 
-		if (properties.length === 0) {
+		if (properties.size === 0) {
 			throw new Error(`Unsupported ${node.getText()}`);
 		}
 
-		return properties;
+		return Array.from(properties.values());
 	}
 
 	private extractTypes(

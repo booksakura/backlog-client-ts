@@ -1,5 +1,17 @@
 import type { MetadataPropertyInfo } from "./MetadataPropertyInfo";
 
+export interface MatchDetail {
+	match: boolean;
+	matchStrict: boolean;
+	extraKeys: string[];
+	missingKeys: string[];
+	differenceKeys: {
+		key: string;
+		actual: unknown;
+		expected: string;
+	}[];
+}
+
 //
 export class MetadataTypeInfo<T> {
 	constructor(private readonly properties: MetadataPropertyInfo<T>[]) {}
@@ -15,12 +27,7 @@ export class MetadataTypeInfo<T> {
 		return match.match;
 	}
 
-	private matchTypeDetail(value: unknown): {
-		match: boolean;
-		matchStrict: boolean;
-		extraKeys: string[];
-		missingKeys: string[];
-	} {
+	matchTypeDetail(value: unknown): MatchDetail {
 		const defkeys = this.properties.map((v) => `${String(v.getName())}`);
 
 		if (value == null || typeof value !== "object") {
@@ -29,29 +36,45 @@ export class MetadataTypeInfo<T> {
 				matchStrict: false,
 				extraKeys: [],
 				missingKeys: defkeys,
+				differenceKeys: [],
 			};
 		}
 		const extra_keys = new Set(Object.keys(value) as (keyof object)[]);
 		const missing_keys = new Set(defkeys);
+		const difference_keys: {
+			key: string;
+			actual: unknown;
+			expected: string;
+		}[] = [];
 
 		for (const datakey of extra_keys) {
 			const prop = this.getPropertyInfoByName(datakey);
 			if (!prop) {
 				continue;
 			}
-
-			if (!prop.matchProperty(datakey, value[datakey])) {
-				continue;
-			}
 			extra_keys.delete(datakey);
 			missing_keys.delete(datakey);
+
+			const val = value[datakey];
+			if (prop.matchProperty(val)) {
+				continue;
+			}
+			difference_keys.push({
+				key: datakey,
+				expected: `${prop}`,
+				actual: val,
+			});
 		}
 
 		return {
-			match: false,
-			matchStrict: extra_keys.size === 0 && missing_keys.size === 0,
+			match: missing_keys.size === 0 && difference_keys.length === 0,
+			matchStrict:
+				missing_keys.size === 0 &&
+				extra_keys.size === 0 &&
+				difference_keys.length === 0,
 			extraKeys: Array.from(extra_keys),
 			missingKeys: Array.from(missing_keys),
+			differenceKeys: difference_keys,
 		};
 	}
 
