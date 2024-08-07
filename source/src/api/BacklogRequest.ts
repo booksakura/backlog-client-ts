@@ -1,5 +1,6 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
+import type { BacklogDataValidator } from "../contracts/api/BacklogDataValidator";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
 import type {
@@ -21,11 +22,13 @@ import { BacklogApiError } from "../errors/BacklogApiError";
 import type { BacklogApiErrorDetailList } from "../errors/BacklogApiErrorDetailList";
 import { BacklogApiTooManyRequestsError } from "../errors/BacklogApiTooManyRequestsError";
 import { BacklogApiUnexpectedError } from "../errors/BacklogApiUnexpectedError";
+import type { RequestMethod } from "../types/RequestMethod";
 import {
 	assert,
 	cloneHeader,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
+import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
 import { BacklogDataValidatorConstant } from "./BacklogDataValidatorConstant";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
@@ -73,17 +76,12 @@ export class BacklogRequest implements BacklogRequestContract {
 		const t = await this.convertJson<T>(response);
 
 		return new BacklogResponseImpl<T>({
-			request: { url, options: opt },
-			response,
-			data: t,
-			validate: {
-				validator:
-					options.internal?.validator?.entity_key ??
-					new BacklogDataValidatorConstant({
-						validate: false,
-					}),
+			...this.createInternal("GET", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
 			},
-			spec: options.internal?.spec,
 		});
 	}
 
@@ -115,13 +113,17 @@ export class BacklogRequest implements BacklogRequestContract {
 		});
 
 		return new BacklogResponseImpl<BacklogResponseFile>({
-			request: { url, options: opt },
-			response,
-			data: f,
-			validate: {
-				validator: new BacklogDataValidatorConstant({
-					validate: true,
-				}),
+			...this.createInternal("GET", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: f,
+				// overwrites
+				validate: {
+					validator: new BacklogDataValidatorConstant({
+						validate: true,
+					}),
+				},
 			},
 		});
 	}
@@ -144,13 +146,11 @@ export class BacklogRequest implements BacklogRequestContract {
 		const t = await this.convertJson<T>(response);
 
 		return new BacklogResponseImpl<T>({
-			request: { url, options: opt },
-			response,
-			data: t,
-			validate: {
-				validator: new BacklogDataValidatorConstant({
-					validate: false,
-				}),
+			...this.createInternal("POST", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
 			},
 		});
 	}
@@ -171,13 +171,17 @@ export class BacklogRequest implements BacklogRequestContract {
 		});
 
 		return new BacklogResponseImpl<BacklogResponseNoContent>({
-			request: { url, options: opt },
-			response,
-			data: new BacklogResponseNoContentImpl({ response }),
-			validate: {
-				validator: new BacklogDataValidatorConstant({
-					validate: true,
-				}),
+			...this.createInternal("POST", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: new BacklogResponseNoContentImpl({ response }),
+				// overwrites
+				validate: {
+					validator: new BacklogDataValidatorConstant({
+						validate: true,
+					}),
+				},
 			},
 		});
 	}
@@ -200,13 +204,11 @@ export class BacklogRequest implements BacklogRequestContract {
 		const t = await this.convertJson<T>(response);
 
 		return new BacklogResponseImpl<T>({
-			request: { url, options: opt },
-			response,
-			data: t,
-			validate: {
-				validator: new BacklogDataValidatorConstant({
-					validate: false,
-				}),
+			...this.createInternal("PUT", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
 			},
 		});
 	}
@@ -229,13 +231,11 @@ export class BacklogRequest implements BacklogRequestContract {
 		const t = await this.convertJson<T>(response);
 
 		return new BacklogResponseImpl<T>({
-			request: { url, options: opt },
-			response,
-			data: t,
-			validate: {
-				validator: new BacklogDataValidatorConstant({
-					validate: false,
-				}),
+			...this.createInternal("PATCH", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
 			},
 		});
 	}
@@ -258,13 +258,11 @@ export class BacklogRequest implements BacklogRequestContract {
 		const t = await this.convertJson<T>(response);
 
 		return new BacklogResponseImpl<T>({
-			request: { url, options: opt },
-			response,
-			data: t,
-			validate: {
-				validator: new BacklogDataValidatorConstant({
-					validate: false,
-				}),
+			...this.createInternal("DELETE", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
 			},
 		});
 	}
@@ -447,5 +445,32 @@ export class BacklogRequest implements BacklogRequestContract {
 			response: res,
 			error_details: error_list,
 		});
+	}
+
+	private createInternal<T extends object>(
+		method: RequestMethod,
+		options: BacklogRequestOptionsGet<T>,
+	): {
+		validate: {
+			validator: MetaTypeKey<T> | BacklogDataValidator<T>;
+		};
+		spec: {
+			endpoint?: string; // todo remove optional
+			method: RequestMethod;
+		};
+	} {
+		return {
+			validate: {
+				validator:
+					options.internal.validator?.entity_key ??
+					new BacklogDataValidatorConstant({
+						validate: false,
+					}),
+			},
+			spec: {
+				endpoint: options.internal?.endpoint,
+				method: method,
+			},
+		};
 	}
 }

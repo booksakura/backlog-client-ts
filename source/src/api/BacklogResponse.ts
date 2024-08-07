@@ -23,8 +23,8 @@ export class BacklogResponse<T extends object>
 			validate: {
 				validator: MetaTypeKey<T> | BacklogDataValidatorContract<T>;
 			};
-			spec?: {
-				endpoint: string;
+			spec: {
+				endpoint?: string; // todo remove optional
 				method: RequestMethod;
 			};
 		},
@@ -52,7 +52,7 @@ export class BacklogResponse<T extends object>
 
 	getSpec(): BacklogApiSpec {
 		const meta = new BacklogMetadata<T>();
-		if (this.options.spec) {
+		if (this.options.spec?.endpoint && this.options.spec?.method) {
 			const spec = meta.getApiSpec(
 				this.options.spec.endpoint,
 				this.options.spec.method,

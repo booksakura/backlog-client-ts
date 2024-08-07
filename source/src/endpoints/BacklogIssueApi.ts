@@ -99,6 +99,9 @@ export function addIssue(
 		path: "issues",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue"),
+		},
 	});
 }
 
@@ -140,6 +143,9 @@ export function updateIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue"),
+		},
 	});
 }
 
@@ -159,6 +165,9 @@ export function deleteIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue"),
+		},
 	});
 }
 

@@ -66,28 +66,19 @@ function createApiParam<T extends object>(
 	return param;
 }
 
-function createInternalOption<U extends object>(
-	method: RequestMethod,
-	options: {
-		path: string;
-		validator?: {
-			entity_key: MetaTypeKey<U>;
-		};
-	},
-) {
+function createInternalOption<U extends object>(options: {
+	path: string;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
+}) {
 	const internal: {
 		validator?: {
 			entity_key: MetaTypeKey<U>;
 		};
-		spec: {
-			endpoint: string;
-			method: RequestMethod;
-		};
+		endpoint: string;
 	} = {
-		spec: {
-			endpoint: v2path(options.path),
-			method: method,
-		},
+		endpoint: v2path(options.path),
 	};
 	if (options.validator?.entity_key) {
 		internal.validator = {
@@ -116,7 +107,7 @@ export function requestApiGet<T extends object, U extends object>(options: {
 		path: api_path,
 		query: param,
 		context: options.context,
-		internal: createInternalOption("GET", options),
+		internal: createInternalOption(options),
 	});
 }
 
@@ -135,6 +126,9 @@ export function requestApiGetFile<T extends object>(options: {
 	return request.getFile({
 		path: createApiPath(options, []),
 		context: options.context,
+		internal: {
+			endpoint: v2path(options.path),
+		},
 	});
 }
 
@@ -143,6 +137,9 @@ export function requestApiPost<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -159,6 +156,7 @@ export function requestApiPost<T extends object, U extends object>(options: {
 		query: undefined,
 		body: param,
 		context: options.context,
+		internal: createInternalOption(options),
 	});
 }
 
@@ -167,6 +165,9 @@ export function requestApiPostData<U extends object>(options: {
 	path: string;
 	params: BacklogRequestBody;
 	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -186,6 +187,7 @@ export function requestApiPostData<U extends object>(options: {
 		query: undefined,
 		body: options.params,
 		context: options.context,
+		internal: createInternalOption(options),
 	});
 }
 
@@ -210,6 +212,7 @@ export function requestApiPostNoContent<T extends object>(options: {
 		query: undefined,
 		body: param,
 		context: options.context,
+		internal: createInternalOption(options),
 	});
 }
 
@@ -218,6 +221,9 @@ export function requestApiPut<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -234,6 +240,7 @@ export function requestApiPut<T extends object, U extends object>(options: {
 		query: undefined,
 		body: param,
 		context: options.context,
+		internal: createInternalOption(options),
 	});
 }
 
@@ -242,6 +249,9 @@ export function requestApiPatch<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -258,6 +268,7 @@ export function requestApiPatch<T extends object, U extends object>(options: {
 		query: undefined,
 		body: param,
 		context: options.context,
+		internal: createInternalOption(options),
 	});
 }
 
@@ -266,6 +277,9 @@ export function requestApiDelete<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -282,6 +296,7 @@ export function requestApiDelete<T extends object, U extends object>(options: {
 		query: undefined,
 		body: param,
 		context: options.context,
+		internal: createInternalOption(options),
 	});
 }
 

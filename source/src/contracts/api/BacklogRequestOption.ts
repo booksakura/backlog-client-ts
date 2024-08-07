@@ -39,14 +39,11 @@ export interface BacklogRequestOptions<T> {
 	query?: URLSearchParams;
 	body?: BacklogRequestBody;
 	context?: BacklogApiContext;
-	internal?: {
+	internal: {
 		validator?: {
 			entity_key: MetaTypeKey<T>;
 		};
-		spec: {
-			endpoint: string;
-			method: RequestMethod;
-		};
+		endpoint: string;
 	};
 }
 
