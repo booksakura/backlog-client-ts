@@ -1,8 +1,11 @@
+import { createBacklogApiSpec, getApiSpec } from "../../_metadata/ApiSpec";
 import type { EntityPath2TypeSignature } from "../../_metadata/EntityPath2TypeSignature";
 import {
 	createMetadataTypeInfo,
 	getEntityProperty,
 } from "../../_metadata/PropertyInfoMap";
+import type { RequestMethod } from "../../types/RequestMethod";
+import type { BacklogApiSpec } from "./BacklogApiSpec";
 import { BacklogEntityMetadata } from "./BacklogEntityMetadata";
 import { MetaTypeKey } from "./MetaTypeKey";
 
@@ -26,5 +29,17 @@ export class BacklogMetadata<T> {
 
 	createEmptyEntityMetadata(key?: MetaTypeKey<T>): BacklogEntityMetadata<T> {
 		return new BacklogEntityMetadata(key ?? new MetaTypeKey<T>(""), "", []);
+	}
+
+	getApiSpec(
+		endpoint: string,
+		method: RequestMethod,
+	): BacklogApiSpec | undefined {
+		const spec = getApiSpec(endpoint, method);
+		if (!spec) {
+			return undefined;
+		}
+		const api_spec = createBacklogApiSpec(spec);
+		return api_spec;
 	}
 }

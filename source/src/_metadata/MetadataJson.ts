@@ -1,8 +1,9 @@
+import type { RequestMethod } from "../types/RequestMethod";
 import type { MetadataPropertyInfoTypeType } from "../utils/metadata/MetadataPropertyInfoTypeType";
 
 type MetadataJsonPropertyInfoType = MetadataPropertyInfoTypeType["type"];
 
-export interface MetadataJson {
+export interface EntityMetadataJson {
 	path: string;
 	type_name: string;
 	type_info_list: MetadataJsonTypeInfo[];
@@ -16,4 +17,21 @@ export interface MetadataJsonPropertyInfo {
 	name: string;
 	types: MetadataJsonPropertyInfoType[];
 	optional: boolean;
+}
+
+export interface ApiSpecMetadataJson {
+	doc_url: string;
+	name: string;
+	title: string;
+	role: (
+		| "All"
+		| "Administrator"
+		| "Project Administrator"
+		| "Normal User"
+		| "Reporter"
+		| "Guest Reporter"
+	)[];
+	method: RequestMethod;
+	endpoint: string;
+	deprecated: boolean;
 }

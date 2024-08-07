@@ -1,3 +1,4 @@
+import type { RequestMethod } from "../../types/RequestMethod";
 import type { MetaTypeKey } from "../../utils/metadata/MetaTypeKey";
 import type { BacklogApiContext } from "./BacklogApiContext";
 
@@ -38,8 +39,14 @@ export interface BacklogRequestOptions<T> {
 	query?: URLSearchParams;
 	body?: BacklogRequestBody;
 	context?: BacklogApiContext;
-	validator?: {
-		entity_key?: MetaTypeKey<T>;
+	internal?: {
+		validator?: {
+			entity_key: MetaTypeKey<T>;
+		};
+		spec: {
+			endpoint: string;
+			method: RequestMethod;
+		};
 	};
 }
 

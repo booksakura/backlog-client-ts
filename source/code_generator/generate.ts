@@ -4,7 +4,8 @@ import {
 	type EntityCodeGeneratorInfo,
 } from "./EntityCodeGenerator";
 
-const SRC_PATH_BASE = `${process.cwd()}/src/`;
+const PATH_BASE = `${process.cwd()}`;
+const SRC_PATH_BASE = `${PATH_BASE}/src/`;
 
 function makePath(file_path: string, type_name: string): string {
 	const paths = file_path.substring(SRC_PATH_BASE.length).split(/\//g);
@@ -42,11 +43,13 @@ function createEntityPropertyMap(infos: EntityCodeGeneratorInfo[]) {
 	}
 
 	const file_content = `// automatically generated
-import type { MetadataJson } from "./MetadataJson";
+import { registerEntityMetadata } from "./PropertyInfoMap";
 
-export const EntityPropertyMap = new Map<string, MetadataJson>(
-${JSON.stringify(property_map)}
-);
+export function loadMetaData() {
+	registerEntityMetadata(() => {
+		return new Map(${JSON.stringify(property_map)});
+	});
+}
 `;
 
 	fs.writeFileSync(
@@ -85,12 +88,16 @@ ${signature.join("\n")}
 	);
 }
 
-function main() {
+async function generateEntityCode() {
 	const c = new EntityCodeGenerator("./tsconfig.cjs.json");
 
 	const infos = c.visitAllFiles();
 	createEntityPath2TypeSignature(infos);
 	createEntityPropertyMap(infos);
+}
+
+async function main() {
+	generateEntityCode();
 }
 
 main();

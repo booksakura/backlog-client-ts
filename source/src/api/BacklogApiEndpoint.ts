@@ -5,6 +5,8 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import type { PostAttachmentFileParams } from "../endpoints/params/PostAttachmentFileParams";
+import { BacklogError } from "../errors/BacklogError";
+import type { RequestMethod } from "../types/RequestMethod";
 import {
 	assert,
 	createURLSearchParams,
@@ -35,7 +37,7 @@ function replaceUrlPath<T extends object>(
 				return encodeURIComponent(val);
 			}
 		}
-		throw new Error(`Param ${String(key)} not found: ${path}`);
+		throw new BacklogError(`Param ${String(key)} not found: ${path}`);
 	});
 }
 
@@ -64,6 +66,37 @@ function createApiParam<T extends object>(
 	return param;
 }
 
+function createInternalOption<U extends object>(
+	method: RequestMethod,
+	options: {
+		path: string;
+		validator?: {
+			entity_key: MetaTypeKey<U>;
+		};
+	},
+) {
+	const internal: {
+		validator?: {
+			entity_key: MetaTypeKey<U>;
+		};
+		spec: {
+			endpoint: string;
+			method: RequestMethod;
+		};
+	} = {
+		spec: {
+			endpoint: v2path(options.path),
+			method: method,
+		},
+	};
+	if (options.validator?.entity_key) {
+		internal.validator = {
+			entity_key: options.validator.entity_key,
+		};
+	}
+	return internal;
+}
+
 export function requestApiGet<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
@@ -83,9 +116,7 @@ export function requestApiGet<T extends object, U extends object>(options: {
 		path: api_path,
 		query: param,
 		context: options.context,
-		validator: {
-			entity_key: options.validator?.entity_key,
-		},
+		internal: createInternalOption("GET", options),
 	});
 }
 

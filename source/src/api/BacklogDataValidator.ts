@@ -54,6 +54,11 @@ export class BacklogDataValidator<T extends object>
 		const data = this.options.response.data();
 
 		const type_info_list = metadata.getAllTypeInfo();
+		if (type_info_list.length === 0) {
+			errors.push({
+				message: `Entity Metadata Not Found: ${metadata.getTypeName()}`,
+			});
+		}
 
 		const unset = <T extends object>(arr: T): Partial<T> => {
 			const dup: Partial<T> = {};

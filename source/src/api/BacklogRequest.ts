@@ -78,11 +78,12 @@ export class BacklogRequest implements BacklogRequestContract {
 			data: t,
 			validate: {
 				validator:
-					options.validator?.entity_key ??
+					options.internal?.validator?.entity_key ??
 					new BacklogDataValidatorConstant({
 						validate: false,
 					}),
 			},
+			spec: options.internal?.spec,
 		});
 	}
 
