@@ -350,12 +350,14 @@ import type { WikiCount } from "./entities/WikiCount";
 import type { WikiHistory } from "./entities/WikiHistory";
 import type { WikiTag } from "./entities/WikiTag";
 import type { EmptyObject } from "./types/EmptyObject";
+import { loadBacklogMetadata } from "./utils/BacklogUtil";
 import type { TailType } from "./utils/TailType";
 
 export class BacklogApiClient {
 	private readonly config: BacklogConfig;
-	constructor(options: { readonly config: BacklogConfig }) {
+	constructor(options: { config: BacklogConfig }) {
 		this.config = options.config;
+		loadBacklogMetadata();
 	}
 
 	getSpace(context?: BacklogApiContext): Promise<BacklogResponse<Space>> {

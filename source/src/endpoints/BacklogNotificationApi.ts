@@ -63,6 +63,7 @@ export function resetUnreadNotificationCount(
 	return requestApiPost({
 		config,
 		path: "notifications/markAsRead",
+		params: undefined,
 		context,
 	});
 }

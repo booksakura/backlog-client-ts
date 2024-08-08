@@ -1,7 +1,7 @@
 import { requestApiGet } from "../api/BacklogApiEndpoint";
+import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { RateLimit } from "../entities/RateLimit";
 
 /**
@@ -12,11 +12,12 @@ import type { RateLimit } from "../entities/RateLimit";
 
 export function getRateLimit(
 	config: BacklogConfig,
-	context?: BacklogApiContext
+	context?: BacklogApiContext,
 ): Promise<BacklogResponse<RateLimit>> {
 	return requestApiGet({
 		config,
 		path: "rateLimit",
+		params: undefined,
 		context,
 	});
 }

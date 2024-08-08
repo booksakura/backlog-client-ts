@@ -5,12 +5,15 @@ import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import type { PostAttachmentFileParams } from "../endpoints/params/PostAttachmentFileParams";
+import { BacklogError } from "../errors/BacklogError";
+import type { RequestMethod } from "../types/RequestMethod";
 import {
 	assert,
 	createURLSearchParams,
 	joinUrlPath,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
+import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
 
 function v2path(path: string): string {
 	return joinUrlPath("/api/v2/", path);
@@ -34,7 +37,7 @@ function replaceUrlPath<T extends object>(
 				return encodeURIComponent(val);
 			}
 		}
-		throw new Error(`Param ${String(key)} not found: ${path}`);
+		throw new BacklogError(`Param ${String(key)} not found: ${path}`);
 	});
 }
 
@@ -63,11 +66,36 @@ function createApiParam<T extends object>(
 	return param;
 }
 
+function createInternalOption<U extends object>(options: {
+	path: string;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
+}) {
+	const internal: {
+		validator?: {
+			entity_key: MetaTypeKey<U>;
+		};
+		endpoint: string;
+	} = {
+		endpoint: v2path(options.path),
+	};
+	if (options.validator?.entity_key) {
+		internal.validator = {
+			entity_key: options.validator.entity_key,
+		};
+	}
+	return internal;
+}
+
 export function requestApiGet<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
@@ -75,14 +103,19 @@ export function requestApiGet<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.get<U>(api_path, param, options.context);
+	return request.get<U>({
+		path: api_path,
+		query: param,
+		context: options.context,
+		internal: createInternalOption(options),
+	});
 }
 
 export function requestApiGetFile<T extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<BacklogResponseFile>> {
 	assert(options);
 	assert(options.config);
@@ -90,14 +123,23 @@ export function requestApiGetFile<T extends object>(options: {
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
 	});
-	return request.getFile(createApiPath(options, []), options.context);
+	return request.getFile({
+		path: createApiPath(options, []),
+		context: options.context,
+		internal: {
+			endpoint: v2path(options.path),
+		},
+	});
 }
 
 export function requestApiPost<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -109,14 +151,23 @@ export function requestApiPost<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.post<U>(api_path, undefined, param, options.context);
+	return request.post<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+		internal: createInternalOption(options),
+	});
 }
 
 export function requestApiPostData<U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
 	params: BacklogRequestBody;
-	context?: BacklogApiContext;
+	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -131,14 +182,20 @@ export function requestApiPostData<U extends object>(options: {
 		},
 		[],
 	);
-	return request.post<U>(api_path, undefined, options.params, options.context);
+	return request.post<U>({
+		path: api_path,
+		query: undefined,
+		body: options.params,
+		context: options.context,
+		internal: createInternalOption(options),
+	});
 }
 
 export function requestApiPostNoContent<T extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
 }): Promise<BacklogResponse<BacklogResponseNoContent>> {
 	assert(options);
 	assert(options.config);
@@ -150,14 +207,23 @@ export function requestApiPostNoContent<T extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.postNoContent(api_path, undefined, param, options.context);
+	return request.postNoContent({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+		internal: createInternalOption(options),
+	});
 }
 
 export function requestApiPut<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -169,14 +235,23 @@ export function requestApiPut<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.put<U>(api_path, undefined, param, options.context);
+	return request.put<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+		internal: createInternalOption(options),
+	});
 }
 
 export function requestApiPatch<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -188,14 +263,23 @@ export function requestApiPatch<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.patch<U>(api_path, undefined, param, options.context);
+	return request.patch<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+		internal: createInternalOption(options),
+	});
 }
 
 export function requestApiDelete<T extends object, U extends object>(options: {
 	config: BacklogConfig;
 	path: string;
-	params?: T;
-	context?: BacklogApiContext;
+	params: T | undefined;
+	context: BacklogApiContext | undefined;
+	validator?: {
+		entity_key: MetaTypeKey<U>;
+	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -207,7 +291,13 @@ export function requestApiDelete<T extends object, U extends object>(options: {
 	const exclude: string[] = [];
 	const api_path = createApiPath(options, exclude);
 	const param = createApiParam(options, exclude);
-	return request.delete<U>(api_path, undefined, param, options.context);
+	return request.delete<U>({
+		path: api_path,
+		query: undefined,
+		body: param,
+		context: options.context,
+		internal: createInternalOption(options),
+	});
 }
 
 export function createUploadParam(options: {

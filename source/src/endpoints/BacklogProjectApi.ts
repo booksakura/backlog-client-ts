@@ -103,6 +103,7 @@ export function getPriorityList(
 	return requestApiGet({
 		config,
 		path: "priorities",
+		params: undefined,
 		context,
 	});
 }
@@ -119,6 +120,7 @@ export function getResolutionList(
 	return requestApiGet({
 		config,
 		path: "resolutions",
+		params: undefined,
 		context,
 	});
 }

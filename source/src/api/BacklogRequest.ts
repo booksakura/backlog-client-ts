@@ -1,10 +1,13 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
+import type { BacklogDataValidator } from "../contracts/api/BacklogDataValidator";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
 import type {
 	BacklogRequestBody,
 	BacklogRequestOption,
+	BacklogRequestOptions,
+	BacklogRequestOptionsGet,
 } from "../contracts/api/BacklogRequestOption";
 import type { BacklogRequestResolver } from "../contracts/api/BacklogRequestResolver";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
@@ -19,11 +22,14 @@ import { BacklogApiError } from "../errors/BacklogApiError";
 import type { BacklogApiErrorDetailList } from "../errors/BacklogApiErrorDetailList";
 import { BacklogApiTooManyRequestsError } from "../errors/BacklogApiTooManyRequestsError";
 import { BacklogApiUnexpectedError } from "../errors/BacklogApiUnexpectedError";
+import type { RequestMethod } from "../types/RequestMethod";
 import {
 	assert,
 	cloneHeader,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
+import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
+import { BacklogDataValidatorConstant } from "./BacklogDataValidatorConstant";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
 import { BacklogResponseNoContent as BacklogResponseNoContentImpl } from "./BacklogResponseNoContent";
@@ -54,23 +60,28 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	async get<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptionsGet<T>,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "GET",
-			path,
-			query,
-			context,
+			path: options.path,
+			query: options.query,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
-			response,
-			data: t,
+		return new BacklogResponseImpl<T>({
+			...this.createInternal("GET", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
+			},
 		});
 	}
 
@@ -85,136 +96,174 @@ export class BacklogRequest implements BacklogRequestContract {
 	}
 
 	async getFile(
-		path: string,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptionsGet<object>,
 	): Promise<BacklogResponse<BacklogResponseFile>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "GET",
-			path,
-			context,
+			path: options.path,
+			context: options.context,
 		});
 
 		const f = new BacklogResponseFileImpl({
 			response: response,
 		});
 
-		return new BacklogResponseImpl({
-			request: { url, options },
-			response,
-			data: f,
+		return new BacklogResponseImpl<BacklogResponseFile>({
+			...this.createInternal("GET", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: f,
+				// overwrites
+				validate: {
+					validator: new BacklogDataValidatorConstant({
+						validate: true,
+					}),
+				},
+			},
 		});
 	}
 
 	async post<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "POST",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
-			response,
-			data: t,
+		return new BacklogResponseImpl<T>({
+			...this.createInternal("POST", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
+			},
 		});
 	}
 
 	async postNoContent(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions<object>,
 	): Promise<BacklogResponse<BacklogResponseNoContent>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "POST",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
-		return new BacklogResponseImpl({
-			request: { url, options },
-			response,
-			data: new BacklogResponseNoContentImpl({ response }),
+		return new BacklogResponseImpl<BacklogResponseNoContent>({
+			...this.createInternal("POST", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: new BacklogResponseNoContentImpl({ response }),
+				// overwrites
+				validate: {
+					validator: new BacklogDataValidatorConstant({
+						validate: true,
+					}),
+				},
+			},
 		});
 	}
 
 	async put<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "PUT",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
-			response,
-			data: t,
+		return new BacklogResponseImpl<T>({
+			...this.createInternal("PUT", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
+			},
 		});
 	}
 
 	async patch<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "PATCH",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
-			response,
-			data: t,
+		return new BacklogResponseImpl<T>({
+			...this.createInternal("PATCH", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
+			},
 		});
 	}
 
 	async delete<T extends object>(
-		path: string,
-		query?: URLSearchParams,
-		body?: BacklogRequestBody,
-		context?: BacklogApiContext,
+		options: BacklogRequestOptions<T>,
 	): Promise<BacklogResponse<T>> {
-		const { response, url, options } = await this.request({
+		const {
+			response,
+			url,
+			options: opt,
+		} = await this.request({
 			method: "DELETE",
-			path,
-			query,
-			body,
-			context,
+			path: options.path,
+			query: options.query,
+			body: options.body,
+			context: options.context,
 		});
 
 		const t = await this.convertJson<T>(response);
 
-		return new BacklogResponseImpl({
-			request: { url, options },
-			response,
-			data: t,
+		return new BacklogResponseImpl<T>({
+			...this.createInternal("DELETE", options),
+			...{
+				request: { url, options: opt },
+				response,
+				data: t,
+			},
 		});
 	}
 
@@ -396,5 +445,32 @@ export class BacklogRequest implements BacklogRequestContract {
 			response: res,
 			error_details: error_list,
 		});
+	}
+
+	private createInternal<T extends object>(
+		method: RequestMethod,
+		options: BacklogRequestOptionsGet<T>,
+	): {
+		validate: {
+			validator: MetaTypeKey<T> | BacklogDataValidator<T>;
+		};
+		spec: {
+			endpoint?: string; // todo remove optional
+			method: RequestMethod;
+		};
+	} {
+		return {
+			validate: {
+				validator:
+					options.internal.validator?.entity_key ??
+					new BacklogDataValidatorConstant({
+						validate: false,
+					}),
+			},
+			spec: {
+				endpoint: options.internal?.endpoint,
+				method: method,
+			},
+		};
 	}
 }

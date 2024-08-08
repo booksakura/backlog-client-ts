@@ -16,8 +16,7 @@ export function getLicence(
 	return requestApiGet({
 		config,
 		path: "space/licence",
+		params: undefined,
 		context,
 	});
 }
-
-

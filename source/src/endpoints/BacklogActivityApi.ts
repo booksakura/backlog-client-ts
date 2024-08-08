@@ -4,6 +4,7 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { Activity } from "../entities/Activity";
 import { assert } from "../utils/BacklogUtil";
+import { getMetaTypeKey } from "../utils/metadata/BacklogMetadata";
 import type { GetActivityParams } from "./params/GetActivityParams";
 
 /**
@@ -22,5 +23,8 @@ export function getActivity(
 		path: "activities/:activityId",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Activity"),
+		},
 	});
 }

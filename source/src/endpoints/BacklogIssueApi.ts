@@ -18,6 +18,7 @@ import type { IssueCount } from "../entities/IssueCount";
 import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
 import { assert } from "../utils/BacklogUtil";
+import { getMetaTypeKey } from "../utils/metadata/BacklogMetadata";
 import type { AddIssueCommentParams } from "./params/AddIssueCommentParams";
 import type { AddIssueParams } from "./params/AddIssueParams";
 import type { AddIssuecommentNotificationParams } from "./params/AddIssuecommentNotificationParams";
@@ -55,6 +56,9 @@ export function getIssueList(
 		path: "issues",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue[]"),
+		},
 	});
 }
 
@@ -73,6 +77,9 @@ export function countIssue(
 		path: "issues/count",
 		params,
 		context: context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/IssueCount"),
+		},
 	});
 }
 
@@ -92,6 +99,9 @@ export function addIssue(
 		path: "issues",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue"),
+		},
 	});
 }
 
@@ -111,6 +121,9 @@ export function getIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue"),
+		},
 	});
 }
 
@@ -130,6 +143,9 @@ export function updateIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue"),
+		},
 	});
 }
 
@@ -149,6 +165,9 @@ export function deleteIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/Issue"),
+		},
 	});
 }
 
@@ -168,6 +187,9 @@ export function getIssueCommentList(
 		path: "issues/:issueIdOrKey/comments",
 		params,
 		context,
+		validator: {
+			entity_key: getMetaTypeKey("entities/IssueComment[]"),
+		},
 	});
 }
 
