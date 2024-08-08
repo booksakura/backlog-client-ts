@@ -18,7 +18,6 @@ import type { IssueCount } from "../entities/IssueCount";
 import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
 import { assert } from "../utils/BacklogUtil";
-import { getMetaTypeKey } from "../utils/metadata/BacklogMetadata";
 import type { AddIssueCommentParams } from "./params/AddIssueCommentParams";
 import type { AddIssueParams } from "./params/AddIssueParams";
 import type { AddIssuecommentNotificationParams } from "./params/AddIssuecommentNotificationParams";
@@ -56,9 +55,6 @@ export function getIssueList(
 		path: "issues",
 		params,
 		context,
-		validator: {
-			entity_key: getMetaTypeKey("entities/Issue[]"),
-		},
 	});
 }
 
@@ -77,9 +73,6 @@ export function countIssue(
 		path: "issues/count",
 		params,
 		context: context,
-		validator: {
-			entity_key: getMetaTypeKey("entities/IssueCount"),
-		},
 	});
 }
 
@@ -99,9 +92,6 @@ export function addIssue(
 		path: "issues",
 		params,
 		context,
-		validator: {
-			entity_key: getMetaTypeKey("entities/Issue"),
-		},
 	});
 }
 
@@ -121,9 +111,6 @@ export function getIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
-		validator: {
-			entity_key: getMetaTypeKey("entities/Issue"),
-		},
 	});
 }
 
@@ -143,9 +130,6 @@ export function updateIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
-		validator: {
-			entity_key: getMetaTypeKey("entities/Issue"),
-		},
 	});
 }
 
@@ -165,9 +149,6 @@ export function deleteIssue(
 		path: "issues/:issueIdOrKey",
 		params,
 		context,
-		validator: {
-			entity_key: getMetaTypeKey("entities/Issue"),
-		},
 	});
 }
 
@@ -187,9 +168,6 @@ export function getIssueCommentList(
 		path: "issues/:issueIdOrKey/comments",
 		params,
 		context,
-		validator: {
-			entity_key: getMetaTypeKey("entities/IssueComment[]"),
-		},
 	});
 }
 
@@ -388,7 +366,7 @@ export function deleteIssueAttachment(
 }
 
 /**
- * Get Issue Participant List 課題共有ファイル一覧の取得
+ * Get Issue Participant List 課題の参加者一覧の取得
  *
  * Returns list of participants of an issue.
  */
@@ -407,7 +385,7 @@ export function getIssueParticipantList(
 }
 
 /**
- * Get List of Linked Shared Files 課題の参加者一覧の取得
+ * Get List of Linked Shared Files 課題共有ファイル一覧の取得
  *
  * Returns the list of linked Shared Files to issues.
  */

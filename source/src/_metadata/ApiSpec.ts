@@ -1,5 +1,5 @@
 import type { RequestMethod } from "../types/RequestMethod";
-import { BacklogApiSpec } from "../utils/metadata/BacklogApiSpec";
+import { MetadataApiSpecInfo } from "../utils/metadata/MetadataApiSpecInfo";
 import type { ApiSpecMetadataJson } from "./MetadataJson";
 
 const api_spec_list: ApiSpecMetadataJson[] = [];
@@ -20,8 +20,17 @@ export function getApiSpec(
 	return undefined;
 }
 
-export function createBacklogApiSpec(
+export function createMetadataApiSpecInfo(
 	api_spec: ApiSpecMetadataJson,
-): BacklogApiSpec {
-	return new BacklogApiSpec(api_spec);
+): MetadataApiSpecInfo {
+	return new MetadataApiSpecInfo(
+		api_spec.doc_url,
+		api_spec.name,
+		api_spec.title,
+		api_spec.role,
+		api_spec.method,
+		api_spec.endpoint,
+		api_spec.deprecated,
+		api_spec.entity_path,
+	);
 }

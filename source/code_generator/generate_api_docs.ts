@@ -1,31 +1,60 @@
 import fs from "node:fs";
-import { type ApiSpec, ApiSpecCodeGenerator } from "./ApiSpecCodeGenerator";
+import {
+	ApiEntityCsvGenerator,
+	type ApiSpec,
+	ApiSpecCodeGenerator,
+} from "./ApiSpecCodeGenerator";
 
-const PATH_BASE = `${process.cwd()}`;
-const SRC_PATH_BASE = `${PATH_BASE}/src/`;
+class GenerateApiDocs {
+	constructor(
+		private options: {
+			api_docs_path: string;
+			csv_path: string;
+		},
+	) {}
 
-async function createApiSpec(ductments: ApiSpec[]) {
-	const file_content = `// automatically generated
-import { registerApiSpecMetadata } from "./ApiSpec";
+	async main() {
+		await this.generateApiJsonData();
+	}
 
-export function loadMetaData() {
-	registerApiSpecMetadata(() => {
-		return ${JSON.stringify(ductments)};
-	});
+	private async generateApiJsonData() {
+		const documents = await new ApiSpecCodeGenerator().getAllDocuments();
+		// const documents = await this.readApiDocsData();
+
+		const csv = new ApiEntityCsvGenerator(this.options.csv_path);
+
+		await Promise.all([
+			this.writeApiDocsData(documents),
+			csv.updateApiEntityCsv(documents),
+		]);
+	}
+
+	private async readApiDocsData(): Promise<ApiSpec[]> {
+		if (!fs.existsSync(this.options.api_docs_path)) {
+			return [];
+		}
+		const contents = fs.readFileSync(this.options.api_docs_path, {
+			encoding: "utf8",
+		});
+		return JSON.parse(contents);
+	}
+
+	private async writeApiDocsData(documents: ApiSpec[]) {
+		fs.writeFileSync(this.options.api_docs_path, JSON.stringify(documents), {
+			encoding: "utf8",
+		});
+	}
 }
-`;
 
-	fs.writeFileSync(`${SRC_PATH_BASE}/_metadata/ApiSpecList.ts`, file_content);
-}
+function main() {
+	const PATH_BASE = `${process.cwd()}`;
+	const API_DOCS_PATH = `${PATH_BASE}/code_generator/data/api-docs.json`;
+	const CSV_PATH = `${PATH_BASE}/code_generator/data/api-entity-path.csv`;
 
-async function generateApiSpec() {
-	const c = new ApiSpecCodeGenerator();
-	const ductments = await c.getAllDocuments();
-	await createApiSpec(ductments);
-}
-
-async function main() {
-	generateApiSpec();
+	new GenerateApiDocs({
+		api_docs_path: API_DOCS_PATH,
+		csv_path: CSV_PATH,
+	}).main();
 }
 
 main();

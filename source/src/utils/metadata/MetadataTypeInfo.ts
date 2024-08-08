@@ -8,7 +8,7 @@ export interface MatchDetail {
 	differenceKeys: MatchDetailDifferenceKey[];
 }
 
-interface MatchDetailDifferenceKey {
+export interface MatchDetailDifferenceKey {
 	key: string;
 	actual: unknown;
 	expected: string;

@@ -7,7 +7,6 @@ import type { RequestMethod } from "../types/RequestMethod";
 import { resolveBacklogContainer } from "../utils/BacklogUtil";
 import type { BacklogApiSpec } from "../utils/metadata/BacklogApiSpec";
 import { BacklogMetadata } from "../utils/metadata/BacklogMetadata";
-import { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
 
 export class BacklogResponse<T extends object>
 	implements BacklogResponseContract<T>
@@ -20,11 +19,8 @@ export class BacklogResponse<T extends object>
 			};
 			response: BacklogHttpResponse;
 			data: T;
-			validate: {
-				validator: MetaTypeKey<T> | BacklogDataValidatorContract<T>;
-			};
 			spec: {
-				endpoint?: string; // todo remove optional
+				endpoint: string;
 				method: RequestMethod;
 			};
 		},
@@ -39,20 +35,18 @@ export class BacklogResponse<T extends object>
 	}
 
 	validator(): BacklogDataValidatorContract<T> {
-		if (this.options.validate.validator instanceof MetaTypeKey) {
-			return resolveBacklogContainer<T>("BacklogDataValidator", {
-				response: this,
-				validate: {
-					entity_type_key: this.options.validate.validator,
-				},
-			});
-		}
-		return this.options.validate.validator;
+		const spec = this.getSpec();
+		return resolveBacklogContainer<T>("BacklogDataValidator", {
+			response: this,
+			validate: {
+				entity_type_key: spec.getEntityTypeKey(),
+			},
+		});
 	}
 
-	getSpec(): BacklogApiSpec {
+	getSpec(): BacklogApiSpec<T> {
 		const meta = new BacklogMetadata<T>();
-		if (this.options.spec?.endpoint && this.options.spec?.method) {
+		if (this.options.spec.endpoint && this.options.spec.method) {
 			const spec = meta.getApiSpec(
 				this.options.spec.endpoint,
 				this.options.spec.method,
@@ -61,6 +55,6 @@ export class BacklogResponse<T extends object>
 				return spec;
 			}
 		}
-		throw new BacklogError("Api Spec Metadata Not Found:");
+		throw new BacklogError("Api Spec Metadata Not Found");
 	}
 }

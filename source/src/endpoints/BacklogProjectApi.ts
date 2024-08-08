@@ -10,7 +10,6 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Category } from "../entities/Category";
-import type { IssueStatus } from "../entities/IssueStatus";
 import type { IssueTypeDetailed } from "../entities/IssueTypeDetailed";
 import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
@@ -380,7 +379,7 @@ export function addStatus(
 	config: BacklogConfig,
 	params: AddStatusParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<IssueStatus>> {
+): Promise<BacklogResponse<ProjectStatus>> {
 	assert(params);
 	// TODO: unconfirmed
 	return requestApiPost({
@@ -400,7 +399,7 @@ export function updateStatus(
 	config: BacklogConfig,
 	params: UpdateStatusParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<IssueStatus>> {
+): Promise<BacklogResponse<ProjectStatus>> {
 	assert(params);
 	// TODO: unconfirmed
 	return requestApiPatch({
@@ -420,7 +419,7 @@ export function deleteStatus(
 	config: BacklogConfig,
 	params: DeleteStatusParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<IssueStatus>> {
+): Promise<BacklogResponse<ProjectStatus>> {
 	assert(params);
 	// TODO: unconfirmed
 	return requestApiDelete({
@@ -440,7 +439,7 @@ export function updateOrderOfStatus(
 	config: BacklogConfig,
 	params: UpdateOrderOfStatusParams,
 	context?: BacklogApiContext,
-): Promise<BacklogResponse<IssueStatus[]>> {
+): Promise<BacklogResponse<ProjectStatus[]>> {
 	assert(params);
 	// TODO: unconfirmed
 	return requestApiPatch({

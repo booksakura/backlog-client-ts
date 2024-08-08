@@ -6,5 +6,5 @@ export interface BacklogResponse<T extends object> {
 	data(): T;
 	getResponse(): BacklogHttpResponse;
 	validator(): BacklogDataValidator<T>;
-	getSpec(): BacklogApiSpec;
+	getSpec(): BacklogApiSpec<T>;
 }

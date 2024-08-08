@@ -29,6 +29,7 @@
 		"build:umd": "npx webpack --mode production --config webpack.config.js && npx webpack --mode development --config webpack.config.js",
 		"build:docs": "npx typedoc --tsconfig tsconfig.cjs.json --out docs src/index.ts",
 		"build:generate-code": "npm run ts-node ./code_generator/generate.ts",
+		"update:api-docs": "npm run ts-node ./code_generator/generate_api_docs.ts",
 		"test": "vitest --config ./vitest/vitest.config.ts",
 		"test:spec": "vitest --config ./vitest/spec.vitest.config.ts",
 		"ts-node": "npx ts-node --require tsconfig-paths/register --project tsconfig.cjs.json",

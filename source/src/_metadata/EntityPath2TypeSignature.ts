@@ -46,6 +46,7 @@ import type { ApiRateLimit as entities_ApiRateLimit } from "../entities/ApiRateL
 import type { Category as entities_Category } from "../entities/Category";
 import type { ExternalFileLink as entities_ExternalFileLink } from "../entities/ExternalFileLink";
 import type { IssueAttachmentFile as entities_IssueAttachmentFile } from "../entities/IssueAttachmentFile";
+import type { ProjectStatus as entities_ProjectStatus } from "../entities/ProjectStatus";
 import type { IssueStatus as entities_IssueStatus } from "../entities/IssueStatus";
 import type { IssueType as entities_IssueType } from "../entities/IssueType";
 import type { Version as entities_Version } from "../entities/Version";
@@ -72,7 +73,6 @@ import type { NotificationUnreadCount as entities_NotificationUnreadCount } from
 import type { ProjectActivity as entities_ProjectActivity } from "../entities/ProjectActivity";
 import type { SpaceDiskUsageDetail as entities_SpaceDiskUsageDetail } from "../entities/SpaceDiskUsageDetail";
 import type { ProjectDiskUsage as entities_ProjectDiskUsage } from "../entities/ProjectDiskUsage";
-import type { ProjectStatus as entities_ProjectStatus } from "../entities/ProjectStatus";
 import type { PullRequestAttachmentFile as entities_PullRequestAttachmentFile } from "../entities/PullRequestAttachmentFile";
 import type { PullRequestStatusBase as entities_PullRequestStatusBase } from "../entities/PullRequestStatusBase";
 import type { PullRequestStatusOpen as entities_PullRequestStatusOpen } from "../entities/PullRequestStatusBase";
@@ -204,6 +204,8 @@ export type EntityPath2TypeSignature = {
 (path: "entities/ExternalFileLink[]"): MetaTypeKey<entities_ExternalFileLink[]>;
 (path: "entities/IssueAttachmentFile"): MetaTypeKey<entities_IssueAttachmentFile>;
 (path: "entities/IssueAttachmentFile[]"): MetaTypeKey<entities_IssueAttachmentFile[]>;
+(path: "entities/ProjectStatus"): MetaTypeKey<entities_ProjectStatus>;
+(path: "entities/ProjectStatus[]"): MetaTypeKey<entities_ProjectStatus[]>;
 (path: "entities/IssueStatus"): MetaTypeKey<entities_IssueStatus>;
 (path: "entities/IssueStatus[]"): MetaTypeKey<entities_IssueStatus[]>;
 (path: "entities/IssueType"): MetaTypeKey<entities_IssueType>;
@@ -256,8 +258,6 @@ export type EntityPath2TypeSignature = {
 (path: "entities/SpaceDiskUsageDetail[]"): MetaTypeKey<entities_SpaceDiskUsageDetail[]>;
 (path: "entities/ProjectDiskUsage"): MetaTypeKey<entities_ProjectDiskUsage>;
 (path: "entities/ProjectDiskUsage[]"): MetaTypeKey<entities_ProjectDiskUsage[]>;
-(path: "entities/ProjectStatus"): MetaTypeKey<entities_ProjectStatus>;
-(path: "entities/ProjectStatus[]"): MetaTypeKey<entities_ProjectStatus[]>;
 (path: "entities/PullRequestAttachmentFile"): MetaTypeKey<entities_PullRequestAttachmentFile>;
 (path: "entities/PullRequestAttachmentFile[]"): MetaTypeKey<entities_PullRequestAttachmentFile[]>;
 (path: "entities/PullRequestStatusBase"): MetaTypeKey<entities_PullRequestStatusBase>;

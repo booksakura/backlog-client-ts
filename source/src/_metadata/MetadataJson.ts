@@ -34,4 +34,5 @@ export interface ApiSpecMetadataJson {
 	method: RequestMethod;
 	endpoint: string;
 	deprecated: boolean;
+	entity_path: string;
 }
