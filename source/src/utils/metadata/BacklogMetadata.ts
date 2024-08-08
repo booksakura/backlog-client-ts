@@ -1,8 +1,5 @@
-import { createMetadataApiSpecInfo, getApiSpec } from "../../_metadata/ApiSpec";
-import {
-	createMetadataTypeInfo,
-	getEntityProperty,
-} from "../../_metadata/PropertyInfoMap";
+import { getApiSpecMetadata } from "../../_metadata/ApiSpec";
+import { getEntityPropertyMetadata } from "../../_metadata/PropertyInfoMap";
 import type { BacklogApiSpec } from "../../contracts/utils/metadata/BacklogApiSpec";
 import type { BacklogEntityMetadata } from "../../contracts/utils/metadata/BacklogEntityMetadata";
 import type { BacklogMetadata as BacklogMetadataContract } from "../../contracts/utils/metadata/BacklogMetadata";
@@ -14,11 +11,12 @@ import { MetaTypeKey as MetaTypeKeyImpl } from "./MetaTypeKey";
 
 export class BacklogMetadata<T> implements BacklogMetadataContract<T> {
 	getEntityMetadata(key: MetaTypeKey<T>): BacklogEntityMetadata<T> {
-		const prop = getEntityProperty(key.getMetaDataPath());
+		const meta = getEntityPropertyMetadata();
+		const prop = meta.getEntityProperty(key.getMetaDataPath());
 		if (!prop) {
 			return this.createEmptyEntityMetadata(key);
 		}
-		const type_info_list = createMetadataTypeInfo(prop.type_info_list);
+		const type_info_list = meta.createMetadataTypeInfo(prop.type_info_list);
 		return new BacklogEntityMetadataImpl(key, prop.type_name, type_info_list);
 	}
 
@@ -34,11 +32,13 @@ export class BacklogMetadata<T> implements BacklogMetadataContract<T> {
 		endpoint: string,
 		method: RequestMethod,
 	): BacklogApiSpec<T> | undefined {
-		const spec = getApiSpec(endpoint, method);
+		const meta = getApiSpecMetadata();
+
+		const spec = meta.getApiSpec(endpoint, method);
 		if (!spec) {
 			return undefined;
 		}
-		const api_spec_info = createMetadataApiSpecInfo(spec);
+		const api_spec_info = meta.createMetadataApiSpecInfo(spec);
 		return new BacklogApiSpecImpl(api_spec_info);
 	}
 }

@@ -5,8 +5,7 @@ import type {
 	Constructor,
 } from "./di/BacklogDIContainer";
 import { bind, resolve } from "./di/BacklogInstantiation";
-import { loadApiSpecList } from "./metadata/loader/LoadApiSpecList";
-import { loadEntityPropertyMap } from "./metadata/loader/LoadEntityPropertyMap";
+import { loadMetadata } from "./metadata/loader/MetaLoader";
 
 /**
  * join url path
@@ -152,8 +151,7 @@ export function assert<T>(condition: T): asserts condition is NonNullable<T> {
 }
 
 export function loadBacklogMetadata(): void {
-	loadEntityPropertyMap();
-	loadApiSpecList();
+	loadMetadata();
 }
 
 // export function isBrowser(){
