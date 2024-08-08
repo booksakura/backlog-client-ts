@@ -1,3 +1,4 @@
+import type { MetaRoleType } from "../contracts/utils/metadata/MetaRoleType";
 import type { RequestMethod } from "../types/RequestMethod";
 import type { MetadataPropertyInfoTypeType } from "../utils/metadata/MetadataPropertyInfoTypeType";
 
@@ -23,15 +24,9 @@ export interface ApiSpecMetadataJson {
 	doc_url: string;
 	name: string;
 	title: string;
-	role: (
-		| "All"
-		| "Administrator"
-		| "Project Administrator"
-		| "Normal User"
-		| "Reporter"
-		| "Guest Reporter"
-	)[];
+	role: MetaRoleType[];
 	method: RequestMethod;
 	endpoint: string;
 	deprecated: boolean;
+	entity_path: string;
 }

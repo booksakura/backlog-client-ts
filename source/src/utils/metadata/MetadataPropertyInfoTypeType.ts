@@ -1,4 +1,4 @@
-import type { MetadataPropertyInfoType } from "./MetadataPropertyInfoType";
+import type { MetadataPropertyInfoType } from "../../contracts/utils/metadata/MetadataPropertyInfoType";
 
 export class MetadataPropertyInfoTypeType implements MetadataPropertyInfoType {
 	constructor(

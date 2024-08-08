@@ -6,14 +6,12 @@ import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import type { PostAttachmentFileParams } from "../endpoints/params/PostAttachmentFileParams";
 import { BacklogError } from "../errors/BacklogError";
-import type { RequestMethod } from "../types/RequestMethod";
 import {
 	assert,
 	createURLSearchParams,
 	joinUrlPath,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
-import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
 
 function v2path(path: string): string {
 	return joinUrlPath("/api/v2/", path);
@@ -66,25 +64,14 @@ function createApiParam<T extends object>(
 	return param;
 }
 
-function createInternalOption<U extends object>(options: {
+function createInternalOption(options: {
 	path: string;
-	validator?: {
-		entity_key: MetaTypeKey<U>;
-	};
 }) {
 	const internal: {
-		validator?: {
-			entity_key: MetaTypeKey<U>;
-		};
 		endpoint: string;
 	} = {
 		endpoint: v2path(options.path),
 	};
-	if (options.validator?.entity_key) {
-		internal.validator = {
-			entity_key: options.validator.entity_key,
-		};
-	}
 	return internal;
 }
 
@@ -93,9 +80,6 @@ export function requestApiGet<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
-	validator?: {
-		entity_key: MetaTypeKey<U>;
-	};
 }): Promise<BacklogResponse<U>> {
 	const request = resolveBacklogContainer("BacklogRequest", {
 		config: options.config,
@@ -137,9 +121,6 @@ export function requestApiPost<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
-	validator?: {
-		entity_key: MetaTypeKey<U>;
-	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -165,9 +146,6 @@ export function requestApiPostData<U extends object>(options: {
 	path: string;
 	params: BacklogRequestBody;
 	context: BacklogApiContext | undefined;
-	validator?: {
-		entity_key: MetaTypeKey<U>;
-	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -221,9 +199,6 @@ export function requestApiPut<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
-	validator?: {
-		entity_key: MetaTypeKey<U>;
-	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -249,9 +224,6 @@ export function requestApiPatch<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
-	validator?: {
-		entity_key: MetaTypeKey<U>;
-	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);
@@ -277,9 +249,6 @@ export function requestApiDelete<T extends object, U extends object>(options: {
 	path: string;
 	params: T | undefined;
 	context: BacklogApiContext | undefined;
-	validator?: {
-		entity_key: MetaTypeKey<U>;
-	};
 }): Promise<BacklogResponse<U>> {
 	assert(options);
 	assert(options.config);

@@ -54,7 +54,7 @@ export function addWebhook(
 }
 
 /**
- * Get Webhook Webhook一覧の取得
+ * Get Webhook Webhookの取得
  *
  * Returns information about webhook.
  */

@@ -1,4 +1,6 @@
-export class MetaTypeKey<T> {
+import type { MetaTypeKey as MetaTypeKeyContract } from "../../contracts/utils/metadata/MetaTypeKey";
+
+export class MetaTypeKey<T> implements MetaTypeKeyContract<T> {
 	public readonly _dummy: T | null;
 	constructor(public readonly path: string) {
 		this._dummy = null;

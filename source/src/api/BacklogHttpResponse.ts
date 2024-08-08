@@ -8,17 +8,17 @@ export class BacklogHttpResponse implements BacklogHttpResponseContract {
 	readonly ok: boolean;
 	readonly headers: Headers;
 
-	constructor(private readonly option: { readonly response: Response }) {
-		this.ok = option.response.ok;
-		this.headers = option.response.headers;
+	constructor(private readonly options: { readonly response: Response }) {
+		this.ok = options.response.ok;
+		this.headers = options.response.headers;
 	}
 
 	getStatus(): number {
-		return this.option.response.status;
+		return this.options.response.status;
 	}
 
 	getHeader(name: string): string {
-		return this.option.response.headers.get(name) || "";
+		return this.options.response.headers.get(name) || "";
 	}
 
 	getWWWAuthenticate(): { scheme: string; params: Map<string, string> } {
@@ -38,18 +38,18 @@ export class BacklogHttpResponse implements BacklogHttpResponseContract {
 	}
 
 	text(): Promise<string> {
-		return this.option.response.text();
+		return this.options.response.text();
 	}
 
 	json(): Promise<unknown> {
-		return this.option.response.json();
+		return this.options.response.json();
 	}
 
 	blob(): Promise<Blob> {
-		return this.option.response.blob();
+		return this.options.response.blob();
 	}
 
 	arrayBuffer(): Promise<ArrayBuffer> {
-		return this.option.response.arrayBuffer();
+		return this.options.response.arrayBuffer();
 	}
 }

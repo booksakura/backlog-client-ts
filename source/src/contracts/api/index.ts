@@ -1,5 +1,7 @@
 export * from "./BacklogApiContext";
 export * from "./BacklogApiRequestOption";
+export * from "./BacklogDataValidationResult";
+export * from "./BacklogDataValidator";
 export * from "./BacklogHttpResponse";
 export * from "./BacklogRequest";
 export * from "./BacklogRequestOption";

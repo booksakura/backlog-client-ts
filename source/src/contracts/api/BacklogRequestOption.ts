@@ -1,5 +1,3 @@
-import type { RequestMethod } from "../../types/RequestMethod";
-import type { MetaTypeKey } from "../../utils/metadata/MetaTypeKey";
 import type { BacklogApiContext } from "./BacklogApiContext";
 
 export type BacklogTypedArray =
@@ -40,9 +38,6 @@ export interface BacklogRequestOptions<T> {
 	body?: BacklogRequestBody;
 	context?: BacklogApiContext;
 	internal: {
-		validator?: {
-			entity_key: MetaTypeKey<T>;
-		};
 		endpoint: string;
 	};
 }

@@ -1,6 +1,5 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
-import type { BacklogDataValidator } from "../contracts/api/BacklogDataValidator";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequest as BacklogRequestContract } from "../contracts/api/BacklogRequest";
 import type {
@@ -28,8 +27,6 @@ import {
 	cloneHeader,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
-import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
-import { BacklogDataValidatorConstant } from "./BacklogDataValidatorConstant";
 import { BacklogResponse as BacklogResponseImpl } from "./BacklogResponse";
 import { BacklogResponseFile as BacklogResponseFileImpl } from "./BacklogResponseFile";
 import { BacklogResponseNoContent as BacklogResponseNoContentImpl } from "./BacklogResponseNoContent";
@@ -118,12 +115,6 @@ export class BacklogRequest implements BacklogRequestContract {
 				request: { url, options: opt },
 				response,
 				data: f,
-				// overwrites
-				validate: {
-					validator: new BacklogDataValidatorConstant({
-						validate: true,
-					}),
-				},
 			},
 		});
 	}
@@ -176,12 +167,6 @@ export class BacklogRequest implements BacklogRequestContract {
 				request: { url, options: opt },
 				response,
 				data: new BacklogResponseNoContentImpl({ response }),
-				// overwrites
-				validate: {
-					validator: new BacklogDataValidatorConstant({
-						validate: true,
-					}),
-				},
 			},
 		});
 	}
@@ -451,24 +436,14 @@ export class BacklogRequest implements BacklogRequestContract {
 		method: RequestMethod,
 		options: BacklogRequestOptionsGet<T>,
 	): {
-		validate: {
-			validator: MetaTypeKey<T> | BacklogDataValidator<T>;
-		};
 		spec: {
-			endpoint?: string; // todo remove optional
+			endpoint: string;
 			method: RequestMethod;
 		};
 	} {
 		return {
-			validate: {
-				validator:
-					options.internal.validator?.entity_key ??
-					new BacklogDataValidatorConstant({
-						validate: false,
-					}),
-			},
 			spec: {
-				endpoint: options.internal?.endpoint,
+				endpoint: options.internal.endpoint,
 				method: method,
 			},
 		};

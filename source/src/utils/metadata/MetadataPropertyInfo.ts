@@ -1,6 +1,9 @@
-import type { MetadataPropertyInfoType } from "./MetadataPropertyInfoType";
+import type { MetadataPropertyInfo as MetadataPropertyInfoContract } from "../../contracts/utils/metadata/MetadataPropertyInfo";
+import type { MetadataPropertyInfoType } from "../../contracts/utils/metadata/MetadataPropertyInfoType";
 
-export class MetadataPropertyInfo<T> {
+export class MetadataPropertyInfo<T>
+	implements MetadataPropertyInfoContract<T>
+{
 	constructor(
 		private readonly name: keyof T,
 		private readonly types: MetadataPropertyInfoType[],

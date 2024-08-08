@@ -1,9 +1,3 @@
-import type { HexColorString } from "../types/HexColorString";
+import type { ProjectStatus } from "./ProjectStatus";
 
-export interface IssueStatus {
-	readonly id: number;
-	readonly projectId: number;
-	readonly name: string;
-	readonly color: HexColorString;
-	readonly displayOrder: number;
-}
+export type IssueStatus = ProjectStatus;

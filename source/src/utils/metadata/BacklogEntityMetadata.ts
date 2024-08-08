@@ -1,7 +1,10 @@
-import type { MetaTypeKey } from "./MetaTypeKey";
-import type { MetadataTypeInfo } from "./MetadataTypeInfo";
+import type { BacklogEntityMetadata as BacklogEntityMetadataContract } from "../../contracts/utils/metadata/BacklogEntityMetadata";
+import type { MetaTypeKey } from "../../contracts/utils/metadata/MetaTypeKey";
+import type { MetadataTypeInfo } from "../../contracts/utils/metadata/MetadataTypeInfo";
 
-export class BacklogEntityMetadata<T> {
+export class BacklogEntityMetadata<T>
+	implements BacklogEntityMetadataContract<T>
+{
 	constructor(
 		private readonly key: MetaTypeKey<T>,
 		private readonly type_name: string,

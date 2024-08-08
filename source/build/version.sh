@@ -26,6 +26,7 @@ sync_version(){
 build(){
     npm run build
     git add -Af dist
+    git add -Af src/_metadata
 }
 
 

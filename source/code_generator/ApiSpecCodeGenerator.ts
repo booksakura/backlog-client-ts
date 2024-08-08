@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { setTimeout } from "node:timers/promises";
 
 function patch_workaround(doc: {
@@ -268,5 +269,96 @@ export class ApiSpecCodeGenerator {
 		};
 
 		return patch_workaround(ret);
+	}
+}
+export interface CsvRecord {
+	endpoint: string;
+	method: string;
+	name: string;
+	path: string;
+	note: string;
+}
+export class ApiEntityCsvGenerator {
+	constructor(private csv_path: string) {}
+	async readApiEntityCsv(): Promise<CsvRecord[]> {
+		if (!fs.existsSync(this.csv_path)) {
+			return [];
+		}
+		const contents = fs.readFileSync(this.csv_path, { encoding: "utf8" });
+		const [head, ...rows] = contents.split(/\n/g);
+		const heads = new Map(head.split(/,/g).map((v, i) => [v.trim(), i]));
+		return rows
+			.filter((v) => v !== "")
+			.map((v) => v.split(/,/g))
+			.map((data, _) => {
+				return {
+					endpoint: data[heads.get("endpoint") ?? -1],
+					method: data[heads.get("method") ?? -1],
+					name: data[heads.get("name") ?? -1],
+					path: data[heads.get("path") ?? -1],
+					note: data[heads.get("note") ?? -1],
+				};
+			});
+	}
+
+	async updateApiEntityCsv(documents: ApiSpec[]) {
+		const csv_data = new Map<string, CsvRecord>(
+			(await this.readApiEntityCsv()).map((v) => [this.ckey(v), v]),
+		);
+
+		const docs = new Map(
+			documents.map((v) => {
+				return [this.ckey(v), v];
+			}),
+		);
+
+		for (const key of docs.keys()) {
+			const d = docs.get(key);
+			if (!d) {
+				continue;
+			}
+			const c = csv_data.get(key);
+			if (c) {
+				c.name = d.name ?? "";
+			} else {
+				// new Record
+				csv_data.set(this.ckey(d), {
+					endpoint: d.endpoint ?? "",
+					method: d.method ?? "",
+					name: d.name ?? "",
+					path: "",
+					note: "",
+				});
+			}
+		}
+
+		for (const val of csv_data.values()) {
+			if (!docs.has(this.ckey(val))) {
+				// missing Record
+				console.warn("not_found", val);
+				if (!val.note.includes("not_found")) {
+					val.note = `not_found${val.note ? ":" : ""}${val.note ?? ""}`;
+				}
+			}
+		}
+
+		const file_contents = [["endpoint", "method", "name", "path", "note"]]
+			.concat(
+				Array.from(csv_data.keys())
+					.sort()
+					.map((k) => csv_data.get(k))
+					.filter((v) => v != null)
+					.map((v) => {
+						return [v.endpoint, v.method, v.name, v.path, v.note];
+					}),
+			)
+			.map((v) => v.join(","))
+			.join("\n");
+
+		fs.writeFileSync(this.csv_path, file_contents, { encoding: "utf8" });
+	}
+
+	private ckey(v: { endpoint?: string; method?: string }) {
+		return `${v.endpoint}@${v.method}`;
 	}
 }

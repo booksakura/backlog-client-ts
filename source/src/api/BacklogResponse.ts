@@ -2,12 +2,10 @@ import type { BacklogDataValidator as BacklogDataValidatorContract } from "../co
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
 import type { BacklogResponse as BacklogResponseContract } from "../contracts/api/BacklogResponse";
+import type { BacklogApiSpec } from "../contracts/utils/metadata/BacklogApiSpec";
 import { BacklogError } from "../errors/BacklogError";
 import type { RequestMethod } from "../types/RequestMethod";
-import { resolveBacklogContainer } from "../utils/BacklogUtil";
-import type { BacklogApiSpec } from "../utils/metadata/BacklogApiSpec";
-import { BacklogMetadata } from "../utils/metadata/BacklogMetadata";
-import { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
+import { assert, resolveBacklogContainer } from "../utils/BacklogUtil";
 
 export class BacklogResponse<T extends object>
 	implements BacklogResponseContract<T>
@@ -20,15 +18,17 @@ export class BacklogResponse<T extends object>
 			};
 			response: BacklogHttpResponse;
 			data: T;
-			validate: {
-				validator: MetaTypeKey<T> | BacklogDataValidatorContract<T>;
-			};
 			spec: {
-				endpoint?: string; // todo remove optional
+				endpoint: string;
 				method: RequestMethod;
 			};
 		},
-	) {}
+	) {
+		assert(options);
+		assert(options.request);
+		assert(options.response);
+		assert(options.spec);
+	}
 
 	data(): T {
 		return this.options.data;
@@ -39,20 +39,19 @@ export class BacklogResponse<T extends object>
 	}
 
 	validator(): BacklogDataValidatorContract<T> {
-		if (this.options.validate.validator instanceof MetaTypeKey) {
-			return resolveBacklogContainer<T>("BacklogDataValidator", {
-				response: this,
-				validate: {
-					entity_type_key: this.options.validate.validator,
-				},
-			});
-		}
-		return this.options.validate.validator;
+		const spec = this.getSpec();
+		return resolveBacklogContainer<T>("BacklogDataValidator", {
+			response: this,
+			validate: {
+				entity_type_key: spec.getEntityTypeKey(),
+			},
+		});
 	}
 
-	getSpec(): BacklogApiSpec {
-		const meta = new BacklogMetadata<T>();
-		if (this.options.spec?.endpoint && this.options.spec?.method) {
+	getSpec(): BacklogApiSpec<T> {
+		const meta = resolveBacklogContainer<T>("BacklogMetadata");
+		assert(meta);
+		if (this.options.spec.endpoint && this.options.spec.method) {
 			const spec = meta.getApiSpec(
 				this.options.spec.endpoint,
 				this.options.spec.method,
@@ -61,6 +60,6 @@ export class BacklogResponse<T extends object>
 				return spec;
 			}
 		}
-		throw new BacklogError("Api Spec Metadata Not Found:");
+		throw new BacklogError("Api Spec Metadata Not Found");
 	}
 }
