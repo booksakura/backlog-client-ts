@@ -20,6 +20,7 @@ import type { Resolution } from "../entities/Resolution";
 import type { SharedFile } from "../entities/SharedFile";
 import type { User } from "../entities/User";
 import type { Version } from "../entities/Version";
+import { BacklogError } from "../errors/BacklogError";
 import type { EmptyObject } from "../types/EmptyObject";
 import { assert } from "../utils/BacklogUtil";
 import type { AddCategoryParams } from "./params/AddCategoryParams";
@@ -68,7 +69,7 @@ export function getStatusList(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
@@ -689,7 +690,7 @@ export function getCustomFieldList(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -702,7 +703,7 @@ export function addCustomField(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -715,7 +716,7 @@ export function updateCustomField(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -728,7 +729,7 @@ export function deleteCustomField(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -743,7 +744,7 @@ export function addListItemForListTypeCustomField(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -756,7 +757,7 @@ export function updateListItemForListTypeCustomField(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -769,7 +770,7 @@ export function deleteListItemForListTypeCustomField(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**

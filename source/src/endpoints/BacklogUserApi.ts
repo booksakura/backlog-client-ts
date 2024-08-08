@@ -15,6 +15,7 @@ import type { Star } from "../entities/Star";
 import type { StarCount } from "../entities/StarCount";
 import type { User } from "../entities/User";
 import type { UserActivity } from "../entities/UserActivity";
+import { BacklogError } from "../errors/BacklogError";
 import type { EmptyObject } from "../types/EmptyObject";
 import { assert } from "../utils/BacklogUtil";
 import type { AddRecentlyViewedIssueParams } from "./params/AddRecentlyViewedIssueParams";
@@ -75,7 +76,7 @@ export function addUser(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
@@ -89,7 +90,7 @@ export function updateUser(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
@@ -103,7 +104,7 @@ export function deleteUser(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**

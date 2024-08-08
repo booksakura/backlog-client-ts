@@ -1,6 +1,7 @@
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
+import { BacklogError } from "../errors/BacklogError";
 import type { EmptyObject } from "../types/EmptyObject";
 
 /**
@@ -15,7 +16,7 @@ export function getListOfGroups(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
@@ -30,7 +31,7 @@ export function addGroup(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
@@ -45,7 +46,7 @@ export function getGroup(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -60,7 +61,7 @@ export function updateGroup(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -75,7 +76,7 @@ export function deleteGroup(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -90,7 +91,7 @@ export function getProjectGroupList(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -105,7 +106,7 @@ export function addProjectGroup(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -120,7 +121,7 @@ export function deleteProjectGroup(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }
 
 /**
@@ -135,5 +136,5 @@ export function getGroupIcon(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("Method not implemented.");
+	throw new BacklogError("Method not implemented.");
 }

@@ -9,6 +9,7 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Team } from "../entities/Team";
+import { BacklogError } from "../errors/BacklogError";
 import type { EmptyObject } from "../types/EmptyObject";
 import { assert } from "../utils/BacklogUtil";
 import type { AddProjectTeamParams } from "./params/AddProjectTeamParams";
@@ -47,7 +48,7 @@ export function addTeam(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
@@ -80,7 +81,7 @@ export function updateTeam(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
@@ -94,7 +95,7 @@ export function deleteTeam(
 	params: EmptyObject,
 	context?: BacklogApiContext,
 ): Promise<BacklogResponse<EmptyObject>> {
-	throw new Error("not supported.");
+	throw new BacklogError("not supported.");
 }
 
 /**
