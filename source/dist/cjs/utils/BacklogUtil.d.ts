@@ -19,3 +19,4 @@ export declare function cloneHeader(headers: Headers | [string, string][] | unde
 export declare const resolveBacklogContainer: BindSignature;
 export declare function bindBacklogContainer(className: BacklogClassName, classRef: Constructor<unknown>, dependencies?: BacklogDependenciesType): void;
 export declare function assert<T>(condition: T): asserts condition is NonNullable<T>;
+export declare function loadBacklogMetadata(): void;

@@ -1,11 +1,11 @@
 import type { ApiRateLimit } from "./ApiRateLimit";
 export interface RateLimit {
     readonly rateLimit: {
-        rateLimit: {
-            read: ApiRateLimit;
-            update: ApiRateLimit;
-            search: ApiRateLimit;
-            icon: ApiRateLimit;
+        readonly rateLimit: {
+            readonly read: ApiRateLimit;
+            readonly update: ApiRateLimit;
+            readonly search: ApiRateLimit;
+            readonly icon: ApiRateLimit;
         };
     };
 }

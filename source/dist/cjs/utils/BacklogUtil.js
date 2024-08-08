@@ -8,8 +8,10 @@ exports.createURLSearchParams = createURLSearchParams;
 exports.cloneHeader = cloneHeader;
 exports.bindBacklogContainer = bindBacklogContainer;
 exports.assert = assert;
+exports.loadBacklogMetadata = loadBacklogMetadata;
 const BacklogAssertionError_1 = require("../errors/BacklogAssertionError");
 const BacklogInstantiation_1 = require("./di/BacklogInstantiation");
+const MetaLoader_1 = require("./metadata/loader/MetaLoader");
 /**
  * join url path
  * @param pathnames url path
@@ -112,6 +114,9 @@ function assert(condition) {
     if (!condition) {
         throw new BacklogAssertionError_1.BacklogAssertionError();
     }
+}
+function loadBacklogMetadata() {
+    (0, MetaLoader_1.loadMetadata)();
 }
 // export function isBrowser(){
 // 	return ![typeof window, typeof document].includes('undefined');

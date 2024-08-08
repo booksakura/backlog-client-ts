@@ -1,5 +1,6 @@
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
-export declare class BacklogApiBaseError extends Error {
+import { BacklogError } from "./BacklogError";
+export declare class BacklogApiBaseError extends BacklogError {
     protected readonly options: {
         readonly response: BacklogHttpResponse;
         readonly message: string;

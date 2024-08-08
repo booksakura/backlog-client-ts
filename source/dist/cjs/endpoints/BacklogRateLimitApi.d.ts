@@ -1,6 +1,6 @@
+import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { RateLimit } from "../entities/RateLimit";
 /**
  * Get Rate Limit レート制限情報の取得

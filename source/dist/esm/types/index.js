@@ -11,6 +11,7 @@ export * from "./IssueTypeColor";
 export * from "./Language";
 export * from "./ProjectStatusColor";
 export * from "./PullRequestStatusType";
+export * from "./RequestMethod";
 export * from "./RoleType";
 export * from "./TextFormattingRule";
 export * from "./TimeString";

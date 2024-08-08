@@ -1,4 +1,5 @@
 import { requestApiDelete, requestApiGet, requestApiGetFile, requestApiPatch, requestApiPost, } from "../api/BacklogApiEndpoint";
+import { BacklogError } from "../errors/BacklogError";
 import { assert } from "../utils/BacklogUtil";
 /**
  * Get Status List 状態一覧の取得
@@ -8,7 +9,7 @@ import { assert } from "../utils/BacklogUtil";
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Status List of Project.
  */
 export function getStatusList(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Get Status List of Project プロジェクトの状態一覧の取得
@@ -33,6 +34,7 @@ export function getPriorityList(config, context) {
     return requestApiGet({
         config,
         path: "priorities",
+        params: undefined,
         context,
     });
 }
@@ -45,6 +47,7 @@ export function getResolutionList(config, context) {
     return requestApiGet({
         config,
         path: "resolutions",
+        params: undefined,
         context,
     });
 }
@@ -464,7 +467,7 @@ export function deleteVersion(config, params, context) {
  *
  */
 export function getCustomFieldList(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Add Custom Field カスタム属性の追加
@@ -472,7 +475,7 @@ export function getCustomFieldList(config, params, context) {
  * Adds new Custom Field to the project.
  */
 export function addCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Update Custom Field カスタム属性の更新
@@ -480,7 +483,7 @@ export function addCustomField(config, params, context) {
  * Updates Custom Field.
  */
 export function updateCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Delete Custom Field カスタム属性の削除
@@ -488,7 +491,7 @@ export function updateCustomField(config, params, context) {
  * Deletes Custom Field.
  */
 export function deleteCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Add List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の追加
@@ -498,7 +501,7 @@ export function deleteCustomField(config, params, context) {
  * Calling API fails if specified custom field’s type is not a list.
  */
 export function addListItemForListTypeCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Update List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の更新
@@ -506,7 +509,7 @@ export function addListItemForListTypeCustomField(config, params, context) {
  * Updates list item for list type custom field. Calling API fails if specified custom field’s type is not a list.
  */
 export function updateListItemForListTypeCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Delete List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の削除
@@ -514,7 +517,7 @@ export function updateListItemForListTypeCustomField(config, params, context) {
  * Deletes list item for list type custom field. Calling API fails if specified custom field’s type is not a list.
  */
 export function deleteListItemForListTypeCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Get List of Shared Files 共有ファイル一覧の取得

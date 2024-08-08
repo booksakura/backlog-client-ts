@@ -18,9 +18,11 @@ const BacklogUserApi_2 = require("./endpoints/BacklogUserApi");
 const BacklogWatchingApi_1 = require("./endpoints/BacklogWatchingApi");
 const BacklogWebhookApi_1 = require("./endpoints/BacklogWebhookApi");
 const BacklogWikiApi_1 = require("./endpoints/BacklogWikiApi");
+const BacklogUtil_1 = require("./utils/BacklogUtil");
 class BacklogApiClient {
     constructor(options) {
         this.config = options.config;
+        (0, BacklogUtil_1.loadBacklogMetadata)();
     }
     getSpace(context) {
         return this.currying(BacklogSpaceApi_1.getSpace)(context);

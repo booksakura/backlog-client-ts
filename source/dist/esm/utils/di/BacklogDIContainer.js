@@ -1,3 +1,4 @@
+import { BacklogError } from "../../errors/BacklogError";
 export function createContainer() {
     return new BacklogContainer();
 }
@@ -12,7 +13,7 @@ class BacklogContainer {
     resolve(className, overrides) {
         const classInfo = this.classMap.get(className);
         if (!classInfo) {
-            throw new Error(`Class ${className} not found`);
+            throw new BacklogError(`Class ${className} not found`);
         }
         const opt = overrides !== null && overrides !== void 0 ? overrides : {};
         const { classRef, dependencies } = classInfo;

@@ -16,6 +16,7 @@ exports.getListOfRecentlyViewedProjects = getListOfRecentlyViewedProjects;
 exports.getListOfRecentlyViewedWikis = getListOfRecentlyViewedWikis;
 exports.addRecentlyViewedWiki = addRecentlyViewedWiki;
 const BacklogApiEndpoint_1 = require("../api/BacklogApiEndpoint");
+const BacklogError_1 = require("../errors/BacklogError");
 const BacklogUtil_1 = require("../utils/BacklogUtil");
 /**
  * Get User List ユーザー一覧の取得
@@ -26,6 +27,7 @@ function getUserList(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiGet)({
         config,
         path: "users",
+        params: undefined,
         context,
     });
 }
@@ -50,7 +52,7 @@ function getUser(config, params, context) {
  *
  */
 function addUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError_1.BacklogError("not supported.");
 }
 /**
  * Update User ユーザーの更新
@@ -59,7 +61,7 @@ function addUser(config, params, context) {
  *
  */
 function updateUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError_1.BacklogError("not supported.");
 }
 /**
  * Delete User ユーザーの削除
@@ -68,7 +70,7 @@ function updateUser(config, params, context) {
  *
  */
 function deleteUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError_1.BacklogError("not supported.");
 }
 /**
  * Get Own User 認証ユーザー情報の取得
@@ -79,6 +81,7 @@ function getOwnUser(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiGet)({
         config,
         path: "users/myself",
+        params: undefined,
         context: context,
     });
 }

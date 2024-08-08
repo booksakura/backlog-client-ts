@@ -20,7 +20,7 @@ export declare function getListOfWebhooks(config: BacklogConfig, params: GetList
  */
 export declare function addWebhook(config: BacklogConfig, params: AddWebhookParams, context?: BacklogApiContext): Promise<BacklogResponse<Webhook>>;
 /**
- * Get Webhook Webhook一覧の取得
+ * Get Webhook Webhookの取得
  *
  * Returns information about webhook.
  */

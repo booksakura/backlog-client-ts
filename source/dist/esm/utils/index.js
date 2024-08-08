@@ -1,2 +1,2 @@
-export { bindBacklogContainer, resolveBacklogContainer, } from "./BacklogUtil";
+export { bindBacklogContainer, loadBacklogMetadata, resolveBacklogContainer, } from "./BacklogUtil";
 //# sourceMappingURL=index.js.map

@@ -11,6 +11,7 @@ function getRateLimit(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiGet)({
         config,
         path: "rateLimit",
+        params: undefined,
         context,
     });
 }

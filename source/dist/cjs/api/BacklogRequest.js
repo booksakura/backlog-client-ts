@@ -35,20 +35,20 @@ class BacklogRequest {
             (_b = this.options.fetcher) !== null && _b !== void 0 ? _b : (0, BacklogUtil_1.resolveBacklogContainer)("BacklogHttpFetcher");
         (0, BacklogUtil_1.assert)(this.fetcher);
     }
-    get(path, query, context) {
+    get(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "GET",
-                path,
-                query,
-                context,
+                path: options.path,
+                query: options.query,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new BacklogResponse_1.BacklogResponse({
-                request: { url, options },
+            return new BacklogResponse_1.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("GET", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
     convertJson(res) {
@@ -60,105 +60,105 @@ class BacklogRequest {
             return (yield res.json());
         });
     }
-    getFile(path, context) {
+    getFile(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "GET",
-                path,
-                context,
+                path: options.path,
+                context: options.context,
             });
             const f = new BacklogResponseFile_1.BacklogResponseFile({
                 response: response,
             });
-            return new BacklogResponse_1.BacklogResponse({
-                request: { url, options },
+            return new BacklogResponse_1.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("GET", options)), {
+                request: { url, options: opt },
                 response,
                 data: f,
-            });
+            }));
         });
     }
-    post(path, query, body, context) {
+    post(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "POST",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new BacklogResponse_1.BacklogResponse({
-                request: { url, options },
+            return new BacklogResponse_1.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("POST", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
-    postNoContent(path, query, body, context) {
+    postNoContent(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "POST",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
-            return new BacklogResponse_1.BacklogResponse({
-                request: { url, options },
+            return new BacklogResponse_1.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("POST", options)), {
+                request: { url, options: opt },
                 response,
                 data: new BacklogResponseNoContent_1.BacklogResponseNoContent({ response }),
-            });
+            }));
         });
     }
-    put(path, query, body, context) {
+    put(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "PUT",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new BacklogResponse_1.BacklogResponse({
-                request: { url, options },
+            return new BacklogResponse_1.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("PUT", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
-    patch(path, query, body, context) {
+    patch(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "PATCH",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new BacklogResponse_1.BacklogResponse({
-                request: { url, options },
+            return new BacklogResponse_1.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("PATCH", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
-    delete(path, query, body, context) {
+    delete(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "DELETE",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new BacklogResponse_1.BacklogResponse({
-                request: { url, options },
+            return new BacklogResponse_1.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("DELETE", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
     request(args) {
@@ -221,7 +221,10 @@ class BacklogRequest {
                 throw new BacklogApiUnexpectedError_1.BacklogApiUnexpectedError({ response: res });
             }
             const data = yield res.json();
-            if (!(data instanceof Object)) {
+            if (!(typeof data === "object")) {
+                throw new BacklogApiUnexpectedError_1.BacklogApiUnexpectedError({ response: res });
+            }
+            if (data == null) {
                 throw new BacklogApiUnexpectedError_1.BacklogApiUnexpectedError({ response: res });
             }
             if (!("errors" in data)) {
@@ -283,6 +286,14 @@ class BacklogRequest {
             response: res,
             error_details: error_list,
         });
+    }
+    createInternal(method, options) {
+        return {
+            spec: {
+                endpoint: options.internal.endpoint,
+                method: method,
+            },
+        };
     }
 }
 exports.BacklogRequest = BacklogRequest;

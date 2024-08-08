@@ -1,4 +1,4 @@
-import { requestApiGet, requestApiGetFile, requestApiPostData, requestApiPut, } from "../api/BacklogApiEndpoint";
+import { createUploadParam, requestApiGet, requestApiGetFile, requestApiPostData, requestApiPut, } from "../api/BacklogApiEndpoint";
 import { assert } from "../utils/BacklogUtil";
 /**
  * Get Space スペース情報の取得
@@ -9,6 +9,7 @@ export function getSpace(config, context) {
     return requestApiGet({
         config,
         path: "space",
+        params: undefined,
         context,
     });
 }
@@ -34,6 +35,7 @@ export function getSpaceLogo(config, context) {
     return requestApiGetFile({
         config,
         path: "space/image",
+        params: undefined,
         context,
     });
 }
@@ -46,6 +48,7 @@ export function getSpaceNotification(config, context) {
     return requestApiGet({
         config,
         path: "space/notification",
+        params: undefined,
         context,
     });
 }
@@ -72,6 +75,7 @@ export function getSpaceDiskUsage(config, context) {
     return requestApiGet({
         config,
         path: "space/diskUsage",
+        params: undefined,
         context,
     });
 }
@@ -85,14 +89,8 @@ export function getSpaceDiskUsage(config, context) {
 export function postAttachmentFile(config, params, context) {
     assert(params);
     const data = new FormData();
-    let contents;
-    if (params.contents instanceof Blob) {
-        contents = params.contents;
-    }
-    else {
-        contents = new Blob([params.contents], { type: "text/plain" });
-    }
-    data.append("file", contents, params.filename);
+    const { contents, filename } = createUploadParam({ params });
+    data.append("file", contents, filename);
     return requestApiPostData({
         config,
         path: "space/attachment",

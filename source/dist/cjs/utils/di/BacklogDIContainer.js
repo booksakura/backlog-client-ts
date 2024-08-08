@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createContainer = createContainer;
+const BacklogError_1 = require("../../errors/BacklogError");
 function createContainer() {
     return new BacklogContainer();
 }
@@ -15,7 +16,7 @@ class BacklogContainer {
     resolve(className, overrides) {
         const classInfo = this.classMap.get(className);
         if (!classInfo) {
-            throw new Error(`Class ${className} not found`);
+            throw new BacklogError_1.BacklogError(`Class ${className} not found`);
         }
         const opt = overrides !== null && overrides !== void 0 ? overrides : {};
         const { classRef, dependencies } = classInfo;

@@ -18,6 +18,7 @@ function getSpace(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiGet)({
         config,
         path: "space",
+        params: undefined,
         context,
     });
 }
@@ -43,6 +44,7 @@ function getSpaceLogo(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiGetFile)({
         config,
         path: "space/image",
+        params: undefined,
         context,
     });
 }
@@ -55,6 +57,7 @@ function getSpaceNotification(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiGet)({
         config,
         path: "space/notification",
+        params: undefined,
         context,
     });
 }
@@ -81,6 +84,7 @@ function getSpaceDiskUsage(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiGet)({
         config,
         path: "space/diskUsage",
+        params: undefined,
         context,
     });
 }
@@ -94,14 +98,8 @@ function getSpaceDiskUsage(config, context) {
 function postAttachmentFile(config, params, context) {
     (0, BacklogUtil_1.assert)(params);
     const data = new FormData();
-    let contents;
-    if (params.contents instanceof Blob) {
-        contents = params.contents;
-    }
-    else {
-        contents = new Blob([params.contents], { type: "text/plain" });
-    }
-    data.append("file", contents, params.filename);
+    const { contents, filename } = (0, BacklogApiEndpoint_1.createUploadParam)({ params });
+    data.append("file", contents, filename);
     return (0, BacklogApiEndpoint_1.requestApiPostData)({
         config,
         path: "space/attachment",

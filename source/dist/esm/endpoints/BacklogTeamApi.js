@@ -1,4 +1,5 @@
 import { requestApiDelete, requestApiGet, requestApiGetFile, requestApiPost, } from "../api/BacklogApiEndpoint";
+import { BacklogError } from "../errors/BacklogError";
 import { assert } from "../utils/BacklogUtil";
 /**
  * Get List of Teams チーム一覧の取得
@@ -20,7 +21,7 @@ export function getListOfTeams(config, params, context) {
  *
  */
 export function addTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Get Team チーム情報の取得
@@ -43,7 +44,7 @@ export function getTeam(config, params, context) {
  *
  */
 export function updateTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Delete Team チームの削除
@@ -52,7 +53,7 @@ export function updateTeam(config, params, context) {
  *
  */
 export function deleteTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Get Team Icon チームアイコンの取得

@@ -13,7 +13,7 @@ import type { ActivityTypeIssueChange } from "./ActivityTypeIssueChange";
 import type { ActivityTypeProjectGroupParty } from "./ActivityTypeProjectGroupParty";
 import type { ActivityTypeProjectGroupProjectActivities } from "./ActivityTypeProjectGroupProjectActivities";
 interface ActivityBase {
-    readonly id?: number;
+    readonly id: number;
     readonly project?: ActivityProject;
     readonly type: ActivityTypeId;
     readonly content: unknown;

@@ -177,7 +177,7 @@ import type { EmptyObject } from "./types/EmptyObject";
 export declare class BacklogApiClient {
     private readonly config;
     constructor(options: {
-        readonly config: BacklogConfig;
+        config: BacklogConfig;
     });
     getSpace(context?: BacklogApiContext): Promise<BacklogResponse<Space>>;
     getRecentUpdates(params?: GetRecentUpdatesParams, context?: BacklogApiContext): Promise<BacklogResponse<SpaceActivity[]>>;

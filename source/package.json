@@ -1,7 +1,7 @@
 {
 	"name": "@booksakura/backlog-client-ts",
 	"description": "Backlog Client TS is a JavaScript (TypeScript) client library for using the Backlog API v2",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"author": "sawamura",
 	"main": "dist/cjs/index.js",
 	"module": "dist/esm/index.js",
@@ -35,8 +35,13 @@
 		"ts-node": "npx ts-node --require tsconfig-paths/register --project tsconfig.cjs.json",
 		"version": "bash ./build/version.sh"
 	},
-	"files": ["dist"],
-	"keywords": ["backlog", "api"],
+	"files": [
+		"dist"
+	],
+	"keywords": [
+		"backlog",
+		"api"
+	],
 	"license": "MIT",
 	"homepage": "https://gitlab.com/booksakura/backlog-client-ts",
 	"bugs": {

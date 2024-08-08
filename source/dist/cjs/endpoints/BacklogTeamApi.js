@@ -10,6 +10,7 @@ exports.getProjectTeamList = getProjectTeamList;
 exports.addProjectTeam = addProjectTeam;
 exports.deleteProjectTeam = deleteProjectTeam;
 const BacklogApiEndpoint_1 = require("../api/BacklogApiEndpoint");
+const BacklogError_1 = require("../errors/BacklogError");
 const BacklogUtil_1 = require("../utils/BacklogUtil");
 /**
  * Get List of Teams チーム一覧の取得
@@ -31,7 +32,7 @@ function getListOfTeams(config, params, context) {
  *
  */
 function addTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError_1.BacklogError("not supported.");
 }
 /**
  * Get Team チーム情報の取得
@@ -54,7 +55,7 @@ function getTeam(config, params, context) {
  *
  */
 function updateTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError_1.BacklogError("not supported.");
 }
 /**
  * Delete Team チームの削除
@@ -63,7 +64,7 @@ function updateTeam(config, params, context) {
  *
  */
 function deleteTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError_1.BacklogError("not supported.");
 }
 /**
  * Get Team Icon チームアイコンの取得

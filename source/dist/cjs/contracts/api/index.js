@@ -16,6 +16,8 @@ var __exportStar = (this && this.__exportStar) || function(m, exports) {
 Object.defineProperty(exports, "__esModule", { value: true });
 __exportStar(require("./BacklogApiContext"), exports);
 __exportStar(require("./BacklogApiRequestOption"), exports);
+__exportStar(require("./BacklogDataValidationResult"), exports);
+__exportStar(require("./BacklogDataValidator"), exports);
 __exportStar(require("./BacklogHttpResponse"), exports);
 __exportStar(require("./BacklogRequest"), exports);
 __exportStar(require("./BacklogRequestOption"), exports);

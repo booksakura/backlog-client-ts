@@ -138,13 +138,13 @@ export declare function getIssueAttachment(config: BacklogConfig, params: GetIss
  */
 export declare function deleteIssueAttachment(config: BacklogConfig, params: DeleteIssueAttachmentParams, context?: BacklogApiContext): Promise<BacklogResponse<IssueAttachmentFile>>;
 /**
- * Get Issue Participant List 課題共有ファイル一覧の取得
+ * Get Issue Participant List 課題の参加者一覧の取得
  *
  * Returns list of participants of an issue.
  */
 export declare function getIssueParticipantList(config: BacklogConfig, params: GetIssueParticipantListParams, context?: BacklogApiContext): Promise<BacklogResponse<User[]>>;
 /**
- * Get List of Linked Shared Files 課題の参加者一覧の取得
+ * Get List of Linked Shared Files 課題共有ファイル一覧の取得
  *
  * Returns the list of linked Shared Files to issues.
  */

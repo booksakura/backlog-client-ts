@@ -41,6 +41,7 @@ function resetUnreadNotificationCount(config, context) {
     return (0, BacklogApiEndpoint_1.requestApiPost)({
         config,
         path: "notifications/markAsRead",
+        params: undefined,
         context,
     });
 }

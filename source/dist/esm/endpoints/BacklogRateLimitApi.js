@@ -8,6 +8,7 @@ export function getRateLimit(config, context) {
     return requestApiGet({
         config,
         path: "rateLimit",
+        params: undefined,
         context,
     });
 }

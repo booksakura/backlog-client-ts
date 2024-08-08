@@ -256,6 +256,31 @@ console.log(response.getRateLimitReset());
 
 ```
 
+### Using Metadata
+
+To use metadata, you need to call `loadBacklogMetadata()` beforehand.
+
+Note that if you use `BacklogApiClient`, `loadBacklogMetadata()` is implicitly called.
+
+```js
+const { loadBacklogMetadata, getSpace } = require("@booksakura/backlog-client-ts");
+
+// Call once at the beginning
+loadBacklogMetadata();
+
+const space = await getSpace(config);
+
+// Get API specifications
+const spec = space.getSpec();
+console.log(spec.info);
+
+// Validate response data
+const validator = space.validator();
+const validation_result = await validator.validate();
+console.log(validation_result.isValid);
+console.log(validation_result.errors);
+```
+
 ### Custom Fetch
 
 ```js

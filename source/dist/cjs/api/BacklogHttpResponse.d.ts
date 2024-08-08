@@ -1,9 +1,9 @@
 import type { BacklogHttpResponse as BacklogHttpResponseContract } from "../contracts/api/BacklogHttpResponse";
 export declare class BacklogHttpResponse implements BacklogHttpResponseContract {
-    private readonly option;
+    private readonly options;
     readonly ok: boolean;
     readonly headers: Headers;
-    constructor(option: {
+    constructor(options: {
         readonly response: Response;
     });
     getStatus(): number;

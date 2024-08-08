@@ -1,15 +1,15 @@
 import { parseHttpContentType, parseHttpWWWAuthenticate, } from "../utils/BacklogUtil";
 export class BacklogHttpResponse {
-    constructor(option) {
-        this.option = option;
-        this.ok = option.response.ok;
-        this.headers = option.response.headers;
+    constructor(options) {
+        this.options = options;
+        this.ok = options.response.ok;
+        this.headers = options.response.headers;
     }
     getStatus() {
-        return this.option.response.status;
+        return this.options.response.status;
     }
     getHeader(name) {
-        return this.option.response.headers.get(name) || "";
+        return this.options.response.headers.get(name) || "";
     }
     getWWWAuthenticate() {
         return parseHttpWWWAuthenticate(this.getHeader("www-authenticate"));
@@ -27,16 +27,16 @@ export class BacklogHttpResponse {
         return Number.parseInt(this.getHeader("x-ratelimit-reset"), 10);
     }
     text() {
-        return this.option.response.text();
+        return this.options.response.text();
     }
     json() {
-        return this.option.response.json();
+        return this.options.response.json();
     }
     blob() {
-        return this.option.response.blob();
+        return this.options.response.blob();
     }
     arrayBuffer() {
-        return this.option.response.arrayBuffer();
+        return this.options.response.arrayBuffer();
     }
 }
 //# sourceMappingURL=BacklogHttpResponse.js.map

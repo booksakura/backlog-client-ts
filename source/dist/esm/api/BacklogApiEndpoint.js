@@ -1,3 +1,4 @@
+import { BacklogError } from "../errors/BacklogError";
 import { assert, createURLSearchParams, joinUrlPath, resolveBacklogContainer, } from "../utils/BacklogUtil";
 function v2path(path) {
     return joinUrlPath("/api/v2/", path);
@@ -14,7 +15,7 @@ function replaceUrlPath(options, exclude) {
                 return encodeURIComponent(val);
             }
         }
-        throw new Error(`Param ${String(key)} not found: ${path}`);
+        throw new BacklogError(`Param ${String(key)} not found: ${path}`);
     });
 }
 function createApiPath(options, exclude) {
@@ -28,6 +29,12 @@ function createApiParam(options, exclude) {
         : undefined;
     return param;
 }
+function createInternalOption(options) {
+    const internal = {
+        endpoint: v2path(options.path),
+    };
+    return internal;
+}
 export function requestApiGet(options) {
     const request = resolveBacklogContainer("BacklogRequest", {
         config: options.config,
@@ -35,7 +42,12 @@ export function requestApiGet(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.get(api_path, param, options.context);
+    return request.get({
+        path: api_path,
+        query: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 export function requestApiGetFile(options) {
     assert(options);
@@ -44,7 +56,13 @@ export function requestApiGetFile(options) {
     const request = resolveBacklogContainer("BacklogRequest", {
         config: options.config,
     });
-    return request.getFile(createApiPath(options, []), options.context);
+    return request.getFile({
+        path: createApiPath(options, []),
+        context: options.context,
+        internal: {
+            endpoint: v2path(options.path),
+        },
+    });
 }
 export function requestApiPost(options) {
     assert(options);
@@ -56,7 +74,13 @@ export function requestApiPost(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.post(api_path, undefined, param, options.context);
+    return request.post({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 export function requestApiPostData(options) {
     assert(options);
@@ -68,7 +92,13 @@ export function requestApiPostData(options) {
     const api_path = createApiPath({
         path: options.path,
     }, []);
-    return request.post(api_path, undefined, options.params, options.context);
+    return request.post({
+        path: api_path,
+        query: undefined,
+        body: options.params,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 export function requestApiPostNoContent(options) {
     assert(options);
@@ -80,7 +110,13 @@ export function requestApiPostNoContent(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.postNoContent(api_path, undefined, param, options.context);
+    return request.postNoContent({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 export function requestApiPut(options) {
     assert(options);
@@ -92,7 +128,13 @@ export function requestApiPut(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.put(api_path, undefined, param, options.context);
+    return request.put({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 export function requestApiPatch(options) {
     assert(options);
@@ -104,7 +146,13 @@ export function requestApiPatch(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.patch(api_path, undefined, param, options.context);
+    return request.patch({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 export function requestApiDelete(options) {
     assert(options);
@@ -116,6 +164,33 @@ export function requestApiDelete(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.delete(api_path, undefined, param, options.context);
+    return request.delete({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
+}
+export function createUploadParam(options) {
+    assert(options.params);
+    assert(options.params.contents);
+    let contents = options.params.contents;
+    let filename = options.params.filename;
+    if (contents instanceof File) {
+        if (!filename) {
+            filename = contents.name;
+        }
+    }
+    else if (contents instanceof Blob) {
+        // NOP
+    }
+    else {
+        contents = new Blob([contents], { type: "text/plain" });
+    }
+    return {
+        contents,
+        filename,
+    };
 }
 //# sourceMappingURL=BacklogApiEndpoint.js.map

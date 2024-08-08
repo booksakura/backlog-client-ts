@@ -1,5 +1,6 @@
 import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
-export declare class BacklogApiAbortError extends Error {
+import { BacklogError } from "./BacklogError";
+export declare class BacklogApiAbortError extends BacklogError {
     readonly url: string | URL;
     readonly options: BacklogRequestOption;
     constructor(options: {

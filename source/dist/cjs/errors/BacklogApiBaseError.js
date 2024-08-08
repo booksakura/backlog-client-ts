@@ -1,7 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BacklogApiBaseError = void 0;
-class BacklogApiBaseError extends Error {
+const BacklogError_1 = require("./BacklogError");
+class BacklogApiBaseError extends BacklogError_1.BacklogError {
     constructor(options) {
         super(options.message);
         this.options = options;

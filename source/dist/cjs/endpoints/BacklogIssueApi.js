@@ -264,7 +264,7 @@ function deleteIssueAttachment(config, params, context) {
     });
 }
 /**
- * Get Issue Participant List 課題共有ファイル一覧の取得
+ * Get Issue Participant List 課題の参加者一覧の取得
  *
  * Returns list of participants of an issue.
  */
@@ -278,7 +278,7 @@ function getIssueParticipantList(config, params, context) {
     });
 }
 /**
- * Get List of Linked Shared Files 課題の参加者一覧の取得
+ * Get List of Linked Shared Files 課題共有ファイル一覧の取得
  *
  * Returns the list of linked Shared Files to issues.
  */

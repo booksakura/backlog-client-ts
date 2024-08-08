@@ -3,7 +3,6 @@ import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
 import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { Category } from "../entities/Category";
-import type { IssueStatus } from "../entities/IssueStatus";
 import type { IssueTypeDetailed } from "../entities/IssueTypeDetailed";
 import type { Priority } from "../entities/Priority";
 import type { Project } from "../entities/Project";
@@ -157,25 +156,25 @@ export declare function deleteProjectAdministrator(config: BacklogConfig, params
  *
  * Adds new Status to the project. You can create up to 8 custom statuses within a Project aside from the 4 default.
  */
-export declare function addStatus(config: BacklogConfig, params: AddStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<IssueStatus>>;
+export declare function addStatus(config: BacklogConfig, params: AddStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<ProjectStatus>>;
 /**
  * Update Status 状態情報の更新
  *
  * Updates information about Status.
  */
-export declare function updateStatus(config: BacklogConfig, params: UpdateStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<IssueStatus>>;
+export declare function updateStatus(config: BacklogConfig, params: UpdateStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<ProjectStatus>>;
 /**
  * Delete Status 状態の削除
  *
  * Deletes Status.
  */
-export declare function deleteStatus(config: BacklogConfig, params: DeleteStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<IssueStatus>>;
+export declare function deleteStatus(config: BacklogConfig, params: DeleteStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<ProjectStatus>>;
 /**
  * Update Order of Status 状態の並び替え
  *
  * Updates order about Status.
  */
-export declare function updateOrderOfStatus(config: BacklogConfig, params: UpdateOrderOfStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<IssueStatus[]>>;
+export declare function updateOrderOfStatus(config: BacklogConfig, params: UpdateOrderOfStatusParams, context?: BacklogApiContext): Promise<BacklogResponse<ProjectStatus[]>>;
 /**
  * Get Issue Type List 種別一覧の取得
  *

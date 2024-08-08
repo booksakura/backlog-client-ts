@@ -29,7 +29,7 @@ export function addWebhook(config, params, context) {
     });
 }
 /**
- * Get Webhook Webhook一覧の取得
+ * Get Webhook Webhookの取得
  *
  * Returns information about webhook.
  */

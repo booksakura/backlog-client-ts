@@ -22,21 +22,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BacklogApiClient: () => (/* binding */ BacklogApiClient)
 /* harmony export */ });
-/* harmony import */ var _endpoints_BacklogActivityApi__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./endpoints/BacklogActivityApi */ "./src/endpoints/BacklogActivityApi.ts");
-/* harmony import */ var _endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./endpoints/BacklogGroupApi */ "./src/endpoints/BacklogGroupApi.ts");
-/* harmony import */ var _endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./endpoints/BacklogIssueApi */ "./src/endpoints/BacklogIssueApi.ts");
-/* harmony import */ var _endpoints_BacklogLicenseApi__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./endpoints/BacklogLicenseApi */ "./src/endpoints/BacklogLicenseApi.ts");
-/* harmony import */ var _endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./endpoints/BacklogNotificationApi */ "./src/endpoints/BacklogNotificationApi.ts");
-/* harmony import */ var _endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./endpoints/BacklogProjectApi */ "./src/endpoints/BacklogProjectApi.ts");
-/* harmony import */ var _endpoints_BacklogRateLimitApi__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./endpoints/BacklogRateLimitApi */ "./src/endpoints/BacklogRateLimitApi.ts");
-/* harmony import */ var _endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./endpoints/BacklogRepositoryApi */ "./src/endpoints/BacklogRepositoryApi.ts");
-/* harmony import */ var _endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./endpoints/BacklogSpaceApi */ "./src/endpoints/BacklogSpaceApi.ts");
-/* harmony import */ var _endpoints_BacklogStarApi__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./endpoints/BacklogStarApi */ "./src/endpoints/BacklogStarApi.ts");
-/* harmony import */ var _endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./endpoints/BacklogTeamApi */ "./src/endpoints/BacklogTeamApi.ts");
-/* harmony import */ var _endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./endpoints/BacklogUserApi */ "./src/endpoints/BacklogUserApi.ts");
-/* harmony import */ var _endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./endpoints/BacklogWatchingApi */ "./src/endpoints/BacklogWatchingApi.ts");
-/* harmony import */ var _endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./endpoints/BacklogWebhookApi */ "./src/endpoints/BacklogWebhookApi.ts");
-/* harmony import */ var _endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./endpoints/BacklogWikiApi */ "./src/endpoints/BacklogWikiApi.ts");
+/* harmony import */ var _endpoints_BacklogActivityApi__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./endpoints/BacklogActivityApi */ "./src/endpoints/BacklogActivityApi.ts");
+/* harmony import */ var _endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./endpoints/BacklogGroupApi */ "./src/endpoints/BacklogGroupApi.ts");
+/* harmony import */ var _endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./endpoints/BacklogIssueApi */ "./src/endpoints/BacklogIssueApi.ts");
+/* harmony import */ var _endpoints_BacklogLicenseApi__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ./endpoints/BacklogLicenseApi */ "./src/endpoints/BacklogLicenseApi.ts");
+/* harmony import */ var _endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./endpoints/BacklogNotificationApi */ "./src/endpoints/BacklogNotificationApi.ts");
+/* harmony import */ var _endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./endpoints/BacklogProjectApi */ "./src/endpoints/BacklogProjectApi.ts");
+/* harmony import */ var _endpoints_BacklogRateLimitApi__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./endpoints/BacklogRateLimitApi */ "./src/endpoints/BacklogRateLimitApi.ts");
+/* harmony import */ var _endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./endpoints/BacklogRepositoryApi */ "./src/endpoints/BacklogRepositoryApi.ts");
+/* harmony import */ var _endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./endpoints/BacklogSpaceApi */ "./src/endpoints/BacklogSpaceApi.ts");
+/* harmony import */ var _endpoints_BacklogStarApi__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./endpoints/BacklogStarApi */ "./src/endpoints/BacklogStarApi.ts");
+/* harmony import */ var _endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ./endpoints/BacklogTeamApi */ "./src/endpoints/BacklogTeamApi.ts");
+/* harmony import */ var _endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./endpoints/BacklogUserApi */ "./src/endpoints/BacklogUserApi.ts");
+/* harmony import */ var _endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ./endpoints/BacklogWatchingApi */ "./src/endpoints/BacklogWatchingApi.ts");
+/* harmony import */ var _endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./endpoints/BacklogWebhookApi */ "./src/endpoints/BacklogWebhookApi.ts");
+/* harmony import */ var _endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./endpoints/BacklogWikiApi */ "./src/endpoints/BacklogWikiApi.ts");
+/* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+
 
 
 
@@ -57,478 +59,479 @@ __webpack_require__.r(__webpack_exports__);
 class BacklogApiClient {
     constructor(options) {
         this.config = options.config;
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.loadBacklogMetadata)();
     }
     getSpace(context) {
-        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__.getSpace)(context);
+        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__.getSpace)(context);
     }
     getRecentUpdates(params, context) {
-        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__.getRecentUpdates)(params, context);
+        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__.getRecentUpdates)(params, context);
     }
     getActivity(params, context) {
-        return this.currying(_endpoints_BacklogActivityApi__WEBPACK_IMPORTED_MODULE_1__.getActivity)(params, context);
+        return this.currying(_endpoints_BacklogActivityApi__WEBPACK_IMPORTED_MODULE_2__.getActivity)(params, context);
     }
     getSpaceLogo(context) {
-        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__.getSpaceLogo)(context);
+        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__.getSpaceLogo)(context);
     }
     getSpaceNotification(context) {
-        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__.getSpaceNotification)(context);
+        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__.getSpaceNotification)(context);
     }
     updateSpaceNotification(params, context) {
-        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__.updateSpaceNotification)(params, context);
+        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__.updateSpaceNotification)(params, context);
     }
     getSpaceDiskUsage(context) {
-        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__.getSpaceDiskUsage)(context);
+        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__.getSpaceDiskUsage)(context);
     }
     postAttachmentFile(params, context) {
-        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_0__.postAttachmentFile)(params, context);
+        return this.currying(_endpoints_BacklogSpaceApi__WEBPACK_IMPORTED_MODULE_1__.postAttachmentFile)(params, context);
     }
     getUserList(context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getUserList)(context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getUserList)(context);
     }
     getUser(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getUser)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getUser)(params, context);
     }
     addUser(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.addUser)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.addUser)(params, context);
     }
     updateUser(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.updateUser)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.updateUser)(params, context);
     }
     deleteUser(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.deleteUser)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.deleteUser)(params, context);
     }
     getOwnUser(context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getOwnUser)(context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getOwnUser)(context);
     }
     getUserIcon(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getUserIcon)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getUserIcon)(params, context);
     }
     getUserRecentUpdates(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getUserRecentUpdates)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getUserRecentUpdates)(params, context);
     }
     getReceivedStarList(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getReceivedStarList)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getReceivedStarList)(params, context);
     }
     countUserReceivedStars(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.countUserReceivedStars)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.countUserReceivedStars)(params, context);
     }
     getListOfRecentlyViewedIssues(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getListOfRecentlyViewedIssues)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getListOfRecentlyViewedIssues)(params, context);
     }
     addRecentlyViewedIssue(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.addRecentlyViewedIssue)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.addRecentlyViewedIssue)(params, context);
     }
     getListOfRecentlyViewedProjects(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getListOfRecentlyViewedProjects)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getListOfRecentlyViewedProjects)(params, context);
     }
     getListOfRecentlyViewedWikis(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.getListOfRecentlyViewedWikis)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.getListOfRecentlyViewedWikis)(params, context);
     }
     addRecentlyViewedWiki(params, context) {
-        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_2__.addRecentlyViewedWiki)(params, context);
+        return this.currying(_endpoints_BacklogUserApi__WEBPACK_IMPORTED_MODULE_3__.addRecentlyViewedWiki)(params, context);
     }
     /** @deprecated */
     getListOfGroups(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.getListOfGroups)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.getListOfGroups)(params, context);
     }
     /** @deprecated */
     addGroup(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.addGroup)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.addGroup)(params, context);
     }
     /** @deprecated */
     getGroup(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.getGroup)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.getGroup)(params, context);
     }
     /** @deprecated */
     updateGroup(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.updateGroup)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.updateGroup)(params, context);
     }
     /** @deprecated */
     deleteGroup(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.deleteGroup)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.deleteGroup)(params, context);
     }
     /** @deprecated */
     getStatusList(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getStatusList)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getStatusList)(params, context);
     }
     getStatusListOfProject(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getStatusListOfProject)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getStatusListOfProject)(params, context);
     }
     getPriorityList(context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getPriorityList)(context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getPriorityList)(context);
     }
     getResolutionList(context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getResolutionList)(context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getResolutionList)(context);
     }
     getProjectList(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getProjectList)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getProjectList)(params, context);
     }
     addProject(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addProject)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addProject)(params, context);
     }
     getProject(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getProject)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getProject)(params, context);
     }
     updateProject(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateProject)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateProject)(params, context);
     }
     deleteProject(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteProject)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteProject)(params, context);
     }
     getProjectIcon(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getProjectIcon)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getProjectIcon)(params, context);
     }
     getProjectRecentUpdates(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getProjectRecentUpdates)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getProjectRecentUpdates)(params, context);
     }
     addProjectUser(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addProjectUser)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addProjectUser)(params, context);
     }
     getProjectUserList(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getProjectUserList)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getProjectUserList)(params, context);
     }
     deleteProjectUser(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteProjectUser)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteProjectUser)(params, context);
     }
     addProjectAdministrator(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addProjectAdministrator)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addProjectAdministrator)(params, context);
     }
     getListOfProjectAdministrators(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getListOfProjectAdministrators)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getListOfProjectAdministrators)(params, context);
     }
     deleteProjectAdministrator(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteProjectAdministrator)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteProjectAdministrator)(params, context);
     }
     addStatus(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addStatus)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addStatus)(params, context);
     }
     updateStatus(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateStatus)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateStatus)(params, context);
     }
     deleteStatus(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteStatus)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteStatus)(params, context);
     }
     updateOrderOfStatus(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateOrderOfStatus)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateOrderOfStatus)(params, context);
     }
     getIssueTypeList(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getIssueTypeList)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getIssueTypeList)(params, context);
     }
     addIssueType(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addIssueType)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addIssueType)(params, context);
     }
     updateIssueType(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateIssueType)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateIssueType)(params, context);
     }
     deleteIssueType(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteIssueType)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteIssueType)(params, context);
     }
     getCategoryList(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getCategoryList)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getCategoryList)(params, context);
     }
     addCategory(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addCategory)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addCategory)(params, context);
     }
     updateCategory(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateCategory)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateCategory)(params, context);
     }
     deleteCategory(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteCategory)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteCategory)(params, context);
     }
     getVersionMilestoneList(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getVersionMilestoneList)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getVersionMilestoneList)(params, context);
     }
     addVersionMilestone(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addVersionMilestone)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addVersionMilestone)(params, context);
     }
     updateVersionMilestone(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateVersionMilestone)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateVersionMilestone)(params, context);
     }
     deleteVersion(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteVersion)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteVersion)(params, context);
     }
     getCustomFieldList(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getCustomFieldList)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getCustomFieldList)(params, context);
     }
     addCustomField(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addCustomField)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addCustomField)(params, context);
     }
     updateCustomField(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateCustomField)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateCustomField)(params, context);
     }
     deleteCustomField(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteCustomField)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteCustomField)(params, context);
     }
     addListItemForListTypeCustomField(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.addListItemForListTypeCustomField)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.addListItemForListTypeCustomField)(params, context);
     }
     updateListItemForListTypeCustomField(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.updateListItemForListTypeCustomField)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.updateListItemForListTypeCustomField)(params, context);
     }
     deleteListItemForListTypeCustomField(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.deleteListItemForListTypeCustomField)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.deleteListItemForListTypeCustomField)(params, context);
     }
     getListOfSharedFiles(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getListOfSharedFiles)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getListOfSharedFiles)(params, context);
     }
     getFile(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getFile)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getFile)(params, context);
     }
     getProjectDiskUsage(params, context) {
-        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_4__.getProjectDiskUsage)(params, context);
+        return this.currying(_endpoints_BacklogProjectApi__WEBPACK_IMPORTED_MODULE_5__.getProjectDiskUsage)(params, context);
     }
     getListOfWebhooks(params, context) {
-        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_5__.getListOfWebhooks)(params, context);
+        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_6__.getListOfWebhooks)(params, context);
     }
     addWebhook(params, context) {
-        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_5__.addWebhook)(params, context);
+        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_6__.addWebhook)(params, context);
     }
     getWebhook(params, context) {
-        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_5__.getWebhook)(params, context);
+        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_6__.getWebhook)(params, context);
     }
     updateWebhook(params, context) {
-        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_5__.updateWebhook)(params, context);
+        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_6__.updateWebhook)(params, context);
     }
     deleteWebhook(params, context) {
-        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_5__.deleteWebhook)(params, context);
+        return this.currying(_endpoints_BacklogWebhookApi__WEBPACK_IMPORTED_MODULE_6__.deleteWebhook)(params, context);
     }
     getIssueList(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getIssueList)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getIssueList)(params, context);
     }
     countIssue(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.countIssue)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.countIssue)(params, context);
     }
     addIssue(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.addIssue)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.addIssue)(params, context);
     }
     getIssue(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getIssue)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getIssue)(params, context);
     }
     updateIssue(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.updateIssue)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.updateIssue)(params, context);
     }
     deleteIssue(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.deleteIssue)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.deleteIssue)(params, context);
     }
     getIssueCommentList(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getIssueCommentList)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getIssueCommentList)(params, context);
     }
     addIssueComment(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.addIssueComment)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.addIssueComment)(params, context);
     }
     countIssueComment(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.countIssueComment)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.countIssueComment)(params, context);
     }
     getIssueComment(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getIssueComment)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getIssueComment)(params, context);
     }
     deleteIssueComment(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.deleteIssueComment)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.deleteIssueComment)(params, context);
     }
     updateIssueComment(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.updateIssueComment)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.updateIssueComment)(params, context);
     }
     getListOfIssueCommentNotifications(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getListOfIssueCommentNotifications)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getListOfIssueCommentNotifications)(params, context);
     }
     addIssuecommentNotification(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.addIssuecommentNotification)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.addIssuecommentNotification)(params, context);
     }
     getListOfIssueAttachments(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getListOfIssueAttachments)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getListOfIssueAttachments)(params, context);
     }
     getIssueAttachment(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getIssueAttachment)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getIssueAttachment)(params, context);
     }
     deleteIssueAttachment(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.deleteIssueAttachment)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.deleteIssueAttachment)(params, context);
     }
     getIssueParticipantList(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getIssueParticipantList)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getIssueParticipantList)(params, context);
     }
     getListOfIssueLinkedSharedFiles(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.getListOfIssueLinkedSharedFiles)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.getListOfIssueLinkedSharedFiles)(params, context);
     }
     linkSharedFilesToIssue(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.linkSharedFilesToIssue)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.linkSharedFilesToIssue)(params, context);
     }
     removeLinkToSharedFileFromIssue(params, context) {
-        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_6__.removeLinkToSharedFileFromIssue)(params, context);
+        return this.currying(_endpoints_BacklogIssueApi__WEBPACK_IMPORTED_MODULE_7__.removeLinkToSharedFileFromIssue)(params, context);
     }
     getWikiPageList(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getWikiPageList)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getWikiPageList)(params, context);
     }
     countWikiPage(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.countWikiPage)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.countWikiPage)(params, context);
     }
     getWikiPageTagList(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getWikiPageTagList)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getWikiPageTagList)(params, context);
     }
     addWikiPage(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.addWikiPage)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.addWikiPage)(params, context);
     }
     getWikiPage(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getWikiPage)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getWikiPage)(params, context);
     }
     updateWikiPage(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.updateWikiPage)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.updateWikiPage)(params, context);
     }
     deleteWikiPage(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.deleteWikiPage)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.deleteWikiPage)(params, context);
     }
     getListOfWikiAttachments(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getListOfWikiAttachments)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getListOfWikiAttachments)(params, context);
     }
     attachFileToWiki(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.attachFileToWiki)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.attachFileToWiki)(params, context);
     }
     getWikiPageAttachment(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getWikiPageAttachment)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getWikiPageAttachment)(params, context);
     }
     removeWikiAttachment(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.removeWikiAttachment)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.removeWikiAttachment)(params, context);
     }
     getListOfSharedFilesOnWiki(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getListOfSharedFilesOnWiki)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getListOfSharedFilesOnWiki)(params, context);
     }
     linkSharedFilesToWiki(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.linkSharedFilesToWiki)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.linkSharedFilesToWiki)(params, context);
     }
     removeLinkToSharedFileFromWiki(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.removeLinkToSharedFileFromWiki)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.removeLinkToSharedFileFromWiki)(params, context);
     }
     getWikiPageHistory(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getWikiPageHistory)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getWikiPageHistory)(params, context);
     }
     getWikiPageStar(params, context) {
-        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_7__.getWikiPageStar)(params, context);
+        return this.currying(_endpoints_BacklogWikiApi__WEBPACK_IMPORTED_MODULE_8__.getWikiPageStar)(params, context);
     }
     addStar(params, context) {
-        return this.currying(_endpoints_BacklogStarApi__WEBPACK_IMPORTED_MODULE_8__.addStar)(params, context);
+        return this.currying(_endpoints_BacklogStarApi__WEBPACK_IMPORTED_MODULE_9__.addStar)(params, context);
     }
     getNotification(params, context) {
-        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_9__.getNotification)(params, context);
+        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_10__.getNotification)(params, context);
     }
     countNotification(params, context) {
-        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_9__.countNotification)(params, context);
+        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_10__.countNotification)(params, context);
     }
     resetUnreadNotificationCount(context) {
-        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_9__.resetUnreadNotificationCount)(context);
+        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_10__.resetUnreadNotificationCount)(context);
     }
     readNotification(params, context) {
-        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_9__.readNotification)(params, context);
+        return this.currying(_endpoints_BacklogNotificationApi__WEBPACK_IMPORTED_MODULE_10__.readNotification)(params, context);
     }
     getListOfGitRepositories(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getListOfGitRepositories)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getListOfGitRepositories)(params, context);
     }
     getGitRepository(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getGitRepository)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getGitRepository)(params, context);
     }
     getPullRequestList(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getPullRequestList)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getPullRequestList)(params, context);
     }
     getNumberOfPullRequests(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getNumberOfPullRequests)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getNumberOfPullRequests)(params, context);
     }
     addPullRequest(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.addPullRequest)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.addPullRequest)(params, context);
     }
     getPullRequest(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getPullRequest)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getPullRequest)(params, context);
     }
     updatePullRequest(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.updatePullRequest)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.updatePullRequest)(params, context);
     }
     getPullRequestComment(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getPullRequestComment)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getPullRequestComment)(params, context);
     }
     addPullRequestComment(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.addPullRequestComment)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.addPullRequestComment)(params, context);
     }
     getNumberOfPullRequestComments(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getNumberOfPullRequestComments)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getNumberOfPullRequestComments)(params, context);
     }
     updatePullRequestCommentInformation(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.updatePullRequestCommentInformation)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.updatePullRequestCommentInformation)(params, context);
     }
     getListOfPullRequestAttachment(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.getListOfPullRequestAttachment)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.getListOfPullRequestAttachment)(params, context);
     }
     downloadPullRequestAttachment(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.downloadPullRequestAttachment)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.downloadPullRequestAttachment)(params, context);
     }
     deletePullRequestAttachments(params, context) {
-        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_10__.deletePullRequestAttachments)(params, context);
+        return this.currying(_endpoints_BacklogRepositoryApi__WEBPACK_IMPORTED_MODULE_11__.deletePullRequestAttachments)(params, context);
     }
     getWatchingList(params, context) {
-        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__.getWatchingList)(params, context);
+        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__.getWatchingList)(params, context);
     }
     countWatching(params, context) {
-        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__.countWatching)(params, context);
+        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__.countWatching)(params, context);
     }
     getWatching(params, context) {
-        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__.getWatching)(params, context);
+        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__.getWatching)(params, context);
     }
     addWatching(params, context) {
-        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__.addWatching)(params, context);
+        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__.addWatching)(params, context);
     }
     updateWatching(params, context) {
-        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__.updateWatching)(params, context);
+        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__.updateWatching)(params, context);
     }
     deleteWatching(params, context) {
-        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__.deleteWatching)(params, context);
+        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__.deleteWatching)(params, context);
     }
     markWatchingAsRead(params, context) {
-        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_11__.markWatchingAsRead)(params, context);
+        return this.currying(_endpoints_BacklogWatchingApi__WEBPACK_IMPORTED_MODULE_12__.markWatchingAsRead)(params, context);
     }
     /** @deprecated */
     getProjectGroupList(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.getProjectGroupList)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.getProjectGroupList)(params, context);
     }
     /** @deprecated */
     addProjectGroup(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.addProjectGroup)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.addProjectGroup)(params, context);
     }
     /** @deprecated */
     deleteProjectGroup(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.deleteProjectGroup)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.deleteProjectGroup)(params, context);
     }
     /** @deprecated */
     getGroupIcon(params, context) {
-        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_3__.getGroupIcon)(params, context);
+        return this.currying(_endpoints_BacklogGroupApi__WEBPACK_IMPORTED_MODULE_4__.getGroupIcon)(params, context);
     }
     getLicence(context) {
-        return this.currying(_endpoints_BacklogLicenseApi__WEBPACK_IMPORTED_MODULE_12__.getLicence)(context);
+        return this.currying(_endpoints_BacklogLicenseApi__WEBPACK_IMPORTED_MODULE_13__.getLicence)(context);
     }
     getListOfTeams(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.getListOfTeams)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.getListOfTeams)(params, context);
     }
     addTeam(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.addTeam)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.addTeam)(params, context);
     }
     getTeam(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.getTeam)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.getTeam)(params, context);
     }
     updateTeam(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.updateTeam)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.updateTeam)(params, context);
     }
     deleteTeam(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.deleteTeam)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.deleteTeam)(params, context);
     }
     getTeamIcon(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.getTeamIcon)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.getTeamIcon)(params, context);
     }
     getProjectTeamList(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.getProjectTeamList)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.getProjectTeamList)(params, context);
     }
     addProjectTeam(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.addProjectTeam)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.addProjectTeam)(params, context);
     }
     deleteProjectTeam(params, context) {
-        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_13__.deleteProjectTeam)(params, context);
+        return this.currying(_endpoints_BacklogTeamApi__WEBPACK_IMPORTED_MODULE_14__.deleteProjectTeam)(params, context);
     }
     getRateLimit(context) {
-        return this.currying(_endpoints_BacklogRateLimitApi__WEBPACK_IMPORTED_MODULE_14__.getRateLimit)(context);
+        return this.currying(_endpoints_BacklogRateLimitApi__WEBPACK_IMPORTED_MODULE_15__.getRateLimit)(context);
     }
     currying(func) {
         return (...args) => func(this.config, ...args);
@@ -572,6 +575,151 @@ class BacklogConfig {
 
 /***/ }),
 
+/***/ "./src/_metadata/ApiSpec.ts":
+/*!**********************************!*\
+  !*** ./src/_metadata/ApiSpec.ts ***!
+  \**********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getApiSpecMetadata: () => (/* binding */ getApiSpecMetadata),
+/* harmony export */   registerApiSpecMetadata: () => (/* binding */ registerApiSpecMetadata)
+/* harmony export */ });
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
+/* harmony import */ var _utils_metadata_MetadataApiSpecInfo__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/metadata/MetadataApiSpecInfo */ "./src/utils/metadata/MetadataApiSpecInfo.ts");
+
+
+const api_spec_list_metadata = new (class {
+    constructor() {
+        this.init = false;
+        this.api_spec_list = [];
+    }
+    addApiSpec(api_spec_list) {
+        this.api_spec_list.push(...api_spec_list);
+        this.init = true;
+    }
+    getApiSpec(endpoint, method) {
+        if (!this.init) {
+            throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Metadata not loaded: To use metadata, you need to call `loadBacklogMetadata()` beforehand.");
+        }
+        for (const spec of this.api_spec_list) {
+            if (spec.endpoint === endpoint && spec.method === method) {
+                return spec;
+            }
+        }
+        return undefined;
+    }
+    createMetadataApiSpecInfo(api_spec) {
+        return new _utils_metadata_MetadataApiSpecInfo__WEBPACK_IMPORTED_MODULE_1__.MetadataApiSpecInfo(api_spec);
+    }
+})();
+function registerApiSpecMetadata(callback) {
+    api_spec_list_metadata.addApiSpec(callback());
+}
+function getApiSpecMetadata() {
+    return api_spec_list_metadata;
+}
+
+
+/***/ }),
+
+/***/ "./src/_metadata/ApiSpecList.ts":
+/*!**************************************!*\
+  !*** ./src/_metadata/ApiSpecList.ts ***!
+  \**************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadMetaData: () => (/* binding */ loadMetaData)
+/* harmony export */ });
+/* harmony import */ var _ApiSpec__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ApiSpec */ "./src/_metadata/ApiSpec.ts");
+// automatically generated
+
+function loadMetaData() {
+    (0,_ApiSpec__WEBPACK_IMPORTED_MODULE_0__.registerApiSpecMetadata)(() => {
+        return [{ "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-category/", "name": "add-category", "title": "Add Category", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/categories", "deprecated": false, "entity_path": "entities/Category" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-comment-notification/", "name": "add-comment-notification", "title": "Add Comment Notification", "role": ["Administrator", "Normal User", "Reporter", "Guest Reporter"], "method": "POST", "endpoint": "/api/v2/issues/:issueIdOrKey/comments/:commentId/notifications", "deprecated": false, "entity_path": "entities/IssueComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-comment/", "name": "add-comment", "title": "Add Comment", "role": ["Administrator", "Normal User", "Reporter", "Guest Reporter"], "method": "POST", "endpoint": "/api/v2/issues/:issueIdOrKey/comments", "deprecated": false, "entity_path": "entities/IssueComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-custom-field/", "name": "add-custom-field", "title": "Add Custom Field", "role": ["Administrator", "Project Administrator"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/customFields", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-group/", "name": "add-group", "title": "Add Group", "role": ["Administrator"], "method": "POST", "endpoint": "/api/v2/groups", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-issue-type/", "name": "add-issue-type", "title": "Add Issue Type", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/issueTypes", "deprecated": false, "entity_path": "entities/IssueTypeDetailed" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-issue/", "name": "add-issue", "title": "Add Issue", "role": ["Administrator", "Normal User", "Reporter", "Guest Reporter"], "method": "POST", "endpoint": "/api/v2/issues", "deprecated": false, "entity_path": "entities/Issue" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-list-item-for-list-type-custom-field/", "name": "add-list-item-for-list-type-custom-field", "title": "Add List Item for List Type Custom Field", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/customFields/:id/items", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-project-administrator/", "name": "add-project-administrator", "title": "Add Project Administrator", "role": ["Administrator"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/administrators", "deprecated": false, "entity_path": "entities/User" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-project-group/", "name": "add-project-group", "title": "Add Project Group", "role": ["Administrator", "Project Administrator"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/groups", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-project-team/", "name": "add-project-team", "title": "Add Project Team", "role": ["Administrator", "Project Administrator"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/teams", "deprecated": false, "entity_path": "entities/Team" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-project-user/", "name": "add-project-user", "title": "Add Project User", "role": ["Administrator", "Project Administrator"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/users", "deprecated": false, "entity_path": "entities/User" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-project/", "name": "add-project", "title": "Add Project", "role": ["Administrator"], "method": "POST", "endpoint": "/api/v2/projects", "deprecated": false, "entity_path": "entities/Project" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-pull-request-comment/", "name": "add-pull-request-comment", "title": "Add Pull Request Comment", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments", "deprecated": false, "entity_path": "entities/PullRequestComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-pull-request/", "name": "add-pull-request", "title": "Add Pull Request", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests", "deprecated": false, "entity_path": "entities/PullRequest" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-recently-viewed-issue/", "name": "add-recently-viewed-issue", "title": "Add Recently Viewed Issue", "role": ["All"], "method": "POST", "endpoint": "/api/v2/users/myself/recentlyViewedIssues", "deprecated": false, "entity_path": "entities/Issue" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-recently-viewed-wiki/", "name": "add-recently-viewed-wiki", "title": "Add Recently Viewed Wiki", "role": ["All"], "method": "POST", "endpoint": "/api/v2/users/myself/recentlyViewedWikis", "deprecated": false, "entity_path": "entities/RecentlyViewedWiki" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-star/", "name": "add-star", "title": "Add Star", "role": ["All"], "method": "POST", "endpoint": "/api/v2/stars", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-status/", "name": "add-status", "title": "Add Status", "role": ["Administrator"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/statuses", "deprecated": false, "entity_path": "entities/IssueStatus" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-team/", "name": "add-team", "title": "Add Team", "role": ["Administrator"], "method": "POST", "endpoint": "/api/v2/teams", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-user/", "name": "add-user", "title": "Add User", "role": ["Administrator", "Project Administrator"], "method": "POST", "endpoint": "/api/v2/users", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-version-milestone/", "name": "add-versionmilestone", "title": "Add Version/Milestone", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/versions", "deprecated": false, "entity_path": "entities/Version" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-watching/", "name": "add-watching", "title": "Add Watching", "role": ["All"], "method": "POST", "endpoint": "/api/v2/watchings", "deprecated": false, "entity_path": "entities/WatchingItem" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-webhook/", "name": "add-webhook", "title": "Add Webhook", "role": ["Administrator", "Project Administrator"], "method": "POST", "endpoint": "/api/v2/projects/:projectIdOrKey/webhooks", "deprecated": false, "entity_path": "entities/Webhook" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/add-wiki-page/", "name": "add-wiki-page", "title": "Add Wiki Page", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/wikis", "deprecated": false, "entity_path": "entities/Wiki" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/attach-file-to-wiki/", "name": "attach-file-to-wiki", "title": "Attach File to Wiki", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/wikis/:wikiId/attachments", "deprecated": false, "entity_path": "entities/WikiAttachmentFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/count-comment/", "name": "count-comment", "title": "Count Comment", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/comments/count", "deprecated": false, "entity_path": "entities/IssueCommentCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/count-issue/", "name": "count-issue", "title": "Count Issue", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues/count", "deprecated": false, "entity_path": "entities/IssueCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/count-notification/", "name": "count-notification", "title": "Count Notification", "role": ["All"], "method": "GET", "endpoint": "/api/v2/notifications/count", "deprecated": false, "entity_path": "entities/NotificationCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/count-user-received-stars/", "name": "count-user-received-stars", "title": "Count User Received Stars", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/:userId/stars/count", "deprecated": false, "entity_path": "entities/StarCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/count-watching/", "name": "count-watching", "title": "Count Watching", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/:userId/watchings/count", "deprecated": false, "entity_path": "entities/WatchingItemCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/count-wiki-page/", "name": "count-wiki-page", "title": "Count Wiki Page", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis/count", "deprecated": false, "entity_path": "entities/WikiCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-category/", "name": "delete-category", "title": "Delete Category", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/categories/:id", "deprecated": false, "entity_path": "entities/Category" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-comment/", "name": "delete-comment", "title": "Delete Comment", "role": ["All"], "method": "DELETE", "endpoint": "/api/v2/issues/:issueIdOrKey/comments/:commentId", "deprecated": false, "entity_path": "entities/IssueComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-custom-field/", "name": "delete-custom-field", "title": "Delete Custom Field", "role": ["Administrator", "Project Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/customFields/:id", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-group/", "name": "delete-group", "title": "Delete Group", "role": ["Administrator"], "method": "DELETE", "endpoint": "/api/v2/groups/:groupId", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-issue-attachment/", "name": "delete-issue-attachment", "title": "Delete Issue Attachment", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/issues/:issueIdOrKey/attachments/:attachmentId", "deprecated": false, "entity_path": "entities/IssueAttachmentFile" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-issue-type/", "name": "delete-issue-type", "title": "Delete Issue Type", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/issueTypes/:id", "deprecated": false, "entity_path": "entities/IssueTypeDetailed" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-issue/", "name": "delete-issue", "title": "Delete Issue", "role": ["Administrator", "Project Administrator"], "method": "DELETE", "endpoint": "/api/v2/issues/:issueIdOrKey", "deprecated": false, "entity_path": "entities/Issue" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-list-item-for-list-type-custom-field/", "name": "delete-list-item-for-list-type-custom-field", "title": "Delete List Item for List Type Custom Field", "role": ["Administrator", "Project Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/customFields/:id/items/:itemId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-project-administrator/", "name": "delete-project-administrator", "title": "Delete Project Administrator", "role": ["Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/administrators", "deprecated": false, "entity_path": "entities/User" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-project-group/", "name": "delete-project-group", "title": "Delete Project Group", "role": ["Administrator", "Project Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/groups", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-project-team/", "name": "delete-project-team", "title": "Delete Project Team", "role": ["Administrator", "Project Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/teams", "deprecated": false, "entity_path": "entities/Team" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-project-user/", "name": "delete-project-user", "title": "Delete Project User", "role": ["Administrator", "Project Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/users", "deprecated": false, "entity_path": "entities/User" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-project/", "name": "delete-project", "title": "Delete Project", "role": ["Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey", "deprecated": false, "entity_path": "entities/Project" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-pull-request-attachments/", "name": "delete-pull-request-attachments", "title": "Delete Pull Request Attachments", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/attachments/:attachmentId", "deprecated": false, "entity_path": "entities/PullRequestAttachmentFile" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-status/", "name": "delete-status", "title": "Delete Status", "role": ["Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/statuses/:id", "deprecated": false, "entity_path": "entities/ProjectStatus" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-team/", "name": "delete-team", "title": "Delete Team", "role": ["Administrator"], "method": "DELETE", "endpoint": "/api/v2/teams/:teamId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-user/", "name": "delete-user", "title": "Delete User", "role": ["Administrator"], "method": "DELETE", "endpoint": "/api/v2/users/:userId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-version/", "name": "delete-version", "title": "Delete Version", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/versions/:id", "deprecated": false, "entity_path": "entities/Version" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-watching/", "name": "delete-watching", "title": "Delete Watching", "role": ["All"], "method": "DELETE", "endpoint": "/api/v2/watchings/:watchingId", "deprecated": false, "entity_path": "entities/WatchingItem" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-webhook/", "name": "delete-webhook", "title": "Delete Webhook", "role": ["Administrator", "Project Administrator"], "method": "DELETE", "endpoint": "/api/v2/projects/:projectIdOrKey/webhooks/:webhookId", "deprecated": false, "entity_path": "entities/Webhook" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/delete-wiki-page/", "name": "delete-wiki-page", "title": "Delete Wiki Page", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/wikis/:wikiId", "deprecated": false, "entity_path": "entities/Wiki" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/download-pull-request-attachment/", "name": "download-pull-request-attachment", "title": "Download Pull Request Attachment", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/attachments/:attachmentId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-activity/", "name": "get-space-activity", "title": "Get Space Activity", "role": ["All"], "method": "GET", "endpoint": "/api/v2/activities/:activityId", "deprecated": false, "entity_path": "entities/Activity" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-category-list/", "name": "get-category-list", "title": "Get Category List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/categories", "deprecated": false, "entity_path": "entities/Category[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-comment-list/", "name": "get-comment-list", "title": "Get Comment List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/comments", "deprecated": false, "entity_path": "entities/IssueComment[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-comment/", "name": "get-comment", "title": "Get Comment", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/comments/:commentId", "deprecated": false, "entity_path": "entities/IssueComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-custom-field-list/", "name": "get-custom-field-list", "title": "Get Custom Field List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/customFields", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-file/", "name": "get-file", "title": "Get File", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/files/:sharedFileId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-git-repository/", "name": "get-git-repository", "title": "Get Git Repository", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName", "deprecated": false, "entity_path": "entities/Repository" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-group-icon/", "name": "get-group-icon", "title": "Get Group Icon", "role": ["All"], "method": "GET", "endpoint": "/api/v2/groups/:groupId/icon", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-group/", "name": "get-group", "title": "Get Group", "role": ["Administrator"], "method": "GET", "endpoint": "/api/v2/groups/:groupId", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-issue-attachment/", "name": "get-issue-attachment", "title": "Get Issue Attachment", "role": ["Administrator", "Normal User", "Reporter", "Guest Reporter"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/attachments/:attachmentId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-issue-list/", "name": "get-issue-list", "title": "Get Issue List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues", "deprecated": false, "entity_path": "entities/Issue[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-issue-participant-list/", "name": "get-issue-participant-list", "title": "Get Issue Participant List", "role": [], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/participants", "deprecated": false, "entity_path": "entities/User[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-issue-type-list/", "name": "get-issue-type-list", "title": "Get Issue Type List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/issueTypes", "deprecated": false, "entity_path": "entities/IssueTypeDetailed[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-issue/", "name": "get-issue", "title": "Get Issue", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey", "deprecated": false, "entity_path": "entities/Issue" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-licence/", "name": "get-licence", "title": "Get Licence", "role": ["All"], "method": "GET", "endpoint": "/api/v2/space/licence", "deprecated": false, "entity_path": "entities/Licence" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-comment-notifications/", "name": "get-list-of-comment-notifications", "title": "Get List of Comment Notifications", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/comments/:commentId/notifications", "deprecated": false, "entity_path": "entities/IssueCommentNotification[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-git-repositories/", "name": "get-list-of-git-repositories", "title": "Get List of Git Repositories", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories", "deprecated": false, "entity_path": "entities/Repository[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-groups/", "name": "get-list-of-groups", "title": "Get List of Groups", "role": ["Administrator", "Project Administrator"], "method": "GET", "endpoint": "/api/v2/groups", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-issue-attachments/", "name": "get-list-of-issue-attachments", "title": "Get List of Issue Attachments", "role": ["All"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/attachments", "deprecated": false, "entity_path": "entities/IssueAttachmentFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-linked-shared-files/", "name": "get-list-of-linked-shared-files", "title": "Get List of Linked Shared Files", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/issues/:issueIdOrKey/sharedFiles", "deprecated": false, "entity_path": "entities/SharedFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-project-administrators/", "name": "get-list-of-project-administrators", "title": "Get List of Project Administrators", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/administrators", "deprecated": false, "entity_path": "entities/User[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-pull-request-attachment/", "name": "get-list-of-pull-request-attachment", "title": "Get List of Pull Request Attachment", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/attachments", "deprecated": false, "entity_path": "entities/PullRequestAttachmentFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-recently-viewed-issues/", "name": "get-list-of-recently-viewed-issues", "title": "Get List of Recently Viewed Issues", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/myself/recentlyViewedIssues", "deprecated": false, "entity_path": "entities/RecentlyViewedIssue[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-recently-viewed-projects/", "name": "get-list-of-recently-viewed-projects", "title": "Get List of Recently Viewed Projects", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/myself/recentlyViewedProjects", "deprecated": false, "entity_path": "entities/RecentlyViewedProject[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-recently-viewed-wikis/", "name": "get-list-of-recently-viewed-wikis", "title": "Get List of Recently Viewed Wikis", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/myself/recentlyViewedWikis", "deprecated": false, "entity_path": "entities/RecentlyViewedWiki[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-shared-files-on-wiki/", "name": "get-list-of-shared-files-on-wiki", "title": "Get List of Shared Files on Wiki", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/wikis/:wikiId/sharedFiles", "deprecated": false, "entity_path": "entities/SharedFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-shared-files/", "name": "get-list-of-shared-files", "title": "Get List of Shared Files", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/files/metadata/:path", "deprecated": false, "entity_path": "entities/SharedFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-teams/", "name": "get-list-of-teams", "title": "Get List of Teams", "role": ["Administrator", "Project Administrator"], "method": "GET", "endpoint": "/api/v2/teams", "deprecated": false, "entity_path": "entities/Team[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-webhooks/", "name": "get-list-of-webhooks", "title": "Get List of Webhooks", "role": ["Administrator", "Project Administrator"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/webhooks", "deprecated": false, "entity_path": "entities/Webhook[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-list-of-wiki-attachments/", "name": "get-list-of-wiki-attachments", "title": "Get List of Wiki attachments", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis/:wikiId/attachments", "deprecated": false, "entity_path": "entities/WikiAttachmentFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-notification/", "name": "get-notification", "title": "Get Notification", "role": ["All"], "method": "GET", "endpoint": "/api/v2/notifications", "deprecated": false, "entity_path": "entities/UserNotification[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-number-of-pull-request-comments/", "name": "get-number-of-pull-request-comments", "title": "Get Number of Pull Request Comments", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments/count", "deprecated": false, "entity_path": "entities/PullRequestCommentCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-number-of-pull-requests/", "name": "get-number-of-pull-requests", "title": "Get Number of Pull Requests", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/count", "deprecated": false, "entity_path": "entities/PullRequestCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-own-user/", "name": "get-own-user", "title": "Get Own User", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/myself", "deprecated": false, "entity_path": "entities/User" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-priority-list/", "name": "get-priority-list", "title": "Get Priority List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/priorities", "deprecated": false, "entity_path": "entities/Priority[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project-disk-usage/", "name": "get-project-disk-usage", "title": "Get Project Disk Usage", "role": ["Administrator"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/diskUsage", "deprecated": false, "entity_path": "entities/ProjectDiskUsage" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project-group-list/", "name": "get-project-group-list", "title": "Get Project Group List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/groups", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project-icon/", "name": "get-project-icon", "title": "Get Project Icon", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/image", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project-list/", "name": "get-project-list", "title": "Get Project List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects", "deprecated": false, "entity_path": "entities/Project[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project-recent-updates/", "name": "get-project-recent-updates", "title": "Get Project Recent Updates", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/activities", "deprecated": false, "entity_path": "entities/ProjectActivity[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project-team-list/", "name": "get-project-team-list", "title": "Get Project Team List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/teams", "deprecated": false, "entity_path": "entities/Team[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project-user-list/", "name": "get-project-user-list", "title": "Get Project User List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/users", "deprecated": false, "entity_path": "entities/User[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-project/", "name": "get-project", "title": "Get Project", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey", "deprecated": false, "entity_path": "entities/Project" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-pull-request-comment/", "name": "get-pull-request-comment", "title": "Get Pull Request Comment", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments", "deprecated": false, "entity_path": "entities/PullRequestComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-pull-request-list/", "name": "get-pull-request-list", "title": "Get Pull Request List", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests", "deprecated": false, "entity_path": "entities/PullRequest" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-pull-request/", "name": "get-pull-request", "title": "Get Pull Request", "role": ["Administrator", "Normal User"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number", "deprecated": false, "entity_path": "entities/PullRequest" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-rate-limit/", "name": "get-rate-limit", "title": "Get Rate Limit", "role": ["All"], "method": "GET", "endpoint": "/api/v2/rateLimit", "deprecated": false, "entity_path": "entities/RateLimit" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-received-star-list/", "name": "get-received-star-list", "title": "Get Received Star List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/:userId/stars", "deprecated": false, "entity_path": "entities/Star[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-recent-updates/", "name": "get-recent-updates", "title": "Get Recent Updates", "role": ["All"], "method": "GET", "endpoint": "/api/v2/space/activities", "deprecated": false, "entity_path": "entities/SpaceActivity[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-resolution-list/", "name": "get-resolution-list", "title": "Get Resolution List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/resolutions", "deprecated": false, "entity_path": "entities/Resolution[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-space-disk-usage/", "name": "get-space-disk-usage", "title": "Get Space Disk Usage", "role": ["Administrator"], "method": "GET", "endpoint": "/api/v2/space/diskUsage", "deprecated": false, "entity_path": "entities/SpaceDiskUsage" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-space-logo/", "name": "get-space-logo", "title": "Get Space Logo", "role": ["All"], "method": "GET", "endpoint": "/api/v2/space/image", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-space-notification/", "name": "get-space-notification", "title": "Get Space Notification", "role": ["All"], "method": "GET", "endpoint": "/api/v2/space/notification", "deprecated": false, "entity_path": "entities/SpaceNotification" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-space/", "name": "get-space", "title": "Get Space", "role": ["All"], "method": "GET", "endpoint": "/api/v2/space", "deprecated": false, "entity_path": "entities/Space" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-status-list-of-project/", "name": "get-status-list-of-project", "title": "Get Status List of Project", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/statuses", "deprecated": false, "entity_path": "entities/ProjectStatus[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-status-list/", "name": "get-status-list", "title": "Get Status List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/statuses", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-team-icon/", "name": "get-team-icon", "title": "Get Team Icon", "role": ["All"], "method": "GET", "endpoint": "/api/v2/teams/:teamId/icon", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-team/", "name": "get-team", "title": "Get Team", "role": ["Administrator"], "method": "GET", "endpoint": "/api/v2/teams/:teamId", "deprecated": false, "entity_path": "entities/Team" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-user-icon/", "name": "get-user-icon", "title": "Get User Icon", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/:userId/icon", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-user-list/", "name": "get-user-list", "title": "Get User List", "role": ["Administrator", "Project Administrator"], "method": "GET", "endpoint": "/api/v2/users", "deprecated": false, "entity_path": "entities/User[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-user-recent-updates/", "name": "get-user-recent-updates", "title": "Get User Recent Updates", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/:userId/activities", "deprecated": false, "entity_path": "entities/UserActivity[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-user/", "name": "get-user", "title": "Get User", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/:userId", "deprecated": false, "entity_path": "entities/User" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-version-milestone-list/", "name": "get-versionmilestone-list", "title": "Get Version/Milestone List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/versions", "deprecated": false, "entity_path": "entities/Version[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-watching-list/", "name": "get-watching-list", "title": "Get Watching List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/users/:userId/watchings", "deprecated": false, "entity_path": "entities/WatchingItem[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-watching/", "name": "get-watching", "title": "Get Watching", "role": ["All"], "method": "GET", "endpoint": "/api/v2/watchings/:watchingId", "deprecated": false, "entity_path": "entities/WatchingItem" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-webhook/", "name": "get-webhook", "title": "Get Webhook", "role": ["Administrator", "Project Administrator"], "method": "GET", "endpoint": "/api/v2/projects/:projectIdOrKey/webhooks/:webhookId", "deprecated": false, "entity_path": "entities/Webhook" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-wiki-page-attachment/", "name": "get-wiki-page-attachment", "title": "Get Wiki Page Attachment", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis/:wikiId/attachments/:attachmentId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-wiki-page-history/", "name": "get-wiki-page-history", "title": "Get Wiki Page History", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis/:wikiId/history", "deprecated": false, "entity_path": "entities/WikiHistory[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-wiki-page-list/", "name": "get-wiki-page-list", "title": "Get Wiki Page List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis", "deprecated": false, "entity_path": "entities/Wiki[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-wiki-page-star/", "name": "get-wiki-page-star", "title": "Get Wiki Page Star", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis/:wikiId/stars", "deprecated": false, "entity_path": "entities/Star[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-wiki-page-tag-list/", "name": "get-wiki-page-tag-list", "title": "Get Wiki Page Tag List", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis/tags", "deprecated": false, "entity_path": "entities/WikiTag[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/get-wiki-page/", "name": "get-wiki-page", "title": "Get Wiki Page", "role": ["All"], "method": "GET", "endpoint": "/api/v2/wikis/:wikiId", "deprecated": false, "entity_path": "entities/Wiki" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/link-shared-files-to-issue/", "name": "link-shared-files-to-issue", "title": "Link Shared Files to Issue", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/issues/:issueIdOrKey/sharedFiles", "deprecated": false, "entity_path": "entities/SharedFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/link-shared-files-to-wiki/", "name": "link-shared-files-to-wiki", "title": "Link Shared Files to Wiki", "role": ["Administrator", "Normal User"], "method": "POST", "endpoint": "/api/v2/wikis/:wikiId/sharedFiles", "deprecated": false, "entity_path": "entities/SharedFile[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/mark-watching-as-read/", "name": "mark-watching-as-read", "title": "Mark Watching as Read", "role": ["All"], "method": "POST", "endpoint": "/api/v2/watchings/:watchingId/markAsRead", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/post-attachment-file/", "name": "post-attachment-file", "title": "Post Attachment File", "role": ["Administrator", "Normal User", "Reporter", "Guest Reporter"], "method": "POST", "endpoint": "/api/v2/space/attachment", "deprecated": false, "entity_path": "entities/AttachmentFile" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/read-notification/", "name": "read-notification", "title": "Read Notification", "role": ["All"], "method": "POST", "endpoint": "/api/v2/notifications/:id/markAsRead", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/remove-link-to-shared-file-from-issue/", "name": "remove-link-to-shared-file-from-issue", "title": "Remove Link to Shared File from Issue", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/issues/:issueIdOrKey/sharedFiles/:id", "deprecated": false, "entity_path": "entities/SharedFile" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/remove-link-to-shared-file-from-wiki/", "name": "remove-link-to-shared-file-from-wiki", "title": "Remove Link to Shared File from Wiki", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/wikis/:wikiId/sharedFiles/:id", "deprecated": false, "entity_path": "entities/SharedFile" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/remove-wiki-attachment/", "name": "remove-wiki-attachment", "title": "Remove Wiki Attachment", "role": ["Administrator", "Normal User"], "method": "DELETE", "endpoint": "/api/v2/wikis/:wikiId/attachments/:attachmentId", "deprecated": false, "entity_path": "entities/WikiAttachmentFile" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/reset-unread-notification-count/", "name": "reset-unread-notification-count", "title": "Reset Unread Notification Count", "role": ["All"], "method": "POST", "endpoint": "/api/v2/notifications/markAsRead", "deprecated": false, "entity_path": "entities/NotificationUnreadCount" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-category/", "name": "update-category", "title": "Update Category", "role": ["Administrator", "Normal User"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/categories/:id", "deprecated": false, "entity_path": "entities/Category" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-comment/", "name": "update-comment", "title": "Update comment", "role": ["Administrator", "Normal User", "Reporter", "Guest Reporter"], "method": "PATCH", "endpoint": "/api/v2/issues/:issueIdOrKey/comments/:commentId", "deprecated": false, "entity_path": "entities/IssueComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-custom-field/", "name": "update-custom-field", "title": "Update Custom Field", "role": ["Administrator", "Project Administrator"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/customFields/:id", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-group/", "name": "update-group", "title": "Update Group", "role": ["Administrator"], "method": "PATCH", "endpoint": "/api/v2/groups/:groupId", "deprecated": true, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-issue-type/", "name": "update-issue-type", "title": "Update Issue Type", "role": ["Administrator", "Normal User"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/issueTypes/:id", "deprecated": false, "entity_path": "entities/IssueTypeDetailed" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-issue/", "name": "update-issue", "title": "Update Issue", "role": ["Administrator", "Normal User"], "method": "PATCH", "endpoint": "/api/v2/issues/:issueIdOrKey", "deprecated": false, "entity_path": "entities/Issue" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-list-item-for-list-type-custom-field/", "name": "update-list-item-for-list-type-custom-field", "title": "Update List Item for List Type Custom Field", "role": ["Administrator", "Project Administrator"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/customFields/:id/items/:itemId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-order-of-status/", "name": "update-order-of-status", "title": "Update Order of Status", "role": ["Administrator"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/statuses/updateDisplayOrder", "deprecated": false, "entity_path": "entities/ProjectStatus[]" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-project/", "name": "update-project", "title": "Update Project", "role": ["Administrator", "Project Administrator"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey", "deprecated": false, "entity_path": "entities/Project" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-pull-request-comment-information/", "name": "update-pull-request-comment-information", "title": "Update Pull Request Comment Information", "role": ["Administrator", "Normal User"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number/comments/:commentId", "deprecated": false, "entity_path": "entities/PullRequestComment" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-pull-request/", "name": "update-pull-request", "title": "Update Pull Request", "role": ["Administrator", "Normal User"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/git/repositories/:repoIdOrName/pullRequests/:number", "deprecated": false, "entity_path": "entities/PullRequest" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-space-notification/", "name": "update-space-notification", "title": "Update Space Notification", "role": ["Administrator"], "method": "PUT", "endpoint": "/api/v2/space/notification", "deprecated": false, "entity_path": "entities/SpaceNotification" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-status/", "name": "update-status", "title": "Update Status", "role": ["Administrator"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/statuses/:id", "deprecated": false, "entity_path": "entities/ProjectStatus" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-team/", "name": "update-team", "title": "Update Team", "role": ["Administrator"], "method": "PATCH", "endpoint": "/api/v2/teams/:teamId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-user/", "name": "update-user", "title": "Update User", "role": ["Administrator"], "method": "PATCH", "endpoint": "/api/v2/users/:userId", "deprecated": false, "entity_path": "" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-version-milestone/", "name": "update-versionmilestone", "title": "Update Version/Milestone", "role": ["Administrator", "Normal User"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/versions/:id", "deprecated": false, "entity_path": "entities/Version" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-watching/", "name": "update-watching", "title": "Update Watching", "role": ["All"], "method": "PATCH", "endpoint": "/api/v2/watchings/:watchingId", "deprecated": false, "entity_path": "entities/WatchingItem" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-webhook/", "name": "update-webhook", "title": "Update Webhook", "role": ["Administrator", "Project Administrator"], "method": "PATCH", "endpoint": "/api/v2/projects/:projectIdOrKey/webhooks/:webhookId", "deprecated": false, "entity_path": "entities/Webhook" }, { "doc_url": "https://developer.nulab.com/docs/backlog/api/2/update-wiki-page/", "name": "update-wiki-page", "title": "Update Wiki Page", "role": ["Administrator", "Normal User"], "method": "PATCH", "endpoint": "/api/v2/wikis/:wikiId", "deprecated": false, "entity_path": "entities/Wiki" }];
+    });
+}
+
+
+/***/ }),
+
+/***/ "./src/_metadata/EntityPropertyMap.ts":
+/*!********************************************!*\
+  !*** ./src/_metadata/EntityPropertyMap.ts ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadMetaData: () => (/* binding */ loadMetaData)
+/* harmony export */ });
+/* harmony import */ var _PropertyInfoMap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PropertyInfoMap */ "./src/_metadata/PropertyInfoMap.ts");
+// automatically generated
+
+function loadMetaData() {
+    (0,_PropertyInfoMap__WEBPACK_IMPORTED_MODULE_0__.registerEntityMetadata)(() => {
+        return new Map([["entities/Project", { "path": "entities/Project", "type_name": "Project", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectKey", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "chartEnabled", "types": ["boolean"], "optional": false }, { "name": "useResolvedForChart", "types": ["boolean"], "optional": false }, { "name": "subtaskingEnabled", "types": ["boolean"], "optional": false }, { "name": "projectLeaderCanEditProjectLeader", "types": ["boolean"], "optional": false }, { "name": "useWiki", "types": ["boolean"], "optional": false }, { "name": "useFileSharing", "types": ["boolean"], "optional": false }, { "name": "useWikiTreeView", "types": ["boolean"], "optional": false }, { "name": "useSubversion", "types": ["boolean"], "optional": false }, { "name": "useGit", "types": ["boolean"], "optional": false }, { "name": "useOriginalImageSizeAtWiki", "types": ["boolean"], "optional": false }, { "name": "textFormattingRule", "types": ["null", "string"], "optional": false }, { "name": "archived", "types": ["boolean"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }, { "name": "useDevAttributes", "types": ["boolean"], "optional": false }] }] }], ["entities/ActivityProject", { "path": "entities/ActivityProject", "type_name": "ActivityProject", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectKey", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "chartEnabled", "types": ["boolean"], "optional": false }, { "name": "useResolvedForChart", "types": ["boolean"], "optional": false }, { "name": "subtaskingEnabled", "types": ["boolean"], "optional": false }, { "name": "projectLeaderCanEditProjectLeader", "types": ["boolean"], "optional": false }, { "name": "useWiki", "types": ["boolean"], "optional": false }, { "name": "useFileSharing", "types": ["boolean"], "optional": false }, { "name": "useWikiTreeView", "types": ["boolean"], "optional": false }, { "name": "useOriginalImageSizeAtWiki", "types": ["boolean"], "optional": false }, { "name": "textFormattingRule", "types": ["null", "string"], "optional": false }, { "name": "archived", "types": ["boolean"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }, { "name": "useDevAttributes", "types": ["boolean"], "optional": false }] }] }], ["entities/NulabAccount", { "path": "entities/NulabAccount", "type_name": "NulabAccount", "type_info_list": [{ "properties": [{ "name": "nulabId", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "uniqueId", "types": ["string"], "optional": false }, { "name": "iconUrl", "types": ["string"], "optional": false }] }] }], ["entities/User", { "path": "entities/User", "type_name": "User", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "userId", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "roleType", "types": ["number"], "optional": false }, { "name": "lang", "types": ["null", "string"], "optional": false }, { "name": "nulabAccount", "types": ["object"], "optional": false }, { "name": "mailAddress", "types": ["string"], "optional": false }, { "name": "keyword", "types": ["string"], "optional": false }, { "name": "lastLoginTime", "types": ["string"], "optional": false }] }] }], ["entities/AttachmentFile", { "path": "entities/AttachmentFile", "type_name": "AttachmentFile", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "size", "types": ["number"], "optional": false }] }] }], ["entities/activities/ActivityAttachmentFile", { "path": "entities/activities/ActivityAttachmentFile", "type_name": "ActivityAttachmentFile", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "size", "types": ["number"], "optional": false }] }] }], ["entities/activities/ActivityExternalFileLinks", { "path": "entities/activities/ActivityExternalFileLinks", "type_name": "ActivityExternalFileLinks", "type_info_list": [{ "properties": [{ "name": "name", "types": ["string"], "optional": false }, { "name": "url", "types": ["string"], "optional": false }] }] }], ["entities/activities/ActivityGitRepository", { "path": "entities/activities/ActivityGitRepository", "type_name": "ActivityGitRepository", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "description", "types": ["string"], "optional": false }] }] }], ["entities/activities/ActivityMilestone", { "path": "entities/activities/ActivityMilestone", "type_name": "ActivityMilestone", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "start_date", "types": ["undefined", "string"], "optional": true }, { "name": "reference_date", "types": ["undefined", "string"], "optional": true }, { "name": "description", "types": ["string"], "optional": false }] }] }], ["entities/activities/ActivityNotification", { "path": "entities/activities/ActivityNotification", "type_name": "ActivityNotification", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "alreadyRead", "types": ["boolean"], "optional": false }, { "name": "reason", "types": ["number"], "optional": false }, { "name": "user", "types": ["object"], "optional": false }, { "name": "resourceAlreadyRead", "types": ["boolean"], "optional": false }] }] }], ["entities/activities/ActivitySharedFile", { "path": "entities/activities/ActivitySharedFile", "type_name": "ActivitySharedFile", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "dir", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "size", "types": ["number"], "optional": false }] }] }], ["entities/activities/ActivityTypeComment", { "path": "entities/activities/ActivityTypeComment", "type_name": "ActivityTypeComment", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "content", "types": ["string"], "optional": false }] }] }], ["entities/activities/ActivityTypeIssueChange", { "path": "entities/activities/ActivityTypeIssueChange", "type_name": "ActivityTypeIssueChange", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "field_text", "types": ["string"], "optional": false }, { "name": "new_value", "types": ["string"], "optional": false }, { "name": "old_value", "types": ["string"], "optional": false }, { "name": "type", "types": ["string"], "optional": false }] }] }], ["entities/activities/ActivityTypeProjectGroupParty", { "path": "entities/activities/ActivityTypeProjectGroupParty", "type_name": "ActivityTypeProjectGroupParty", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/activities/ActivityTypeProjectGroupProjectActivities", { "path": "entities/activities/ActivityTypeProjectGroupProjectActivities", "type_name": "ActivityTypeProjectGroupProjectActivities", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "type", "types": ["number"], "optional": false }] }] }], ["entities/activities/ActivityTypeIssueCreated", { "path": "entities/activities/ActivityTypeIssueCreated", "type_name": "ActivityTypeIssueCreated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeIssueUpdated", { "path": "entities/activities/ActivityTypeIssueUpdated", "type_name": "ActivityTypeIssueUpdated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeIssueCommented", { "path": "entities/activities/ActivityTypeIssueCommented", "type_name": "ActivityTypeIssueCommented", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeIssueDeleted", { "path": "entities/activities/ActivityTypeIssueDeleted", "type_name": "ActivityTypeIssueDeleted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeWikiCreated", { "path": "entities/activities/ActivityTypeWikiCreated", "type_name": "ActivityTypeWikiCreated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeWikiUpdated", { "path": "entities/activities/ActivityTypeWikiUpdated", "type_name": "ActivityTypeWikiUpdated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeWikiDeleted", { "path": "entities/activities/ActivityTypeWikiDeleted", "type_name": "ActivityTypeWikiDeleted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeFileAdded", { "path": "entities/activities/ActivityTypeFileAdded", "type_name": "ActivityTypeFileAdded", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeFileUpdated", { "path": "entities/activities/ActivityTypeFileUpdated", "type_name": "ActivityTypeFileUpdated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeFileDeleted", { "path": "entities/activities/ActivityTypeFileDeleted", "type_name": "ActivityTypeFileDeleted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeSVNCommitted", { "path": "entities/activities/ActivityTypeSVNCommitted", "type_name": "ActivityTypeSVNCommitted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeGitPushed", { "path": "entities/activities/ActivityTypeGitPushed", "type_name": "ActivityTypeGitPushed", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeGitRepositoryCreated", { "path": "entities/activities/ActivityTypeGitRepositoryCreated", "type_name": "ActivityTypeGitRepositoryCreated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeIssueMultiUpdated", { "path": "entities/activities/ActivityTypeIssueMultiUpdated", "type_name": "ActivityTypeIssueMultiUpdated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeProjectUserAdded", { "path": "entities/activities/ActivityTypeProjectUserAdded", "type_name": "ActivityTypeProjectUserAdded", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeProjectUserDeleted", { "path": "entities/activities/ActivityTypeProjectUserDeleted", "type_name": "ActivityTypeProjectUserDeleted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeCommentNotificationAdded", { "path": "entities/activities/ActivityTypeCommentNotificationAdded", "type_name": "ActivityTypeCommentNotificationAdded", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypePullRequestAdded", { "path": "entities/activities/ActivityTypePullRequestAdded", "type_name": "ActivityTypePullRequestAdded", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypePullRequestUpdated", { "path": "entities/activities/ActivityTypePullRequestUpdated", "type_name": "ActivityTypePullRequestUpdated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeCommentAddedonPullRequest", { "path": "entities/activities/ActivityTypeCommentAddedonPullRequest", "type_name": "ActivityTypeCommentAddedonPullRequest", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypePullRequestDeleted", { "path": "entities/activities/ActivityTypePullRequestDeleted", "type_name": "ActivityTypePullRequestDeleted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["unknown"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeMilestoneCreated", { "path": "entities/activities/ActivityTypeMilestoneCreated", "type_name": "ActivityTypeMilestoneCreated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeMilestoneUpdated", { "path": "entities/activities/ActivityTypeMilestoneUpdated", "type_name": "ActivityTypeMilestoneUpdated", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeMilestoneDeleted", { "path": "entities/activities/ActivityTypeMilestoneDeleted", "type_name": "ActivityTypeMilestoneDeleted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeProjectGroupAdded", { "path": "entities/activities/ActivityTypeProjectGroupAdded", "type_name": "ActivityTypeProjectGroupAdded", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/activities/ActivityTypeProjectGroupDeleted", { "path": "entities/activities/ActivityTypeProjectGroupDeleted", "type_name": "ActivityTypeProjectGroupDeleted", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/Activity", { "path": "entities/Activity", "type_name": "Activity", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["unknown"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["object"], "optional": false }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/ApiRateLimit", { "path": "entities/ApiRateLimit", "type_name": "ApiRateLimit", "type_info_list": [{ "properties": [{ "name": "limit", "types": ["number"], "optional": false }, { "name": "remaining", "types": ["number"], "optional": false }, { "name": "reset", "types": ["number"], "optional": false }] }] }], ["entities/Category", { "path": "entities/Category", "type_name": "Category", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }] }] }], ["entities/ExternalFileLink", { "path": "entities/ExternalFileLink", "type_name": "ExternalFileLink", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "serviceType", "types": ["null", "string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "url", "types": ["string"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/IssueAttachmentFile", { "path": "entities/IssueAttachmentFile", "type_name": "IssueAttachmentFile", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "size", "types": ["number"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }] }] }], ["entities/ProjectStatus", { "path": "entities/ProjectStatus", "type_name": "ProjectStatus", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "color", "types": ["string"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }] }] }], ["entities/IssueStatus", { "path": "entities/IssueStatus", "type_name": "IssueStatus", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "color", "types": ["string"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }] }] }], ["entities/IssueType", { "path": "entities/IssueType", "type_name": "IssueType", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "color", "types": ["string"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }] }] }], ["entities/Version", { "path": "entities/Version", "type_name": "Version", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "description", "types": ["undefined", "string"], "optional": true }, { "name": "startDate", "types": ["undefined", "string"], "optional": true }, { "name": "releaseDueDate", "types": ["undefined", "string"], "optional": true }, { "name": "archived", "types": ["boolean"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }] }] }], ["entities/Milestone", { "path": "entities/Milestone", "type_name": "Milestone", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "description", "types": ["undefined", "string"], "optional": true }, { "name": "startDate", "types": ["undefined", "string"], "optional": true }, { "name": "releaseDueDate", "types": ["undefined", "string"], "optional": true }, { "name": "archived", "types": ["boolean"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }] }] }], ["entities/Priority", { "path": "entities/Priority", "type_name": "Priority", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/Resolution", { "path": "entities/Resolution", "type_name": "Resolution", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/SharedFile", { "path": "entities/SharedFile", "type_name": "SharedFile", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "type", "types": ["string"], "optional": false }, { "name": "dir", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "size", "types": ["number"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["undefined", "object"], "optional": true }, { "name": "updated", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/Star", { "path": "entities/Star", "type_name": "Star", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "comment", "types": ["undefined", "string"], "optional": true }, { "name": "url", "types": ["string"], "optional": false }, { "name": "title", "types": ["string"], "optional": false }, { "name": "presenter", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }] }] }], ["entities/Issue", { "path": "entities/Issue", "type_name": "Issue", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "issueKey", "types": ["string"], "optional": false }, { "name": "keyId", "types": ["number"], "optional": false }, { "name": "issueType", "types": ["object"], "optional": false }, { "name": "summary", "types": ["string"], "optional": false }, { "name": "description", "types": ["string"], "optional": false }, { "name": "resolution", "types": ["undefined", "object"], "optional": true }, { "name": "priority", "types": ["object"], "optional": false }, { "name": "status", "types": ["object"], "optional": false }, { "name": "assignee", "types": ["undefined", "object"], "optional": true }, { "name": "category", "types": ["array"], "optional": false }, { "name": "versions", "types": ["array"], "optional": false }, { "name": "milestone", "types": ["array"], "optional": false }, { "name": "startDate", "types": ["null", "string"], "optional": false }, { "name": "dueDate", "types": ["null", "string"], "optional": false }, { "name": "estimatedHours", "types": ["null", "number"], "optional": false }, { "name": "actualHours", "types": ["null", "number"], "optional": false }, { "name": "parentIssueId", "types": ["null", "number"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }, { "name": "customFields", "types": ["array"], "optional": false }, { "name": "attachments", "types": ["array"], "optional": false }, { "name": "sharedFiles", "types": ["array"], "optional": false }, { "name": "externalFileLinks", "types": ["array"], "optional": false }, { "name": "stars", "types": ["array"], "optional": false }] }] }], ["entities/changelogs/IssueCommentChangeLogString", { "path": "entities/changelogs/IssueCommentChangeLogString", "type_name": "IssueCommentChangeLogString", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }] }], ["entities/changelogs/IssueCommentChangeLogDate", { "path": "entities/changelogs/IssueCommentChangeLogDate", "type_name": "IssueCommentChangeLogDate", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }] }], ["entities/changelogs/IssueCommentChangeLogAttachment", { "path": "entities/changelogs/IssueCommentChangeLogAttachment", "type_name": "IssueCommentChangeLogAttachment", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }, { "name": "attachmentInfo", "types": ["object"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }] }], ["entities/changelogs/IssueCommentChangeLogNotification", { "path": "entities/changelogs/IssueCommentChangeLogNotification", "type_name": "IssueCommentChangeLogNotification", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null"], "optional": false }, { "name": "originalValue", "types": ["null"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["object"], "optional": false }] }] }], ["entities/changelogs/IssueCommentChangeLogCommit", { "path": "entities/changelogs/IssueCommentChangeLogCommit", "type_name": "IssueCommentChangeLogCommit", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["string"], "optional": false }, { "name": "originalValue", "types": ["null"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }] }], ["entities/IssueCommentChangeLog", { "path": "entities/IssueCommentChangeLog", "type_name": "IssueCommentChangeLog", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }, { "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }, { "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }, { "name": "attachmentInfo", "types": ["object"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }, { "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null"], "optional": false }, { "name": "originalValue", "types": ["null"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["object"], "optional": false }] }, { "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["string"], "optional": false }, { "name": "originalValue", "types": ["null"], "optional": false }, { "name": "attachmentInfo", "types": ["null"], "optional": false }, { "name": "attributeInfo", "types": ["null"], "optional": false }, { "name": "notificationInfo", "types": ["null"], "optional": false }] }] }], ["entities/IssueCommentNotification", { "path": "entities/IssueCommentNotification", "type_name": "IssueCommentNotification", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "alreadyRead", "types": ["boolean"], "optional": false }, { "name": "reason", "types": ["number"], "optional": false }, { "name": "user", "types": ["object"], "optional": false }, { "name": "resourceAlreadyRead", "types": ["boolean"], "optional": false }] }] }], ["entities/IssueComment", { "path": "entities/IssueComment", "type_name": "IssueComment", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "issueId", "types": ["number"], "optional": false }, { "name": "content", "types": ["null", "string"], "optional": false }, { "name": "changeLog", "types": ["array"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }, { "name": "stars", "types": ["array"], "optional": false }, { "name": "notifications", "types": ["array"], "optional": false }] }] }], ["entities/IssueCommentCount", { "path": "entities/IssueCommentCount", "type_name": "IssueCommentCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/IssueCount", { "path": "entities/IssueCount", "type_name": "IssueCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/IssueTypeDetailed", { "path": "entities/IssueTypeDetailed", "type_name": "IssueTypeDetailed", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "color", "types": ["string"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }, { "name": "templateSummary", "types": ["string"], "optional": false }, { "name": "templateDescription", "types": ["string"], "optional": false }] }] }], ["entities/Licence", { "path": "entities/Licence", "type_name": "Licence", "type_info_list": [{ "properties": [{ "name": "licenceTypeId", "types": ["number"], "optional": false }, { "name": "projectLimit", "types": ["number"], "optional": false }, { "name": "userLimit", "types": ["number"], "optional": false }, { "name": "componentLimit", "types": ["number"], "optional": false }, { "name": "versionLimit", "types": ["number"], "optional": false }, { "name": "issueLimit", "types": ["number"], "optional": false }, { "name": "commentLimit", "types": ["number"], "optional": false }, { "name": "attachmentLimit", "types": ["number"], "optional": false }, { "name": "attachmentLimitPerFile", "types": ["number"], "optional": false }, { "name": "attachmentNumLimit", "types": ["number"], "optional": false }, { "name": "remoteAddress", "types": ["boolean"], "optional": false }, { "name": "remoteAddressLimit", "types": ["number"], "optional": false }, { "name": "wikiAttachment", "types": ["boolean"], "optional": false }, { "name": "wikiAttachmentLimitPerFile", "types": ["number"], "optional": false }, { "name": "wikiAttachmentNumLimit", "types": ["number"], "optional": false }, { "name": "fileSharing", "types": ["boolean"], "optional": false }, { "name": "subversion", "types": ["boolean"], "optional": false }, { "name": "subversionExternal", "types": ["boolean"], "optional": false }, { "name": "git", "types": ["boolean"], "optional": false }, { "name": "pullRequestAttachmentLimitPerFile", "types": ["number"], "optional": false }, { "name": "pullRequestAttachmentNumLimit", "types": ["number"], "optional": false }, { "name": "storageLimit", "types": ["number"], "optional": false }, { "name": "gantt", "types": ["boolean"], "optional": false }, { "name": "burndown", "types": ["boolean"], "optional": false }, { "name": "parentChildIssue", "types": ["boolean"], "optional": false }, { "name": "postIssueByMail", "types": ["boolean"], "optional": false }, { "name": "nulabAccount", "types": ["boolean"], "optional": false }, { "name": "attribute", "types": ["boolean"], "optional": false }, { "name": "attributeLimit", "types": ["number"], "optional": false }, { "name": "startedOn", "types": ["string"], "optional": false }, { "name": "limitDate", "types": ["string"], "optional": false }, { "name": "active", "types": ["boolean"], "optional": false }, { "name": "paymentId", "types": ["undefined", "null"], "optional": true }, { "name": "paymentMonth", "types": ["undefined", "null"], "optional": true }, { "name": "subscribedOn", "types": ["undefined", "string"], "optional": true }, { "name": "trialExpiryDate", "types": ["undefined", "null"], "optional": true }, { "name": "initialCosts", "types": ["undefined", "number"], "optional": true }, { "name": "price", "types": ["undefined", "number"], "optional": true }, { "name": "licenceKey", "types": ["undefined", "null"], "optional": true }, { "name": "nulabAppsIntegration", "types": ["boolean"], "optional": false }, { "name": "issueTemplate", "types": ["boolean"], "optional": false }, { "name": "createdUserId", "types": ["undefined", "number"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }, { "name": "updatedUserId", "types": ["undefined", "number"], "optional": true }, { "name": "updated", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/NotificationCount", { "path": "entities/NotificationCount", "type_name": "NotificationCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/NotificationUnreadCount", { "path": "entities/NotificationUnreadCount", "type_name": "NotificationUnreadCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/ProjectActivity", { "path": "entities/ProjectActivity", "type_name": "ProjectActivity", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["unknown"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }] }] }], ["entities/SpaceDiskUsageDetail", { "path": "entities/SpaceDiskUsageDetail", "type_name": "SpaceDiskUsageDetail", "type_info_list": [{ "properties": [{ "name": "projectId", "types": ["number"], "optional": false }, { "name": "issue", "types": ["number"], "optional": false }, { "name": "wiki", "types": ["number"], "optional": false }, { "name": "file", "types": ["number"], "optional": false }, { "name": "subversion", "types": ["number"], "optional": false }, { "name": "git", "types": ["number"], "optional": false }, { "name": "gitLFS", "types": ["number"], "optional": false }, { "name": "pullRequest", "types": ["number"], "optional": false }] }] }], ["entities/ProjectDiskUsage", { "path": "entities/ProjectDiskUsage", "type_name": "ProjectDiskUsage", "type_info_list": [{ "properties": [{ "name": "projectId", "types": ["number"], "optional": false }, { "name": "issue", "types": ["number"], "optional": false }, { "name": "wiki", "types": ["number"], "optional": false }, { "name": "file", "types": ["number"], "optional": false }, { "name": "subversion", "types": ["number"], "optional": false }, { "name": "git", "types": ["number"], "optional": false }, { "name": "gitLFS", "types": ["number"], "optional": false }, { "name": "pullRequest", "types": ["number"], "optional": false }] }] }], ["entities/PullRequestAttachmentFile", { "path": "entities/PullRequestAttachmentFile", "type_name": "PullRequestAttachmentFile", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "size", "types": ["number"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }] }] }], ["entities/PullRequestStatusBase", { "path": "entities/PullRequestStatusBase", "type_name": "PullRequestStatusBase", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/PullRequestStatusOpen", { "path": "entities/PullRequestStatusOpen", "type_name": "PullRequestStatusOpen", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/PullRequestStatusClosed", { "path": "entities/PullRequestStatusClosed", "type_name": "PullRequestStatusClosed", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/PullRequestStatusMerged", { "path": "entities/PullRequestStatusMerged", "type_name": "PullRequestStatusMerged", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/PullRequestStatus", { "path": "entities/PullRequestStatus", "type_name": "PullRequestStatus", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }, { "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/PullRequest", { "path": "entities/PullRequest", "type_name": "PullRequest", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "repositoryId", "types": ["number"], "optional": false }, { "name": "number", "types": ["number"], "optional": false }, { "name": "summary", "types": ["string"], "optional": false }, { "name": "description", "types": ["string"], "optional": false }, { "name": "base", "types": ["string"], "optional": false }, { "name": "branch", "types": ["string"], "optional": false }, { "name": "status", "types": ["object"], "optional": false }, { "name": "assignee", "types": ["null", "object"], "optional": false }, { "name": "issue", "types": ["null", "object"], "optional": false }, { "name": "baseCommit", "types": ["null", "string"], "optional": false }, { "name": "branchCommit", "types": ["null", "string"], "optional": false }, { "name": "mergeCommit", "types": ["null", "string"], "optional": false }, { "name": "closeAt", "types": ["null", "string"], "optional": false }, { "name": "mergeAt", "types": ["null", "string"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }, { "name": "attachments", "types": ["array"], "optional": false }, { "name": "stars", "types": ["array"], "optional": false }] }] }], ["entities/changelogs/PullRequestCommentChangeLogUpdate", { "path": "entities/changelogs/PullRequestCommentChangeLogUpdate", "type_name": "PullRequestCommentChangeLogUpdate", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }] }] }], ["entities/changelogs/PullRequestCommentChangeLogNotificationPullRequestCreate", { "path": "entities/changelogs/PullRequestCommentChangeLogNotificationPullRequestCreate", "type_name": "PullRequestCommentChangeLogNotificationPullRequestCreate", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["string"], "optional": false }, { "name": "originalValue", "types": ["null"], "optional": false }] }] }], ["entities/PullRequestCommentChangeLog", { "path": "entities/PullRequestCommentChangeLog", "type_name": "PullRequestCommentChangeLog", "type_info_list": [{ "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["null", "string"], "optional": false }, { "name": "originalValue", "types": ["null", "string"], "optional": false }] }, { "properties": [{ "name": "field", "types": ["string"], "optional": false }, { "name": "newValue", "types": ["string"], "optional": false }, { "name": "originalValue", "types": ["null"], "optional": false }] }] }], ["entities/PullRequestCommentNotification", { "path": "entities/PullRequestCommentNotification", "type_name": "PullRequestCommentNotification", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "alreadyRead", "types": ["boolean"], "optional": false }, { "name": "reason", "types": ["number"], "optional": false }, { "name": "user", "types": ["object"], "optional": false }, { "name": "resourceAlreadyRead", "types": ["boolean"], "optional": false }] }] }], ["entities/PullRequestComment", { "path": "entities/PullRequestComment", "type_name": "PullRequestComment", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "oldBlobId", "types": ["null", "string"], "optional": false }, { "name": "newBlobId", "types": ["null", "string"], "optional": false }, { "name": "filePath", "types": ["null", "string"], "optional": false }, { "name": "position", "types": ["null", "number"], "optional": false }, { "name": "content", "types": ["string"], "optional": false }, { "name": "changeLog", "types": ["array"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }, { "name": "stars", "types": ["array"], "optional": false }, { "name": "notifications", "types": ["array"], "optional": false }] }] }], ["entities/PullRequestCommentCount", { "path": "entities/PullRequestCommentCount", "type_name": "PullRequestCommentCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/PullRequestCount", { "path": "entities/PullRequestCount", "type_name": "PullRequestCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/RateLimit", { "path": "entities/RateLimit", "type_name": "RateLimit", "type_info_list": [{ "properties": [{ "name": "rateLimit", "types": ["object"], "optional": false }] }] }], ["entities/RecentlyViewedIssue", { "path": "entities/RecentlyViewedIssue", "type_name": "RecentlyViewedIssue", "type_info_list": [{ "properties": [{ "name": "issue", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/RecentlyViewedProject", { "path": "entities/RecentlyViewedProject", "type_name": "RecentlyViewedProject", "type_info_list": [{ "properties": [{ "name": "project", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/WikiTag", { "path": "entities/WikiTag", "type_name": "WikiTag", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }] }] }], ["entities/Wiki", { "path": "entities/Wiki", "type_name": "Wiki", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "content", "types": ["string"], "optional": false }, { "name": "tags", "types": ["array"], "optional": false }, { "name": "attachments", "types": ["array"], "optional": false }, { "name": "sharedFiles", "types": ["array"], "optional": false }, { "name": "stars", "types": ["array"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/RecentlyViewedWiki", { "path": "entities/RecentlyViewedWiki", "type_name": "RecentlyViewedWiki", "type_info_list": [{ "properties": [{ "name": "page", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/Repository", { "path": "entities/Repository", "type_name": "Repository", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectId", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "description", "types": ["string"], "optional": false }, { "name": "hookUrl", "types": ["null", "string"], "optional": false }, { "name": "httpUrl", "types": ["string"], "optional": false }, { "name": "sshUrl", "types": ["string"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }, { "name": "pushedAt", "types": ["null", "string"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/Space", { "path": "entities/Space", "type_name": "Space", "type_info_list": [{ "properties": [{ "name": "spaceKey", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "ownerId", "types": ["number"], "optional": false }, { "name": "lang", "types": ["null", "string"], "optional": false }, { "name": "timezone", "types": ["string"], "optional": false }, { "name": "reportSendTime", "types": ["string"], "optional": false }, { "name": "textFormattingRule", "types": ["null", "string"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/SpaceActivity", { "path": "entities/SpaceActivity", "type_name": "SpaceActivity", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["unknown"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }] }] }], ["entities/SpaceDiskUsage", { "path": "entities/SpaceDiskUsage", "type_name": "SpaceDiskUsage", "type_info_list": [{ "properties": [{ "name": "capacity", "types": ["number"], "optional": false }, { "name": "issue", "types": ["number"], "optional": false }, { "name": "wiki", "types": ["number"], "optional": false }, { "name": "file", "types": ["number"], "optional": false }, { "name": "subversion", "types": ["number"], "optional": false }, { "name": "git", "types": ["number"], "optional": false }, { "name": "gitLFS", "types": ["number"], "optional": false }, { "name": "pullRequest", "types": ["number"], "optional": false }, { "name": "details", "types": ["array"], "optional": false }] }] }], ["entities/SpaceNotification", { "path": "entities/SpaceNotification", "type_name": "SpaceNotification", "type_info_list": [{ "properties": [{ "name": "content", "types": ["string"], "optional": false }, { "name": "updated", "types": ["undefined", "string"], "optional": true }] }] }], ["entities/StarCount", { "path": "entities/StarCount", "type_name": "StarCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/Team", { "path": "entities/Team", "type_name": "Team", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "members", "types": ["array"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["undefined", "object"], "optional": true }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/UserActivity", { "path": "entities/UserActivity", "type_name": "UserActivity", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "type", "types": ["number"], "optional": false }, { "name": "content", "types": ["unknown"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "createdUser", "types": ["undefined", "object"], "optional": true }, { "name": "created", "types": ["undefined", "string"], "optional": true }, { "name": "notifications", "types": ["undefined", "array"], "optional": true }] }] }], ["entities/UserNotificationProject", { "path": "entities/UserNotificationProject", "type_name": "UserNotificationProject", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "projectKey", "types": ["string"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "chartEnabled", "types": ["boolean"], "optional": false }, { "name": "useResolvedForChart", "types": ["boolean"], "optional": false }, { "name": "subtaskingEnabled", "types": ["boolean"], "optional": false }, { "name": "projectLeaderCanEditProjectLeader", "types": ["boolean"], "optional": false }, { "name": "useWiki", "types": ["boolean"], "optional": false }, { "name": "useFileSharing", "types": ["boolean"], "optional": false }, { "name": "useWikiTreeView", "types": ["boolean"], "optional": false }, { "name": "useOriginalImageSizeAtWiki", "types": ["boolean"], "optional": false }, { "name": "textFormattingRule", "types": ["null", "string"], "optional": false }, { "name": "archived", "types": ["boolean"], "optional": false }, { "name": "displayOrder", "types": ["number"], "optional": false }, { "name": "useDevAttributes", "types": ["boolean"], "optional": false }] }] }], ["entities/UserNotification", { "path": "entities/UserNotification", "type_name": "UserNotification", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "alreadyRead", "types": ["boolean"], "optional": false }, { "name": "reason", "types": ["number"], "optional": false }, { "name": "user", "types": ["object"], "optional": false }, { "name": "resourceAlreadyRead", "types": ["boolean"], "optional": false }, { "name": "project", "types": ["undefined", "object"], "optional": true }, { "name": "issue", "types": ["undefined", "object"], "optional": true }, { "name": "comment", "types": ["undefined", "object"], "optional": true }, { "name": "pullRequest", "types": ["undefined", "object"], "optional": true }, { "name": "pullRequestComment", "types": ["undefined", "object"], "optional": true }, { "name": "sender", "types": ["object"], "optional": false }] }] }], ["entities/watchingitems/WatchingItemIssue", { "path": "entities/watchingitems/WatchingItemIssue", "type_name": "WatchingItemIssue", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "resourceAlreadyRead", "types": ["boolean"], "optional": false }, { "name": "note", "types": ["null", "string"], "optional": false }, { "name": "type", "types": ["string"], "optional": false }, { "name": "issue", "types": ["object"], "optional": false }, { "name": "lastContentUpdated", "types": ["string"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/WatchingItem", { "path": "entities/WatchingItem", "type_name": "WatchingItem", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "resourceAlreadyRead", "types": ["boolean"], "optional": false }, { "name": "note", "types": ["null", "string"], "optional": false }, { "name": "type", "types": ["string"], "optional": false }, { "name": "issue", "types": ["object"], "optional": false }, { "name": "lastContentUpdated", "types": ["string"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }] }] }], ["entities/WatchingItemCount", { "path": "entities/WatchingItemCount", "type_name": "WatchingItemCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/Webhook", { "path": "entities/Webhook", "type_name": "Webhook", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "description", "types": ["string"], "optional": false }, { "name": "hookUrl", "types": ["string"], "optional": false }, { "name": "allEvent", "types": ["boolean"], "optional": false }, { "name": "activityTypeIds", "types": ["array"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "updated", "types": ["string"], "optional": false }, { "name": "updatedUser", "types": ["object"], "optional": false }] }] }], ["entities/WikiAttachmentFile", { "path": "entities/WikiAttachmentFile", "type_name": "WikiAttachmentFile", "type_info_list": [{ "properties": [{ "name": "id", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "size", "types": ["number"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }] }] }], ["entities/WikiCount", { "path": "entities/WikiCount", "type_name": "WikiCount", "type_info_list": [{ "properties": [{ "name": "count", "types": ["number"], "optional": false }] }] }], ["entities/WikiHistory", { "path": "entities/WikiHistory", "type_name": "WikiHistory", "type_info_list": [{ "properties": [{ "name": "pageId", "types": ["number"], "optional": false }, { "name": "version", "types": ["number"], "optional": false }, { "name": "name", "types": ["string"], "optional": false }, { "name": "content", "types": ["string"], "optional": false }, { "name": "createdUser", "types": ["object"], "optional": false }, { "name": "created", "types": ["string"], "optional": false }] }] }]]);
+    });
+}
+
+
+/***/ }),
+
+/***/ "./src/_metadata/PropertyInfoMap.ts":
+/*!******************************************!*\
+  !*** ./src/_metadata/PropertyInfoMap.ts ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getEntityPropertyMetadata: () => (/* binding */ getEntityPropertyMetadata),
+/* harmony export */   registerEntityMetadata: () => (/* binding */ registerEntityMetadata)
+/* harmony export */ });
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
+/* harmony import */ var _utils_metadata_MetadataPropertyInfo__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/metadata/MetadataPropertyInfo */ "./src/utils/metadata/MetadataPropertyInfo.ts");
+/* harmony import */ var _utils_metadata_MetadataPropertyInfoTypeType__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../utils/metadata/MetadataPropertyInfoTypeType */ "./src/utils/metadata/MetadataPropertyInfoTypeType.ts");
+/* harmony import */ var _utils_metadata_MetadataTypeInfo__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/metadata/MetadataTypeInfo */ "./src/utils/metadata/MetadataTypeInfo.ts");
+
+
+
+
+const entity_property_metadata = new (class {
+    constructor() {
+        this.init = false;
+        this.entity_property = new Map();
+    }
+    addEntityProperty(entity_property) {
+        this.entity_property = new Map([
+            ...this.entity_property,
+            ...entity_property,
+        ]);
+        this.init = true;
+    }
+    getEntityProperty(path) {
+        if (!this.init) {
+            throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Metadata not loaded: To use metadata, you need to call `loadBacklogMetadata()` beforehand.");
+        }
+        const prop = this.entity_property.get(path);
+        return prop;
+    }
+    createMetadataTypeInfo(type_info_list) {
+        return type_info_list.map((v) => new _utils_metadata_MetadataTypeInfo__WEBPACK_IMPORTED_MODULE_1__.MetadataTypeInfo(v.properties.map((p) => new _utils_metadata_MetadataPropertyInfo__WEBPACK_IMPORTED_MODULE_2__.MetadataPropertyInfo(p.name, p.types.map((t) => new _utils_metadata_MetadataPropertyInfoTypeType__WEBPACK_IMPORTED_MODULE_3__.MetadataPropertyInfoTypeType(t)), p.optional))));
+    }
+})();
+function registerEntityMetadata(callback) {
+    entity_property_metadata.addEntityProperty(callback());
+}
+function getEntityPropertyMetadata() {
+    return entity_property_metadata;
+}
+
+
+/***/ }),
+
 /***/ "./src/api/BacklogApiEndpoint.ts":
 /*!***************************************!*\
   !*** ./src/api/BacklogApiEndpoint.ts ***!
@@ -580,6 +728,7 @@ class BacklogConfig {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createUploadParam: () => (/* binding */ createUploadParam),
 /* harmony export */   requestApiDelete: () => (/* binding */ requestApiDelete),
 /* harmony export */   requestApiGet: () => (/* binding */ requestApiGet),
 /* harmony export */   requestApiGetFile: () => (/* binding */ requestApiGetFile),
@@ -589,7 +738,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   requestApiPostNoContent: () => (/* binding */ requestApiPostNoContent),
 /* harmony export */   requestApiPut: () => (/* binding */ requestApiPut)
 /* harmony export */ });
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
 /* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+
 
 function v2path(path) {
     return (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.joinUrlPath)("/api/v2/", path);
@@ -606,7 +757,7 @@ function replaceUrlPath(options, exclude) {
                 return encodeURIComponent(val);
             }
         }
-        throw new Error(`Param ${String(key)} not found: ${path}`);
+        throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__.BacklogError(`Param ${String(key)} not found: ${path}`);
     });
 }
 function createApiPath(options, exclude) {
@@ -620,6 +771,12 @@ function createApiParam(options, exclude) {
         : undefined;
     return param;
 }
+function createInternalOption(options) {
+    const internal = {
+        endpoint: v2path(options.path),
+    };
+    return internal;
+}
 function requestApiGet(options) {
     const request = (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogRequest", {
         config: options.config,
@@ -627,7 +784,12 @@ function requestApiGet(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.get(api_path, param, options.context);
+    return request.get({
+        path: api_path,
+        query: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 function requestApiGetFile(options) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -636,7 +798,13 @@ function requestApiGetFile(options) {
     const request = (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogRequest", {
         config: options.config,
     });
-    return request.getFile(createApiPath(options, []), options.context);
+    return request.getFile({
+        path: createApiPath(options, []),
+        context: options.context,
+        internal: {
+            endpoint: v2path(options.path),
+        },
+    });
 }
 function requestApiPost(options) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -648,7 +816,13 @@ function requestApiPost(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.post(api_path, undefined, param, options.context);
+    return request.post({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 function requestApiPostData(options) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -660,7 +834,13 @@ function requestApiPostData(options) {
     const api_path = createApiPath({
         path: options.path,
     }, []);
-    return request.post(api_path, undefined, options.params, options.context);
+    return request.post({
+        path: api_path,
+        query: undefined,
+        body: options.params,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 function requestApiPostNoContent(options) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -672,7 +852,13 @@ function requestApiPostNoContent(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.postNoContent(api_path, undefined, param, options.context);
+    return request.postNoContent({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 function requestApiPut(options) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -684,7 +870,13 @@ function requestApiPut(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.put(api_path, undefined, param, options.context);
+    return request.put({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 function requestApiPatch(options) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -696,7 +888,13 @@ function requestApiPatch(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.patch(api_path, undefined, param, options.context);
+    return request.patch({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
 }
 function requestApiDelete(options) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -708,7 +906,34 @@ function requestApiDelete(options) {
     const exclude = [];
     const api_path = createApiPath(options, exclude);
     const param = createApiParam(options, exclude);
-    return request.delete(api_path, undefined, param, options.context);
+    return request.delete({
+        path: api_path,
+        query: undefined,
+        body: param,
+        context: options.context,
+        internal: createInternalOption(options),
+    });
+}
+function createUploadParam(options) {
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.params.contents);
+    let contents = options.params.contents;
+    let filename = options.params.filename;
+    if (contents instanceof File) {
+        if (!filename) {
+            filename = contents.name;
+        }
+    }
+    else if (contents instanceof Blob) {
+        // NOP
+    }
+    else {
+        contents = new Blob([contents], { type: "text/plain" });
+    }
+    return {
+        contents,
+        filename,
+    };
 }
 
 
@@ -761,6 +986,133 @@ class BacklogAuthRequestResolver {
 
 /***/ }),
 
+/***/ "./src/api/BacklogDataValidator.ts":
+/*!*****************************************!*\
+  !*** ./src/api/BacklogDataValidator.ts ***!
+  \*****************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BacklogDataValidator: () => (/* binding */ BacklogDataValidator)
+/* harmony export */ });
+/* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+
+class BacklogDataValidator {
+    constructor(options) {
+        this.options = options;
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.response);
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.validate);
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.validate.entity_type_key);
+    }
+    getEntityMetadata() {
+        const meta = (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogMetadata");
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(meta);
+        const metadata = meta.getEntityMetadata(this.options.validate.entity_type_key);
+        return metadata;
+    }
+    validate(options) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const errors = this._validate(options);
+            return {
+                isValid: errors.length === 0,
+                errors: errors,
+            };
+        });
+    }
+    _validate(options) {
+        const errors = [];
+        const metadata = this.getEntityMetadata();
+        const data = this.options.response.data();
+        const type_info_list = metadata.getAllTypeInfo();
+        if (type_info_list.length === 0) {
+            errors.push({
+                message: `Entity Metadata Not Found: ${metadata.getTypeName()}`,
+            });
+        }
+        const unset = (arr) => {
+            const dup = {};
+            Object.keys(arr).forEach((key, _) => {
+                if (Array.isArray(arr[key])) {
+                    if (arr[key].length === 0) {
+                        return;
+                    }
+                }
+                dup[key] = arr[key];
+            });
+            return dup;
+        };
+        const checkMessage = (d) => {
+            const msgs = [];
+            for (const type_info of type_info_list) {
+                const c = type_info.matchTypeDetail(d);
+                if (options === null || options === void 0 ? void 0 : options.strict) {
+                    if (c.matchStrict) {
+                        return [];
+                    }
+                }
+                else {
+                    if (c.match) {
+                        return [];
+                    }
+                }
+                msgs.push(c);
+            }
+            return msgs
+                .map((v) => {
+                return {
+                    extraKeys: v.extraKeys,
+                    missingKeys: v.missingKeys,
+                    differenceKeys: v.differenceKeys,
+                };
+            })
+                .map((v) => unset(v));
+        };
+        if (typeof data === "object") {
+            if (metadata.isArrayType()) {
+                if (Array.isArray(data)) {
+                    for (let index = 0; index < data.length; index++) {
+                        const d = data[index];
+                        const msgs = checkMessage(d);
+                        errors.push(...msgs.map((v) => {
+                            return Object.assign({ message: `${metadata.getTypeName()}[${index}]` }, v);
+                        }));
+                    }
+                }
+                else {
+                    errors.push({
+                        message: `Response Data is expected to be of type "Array", but got "${typeof data}"`,
+                    });
+                }
+            }
+            else {
+                errors.push(...checkMessage(data).map((v) => {
+                    return Object.assign({ message: `${metadata.getTypeName()}` }, v);
+                }));
+            }
+        }
+        else {
+            errors.push({
+                message: `Response Data is expected to be of type "Object", but got "${typeof data}"`,
+            });
+        }
+        return errors;
+    }
+}
+
+
+/***/ }),
+
 /***/ "./src/api/BacklogHttpResponse.ts":
 /*!****************************************!*\
   !*** ./src/api/BacklogHttpResponse.ts ***!
@@ -774,16 +1126,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
 
 class BacklogHttpResponse {
-    constructor(option) {
-        this.option = option;
-        this.ok = option.response.ok;
-        this.headers = option.response.headers;
+    constructor(options) {
+        this.options = options;
+        this.ok = options.response.ok;
+        this.headers = options.response.headers;
     }
     getStatus() {
-        return this.option.response.status;
+        return this.options.response.status;
     }
     getHeader(name) {
-        return this.option.response.headers.get(name) || "";
+        return this.options.response.headers.get(name) || "";
     }
     getWWWAuthenticate() {
         return (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.parseHttpWWWAuthenticate)(this.getHeader("www-authenticate"));
@@ -801,16 +1153,16 @@ class BacklogHttpResponse {
         return Number.parseInt(this.getHeader("x-ratelimit-reset"), 10);
     }
     text() {
-        return this.option.response.text();
+        return this.options.response.text();
     }
     json() {
-        return this.option.response.json();
+        return this.options.response.json();
     }
     blob() {
-        return this.option.response.blob();
+        return this.options.response.blob();
     }
     arrayBuffer() {
-        return this.option.response.arrayBuffer();
+        return this.options.response.arrayBuffer();
     }
 }
 
@@ -872,20 +1224,20 @@ class BacklogRequest {
             (_b = this.options.fetcher) !== null && _b !== void 0 ? _b : (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogHttpFetcher");
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(this.fetcher);
     }
-    get(path, query, context) {
+    get(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "GET",
-                path,
-                query,
-                context,
+                path: options.path,
+                query: options.query,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
-                request: { url, options },
+            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("GET", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
     convertJson(res) {
@@ -897,105 +1249,105 @@ class BacklogRequest {
             return (yield res.json());
         });
     }
-    getFile(path, context) {
+    getFile(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "GET",
-                path,
-                context,
+                path: options.path,
+                context: options.context,
             });
             const f = new _BacklogResponseFile__WEBPACK_IMPORTED_MODULE_3__.BacklogResponseFile({
                 response: response,
             });
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
-                request: { url, options },
+            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("GET", options)), {
+                request: { url, options: opt },
                 response,
                 data: f,
-            });
+            }));
         });
     }
-    post(path, query, body, context) {
+    post(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "POST",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
-                request: { url, options },
+            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("POST", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
-    postNoContent(path, query, body, context) {
+    postNoContent(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "POST",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
-                request: { url, options },
+            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("POST", options)), {
+                request: { url, options: opt },
                 response,
                 data: new _BacklogResponseNoContent__WEBPACK_IMPORTED_MODULE_4__.BacklogResponseNoContent({ response }),
-            });
+            }));
         });
     }
-    put(path, query, body, context) {
+    put(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "PUT",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
-                request: { url, options },
+            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("PUT", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
-    patch(path, query, body, context) {
+    patch(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "PATCH",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
-                request: { url, options },
+            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("PATCH", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
-    delete(path, query, body, context) {
+    delete(options) {
         return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options } = yield this.request({
+            const { response, url, options: opt, } = yield this.request({
                 method: "DELETE",
-                path,
-                query,
-                body,
-                context,
+                path: options.path,
+                query: options.query,
+                body: options.body,
+                context: options.context,
             });
             const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
-                request: { url, options },
+            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("DELETE", options)), {
+                request: { url, options: opt },
                 response,
                 data: t,
-            });
+            }));
         });
     }
     request(args) {
@@ -1058,7 +1410,10 @@ class BacklogRequest {
                 throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
             }
             const data = yield res.json();
-            if (!(data instanceof Object)) {
+            if (!(typeof data === "object")) {
+                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+            }
+            if (data == null) {
                 throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
             }
             if (!("errors" in data)) {
@@ -1121,6 +1476,14 @@ class BacklogRequest {
             error_details: error_list,
         });
     }
+    createInternal(method, options) {
+        return {
+            spec: {
+                endpoint: options.internal.endpoint,
+                method: method,
+            },
+        };
+    }
 }
 
 
@@ -1136,15 +1499,43 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BacklogResponse: () => (/* binding */ BacklogResponse)
 /* harmony export */ });
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
+/* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+
+
 class BacklogResponse {
     constructor(options) {
         this.options = options;
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.request);
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.response);
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.spec);
     }
     data() {
         return this.options.data;
     }
     getResponse() {
         return this.options.response;
+    }
+    validator() {
+        const spec = this.getSpec();
+        return (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogDataValidator", {
+            response: this,
+            validate: {
+                entity_type_key: spec.getEntityTypeKey(),
+            },
+        });
+    }
+    getSpec() {
+        const meta = (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogMetadata");
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(meta);
+        if (this.options.spec.endpoint && this.options.spec.method) {
+            const spec = meta.getApiSpec(this.options.spec.endpoint, this.options.spec.method);
+            if (spec) {
+                return spec;
+            }
+        }
+        throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__.BacklogError("Api Spec Metadata Not Found");
     }
 }
 
@@ -1222,6 +1613,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
+
 /***/ }),
 
 /***/ "./src/contracts/index.ts":
@@ -1251,6 +1644,34 @@ __webpack_require__.r(__webpack_exports__);
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   metadata: () => (/* reexport module object */ _metadata__WEBPACK_IMPORTED_MODULE_0__)
+/* harmony export */ });
+/* harmony import */ var _metadata__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./metadata */ "./src/contracts/utils/metadata/index.ts");
+
+
+
+
+/***/ }),
+
+/***/ "./src/contracts/utils/metadata/index.ts":
+/*!***********************************************!*\
+  !*** ./src/contracts/utils/metadata/index.ts ***!
+  \***********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1306,6 +1727,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   getProjectGroupList: () => (/* binding */ getProjectGroupList),
 /* harmony export */   updateGroup: () => (/* binding */ updateGroup)
 /* harmony export */ });
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
+
 /**
  * Get List of Groups グループ一覧の取得
  *
@@ -1314,7 +1737,7 @@ __webpack_require__.r(__webpack_exports__);
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get List of Teams.
  */
 function getListOfGroups(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("not supported.");
 }
 /**
  * Add Group グループの追加
@@ -1324,7 +1747,7 @@ function getListOfGroups(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Add Team.
  */
 function addGroup(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("not supported.");
 }
 /**
  * Get Group グループ情報の取得
@@ -1334,7 +1757,7 @@ function addGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Team.
  */
 function getGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Update Group グループ情報の更新
@@ -1344,7 +1767,7 @@ function getGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Update Team.
  */
 function updateGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Delete Group グループの削除
@@ -1354,7 +1777,7 @@ function updateGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Delete Team.
  */
 function deleteGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Get Project Group List プロジェクトグループ一覧の取得
@@ -1364,7 +1787,7 @@ function deleteGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Project Team List.
  */
 function getProjectGroupList(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Add Project Group プロジェクトグループの追加
@@ -1374,7 +1797,7 @@ function getProjectGroupList(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Add Project Team.
  */
 function addProjectGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Delete Project Group プロジェクトグループの削除
@@ -1384,7 +1807,7 @@ function addProjectGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Delete Project Team.
  */
 function deleteProjectGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Get Group Icon グループアイコンの取得
@@ -1394,7 +1817,7 @@ function deleteProjectGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Team Icon.
  */
 function getGroupIcon(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 
 
@@ -1675,7 +2098,7 @@ function deleteIssueAttachment(config, params, context) {
     });
 }
 /**
- * Get Issue Participant List 課題共有ファイル一覧の取得
+ * Get Issue Participant List 課題の参加者一覧の取得
  *
  * Returns list of participants of an issue.
  */
@@ -1689,7 +2112,7 @@ function getIssueParticipantList(config, params, context) {
     });
 }
 /**
- * Get List of Linked Shared Files 課題の参加者一覧の取得
+ * Get List of Linked Shared Files 課題共有ファイル一覧の取得
  *
  * Returns the list of linked Shared Files to issues.
  */
@@ -1755,6 +2178,7 @@ function getLicence(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "space/licence",
+        params: undefined,
         context,
     });
 }
@@ -1814,6 +2238,7 @@ function resetUnreadNotificationCount(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiPost)({
         config,
         path: "notifications/markAsRead",
+        params: undefined,
         context,
     });
 }
@@ -1887,8 +2312,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   updateStatus: () => (/* binding */ updateStatus),
 /* harmony export */   updateVersionMilestone: () => (/* binding */ updateVersionMilestone)
 /* harmony export */ });
-/* harmony import */ var _api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../api/BacklogApiEndpoint */ "./src/api/BacklogApiEndpoint.ts");
-/* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+/* harmony import */ var _api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../api/BacklogApiEndpoint */ "./src/api/BacklogApiEndpoint.ts");
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
+/* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+
 
 
 /**
@@ -1899,7 +2326,7 @@ __webpack_require__.r(__webpack_exports__);
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Status List of Project.
  */
 function getStatusList(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("not supported.");
 }
 /**
  * Get Status List of Project プロジェクトの状態一覧の取得
@@ -1907,8 +2334,8 @@ function getStatusList(config, params, context) {
  * Returns list of status in the project.
  */
 function getStatusListOfProject(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/statuses",
         params,
@@ -1921,9 +2348,10 @@ function getStatusListOfProject(config, params, context) {
  * Returns list of priorities.
  */
 function getPriorityList(config, context) {
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "priorities",
+        params: undefined,
         context,
     });
 }
@@ -1933,9 +2361,10 @@ function getPriorityList(config, context) {
  * Returns list of resolutions.
  */
 function getResolutionList(config, context) {
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "resolutions",
+        params: undefined,
         context,
     });
 }
@@ -1945,7 +2374,7 @@ function getResolutionList(config, context) {
  * Returns list of projects.
  */
 function getProjectList(config, params, context) {
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects",
         params,
@@ -1958,8 +2387,8 @@ function getProjectList(config, params, context) {
  * Adds new project.
  */
 function addProject(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPost)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPost)({
         config,
         path: "projects",
         params,
@@ -1972,8 +2401,8 @@ function addProject(config, params, context) {
  * Returns information about project.
  */
 function getProject(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey",
         params,
@@ -1986,8 +2415,8 @@ function getProject(config, params, context) {
  * Updates information about project.
  */
 function updateProject(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPatch)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPatch)({
         config,
         path: "projects/:projectIdOrKey",
         params,
@@ -2000,8 +2429,8 @@ function updateProject(config, params, context) {
  * Deletes project.
  */
 function deleteProject(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiDelete)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey",
         params,
@@ -2014,8 +2443,8 @@ function deleteProject(config, params, context) {
  * Downloads project icon.
  */
 function getProjectIcon(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGetFile)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGetFile)({
         config,
         path: "projects/:projectIdOrKey/image",
         params,
@@ -2028,8 +2457,8 @@ function getProjectIcon(config, params, context) {
  * Returns recent update in the project.
  */
 function getProjectRecentUpdates(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/activities",
         params,
@@ -2042,8 +2471,8 @@ function getProjectRecentUpdates(config, params, context) {
  * Adds user to list of project members.
  */
 function addProjectUser(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPost)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPost)({
         config,
         path: "projects/:projectIdOrKey/users",
         params,
@@ -2056,8 +2485,8 @@ function addProjectUser(config, params, context) {
  * Returns list of project members.
  */
 function getProjectUserList(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/users",
         params,
@@ -2070,8 +2499,8 @@ function getProjectUserList(config, params, context) {
  * Removes user from list project members.
  */
 function deleteProjectUser(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiDelete)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey/users",
         params,
@@ -2084,8 +2513,8 @@ function deleteProjectUser(config, params, context) {
  * Adds “Project Administrator” role to user
  */
 function addProjectAdministrator(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPost)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPost)({
         config,
         path: "projects/:projectIdOrKey/administrators",
         params,
@@ -2098,8 +2527,8 @@ function addProjectAdministrator(config, params, context) {
  * Returns list of users who has Project Administrator role
  */
 function getListOfProjectAdministrators(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/administrators",
         params,
@@ -2112,8 +2541,8 @@ function getListOfProjectAdministrators(config, params, context) {
  * Removes Project Administrator role from user
  */
 function deleteProjectAdministrator(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiDelete)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey/administrators",
         params,
@@ -2126,9 +2555,9 @@ function deleteProjectAdministrator(config, params, context) {
  * Adds new Status to the project. You can create up to 8 custom statuses within a Project aside from the 4 default.
  */
 function addStatus(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
     // TODO: unconfirmed
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPost)({
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPost)({
         config,
         path: "projects/:projectIdOrKey/statuses",
         params,
@@ -2141,9 +2570,9 @@ function addStatus(config, params, context) {
  * Updates information about Status.
  */
 function updateStatus(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
     // TODO: unconfirmed
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPatch)({
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPatch)({
         config,
         path: "projects/:projectIdOrKey/statuses/:id",
         params,
@@ -2156,9 +2585,9 @@ function updateStatus(config, params, context) {
  * Deletes Status.
  */
 function deleteStatus(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
     // TODO: unconfirmed
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiDelete)({
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey/statuses/:id",
         params,
@@ -2171,9 +2600,9 @@ function deleteStatus(config, params, context) {
  * Updates order about Status.
  */
 function updateOrderOfStatus(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
     // TODO: unconfirmed
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPatch)({
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPatch)({
         config,
         path: "projects/:projectIdOrKey/statuses/updateDisplayOrder",
         params,
@@ -2186,8 +2615,8 @@ function updateOrderOfStatus(config, params, context) {
  * Returns list of Issue Types in the project.
  */
 function getIssueTypeList(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/issueTypes",
         params,
@@ -2200,8 +2629,8 @@ function getIssueTypeList(config, params, context) {
  * Adds new Issue Type to the project.
  */
 function addIssueType(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPost)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPost)({
         config,
         path: "projects/:projectIdOrKey/issueTypes",
         params,
@@ -2214,8 +2643,8 @@ function addIssueType(config, params, context) {
  * Updates information about Issue Type.
  */
 function updateIssueType(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPatch)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPatch)({
         config,
         path: "projects/:projectIdOrKey/issueTypes/:id",
         params,
@@ -2228,8 +2657,8 @@ function updateIssueType(config, params, context) {
  * Updates information about Issue Type.
  */
 function deleteIssueType(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiDelete)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey/issueTypes/:id",
         params,
@@ -2242,8 +2671,8 @@ function deleteIssueType(config, params, context) {
  * Returns list of Categories in the project.
  */
 function getCategoryList(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/categories",
         params,
@@ -2256,8 +2685,8 @@ function getCategoryList(config, params, context) {
  * Adds new Category to the project.
  */
 function addCategory(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPost)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPost)({
         config,
         path: "projects/:projectIdOrKey/categories",
         params,
@@ -2270,8 +2699,8 @@ function addCategory(config, params, context) {
  * Updates information about Category.
  */
 function updateCategory(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPatch)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPatch)({
         config,
         path: "projects/:projectIdOrKey/categories/:id",
         params,
@@ -2284,8 +2713,8 @@ function updateCategory(config, params, context) {
  * Deletes Category.
  */
 function deleteCategory(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiDelete)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey/categories/:id",
         params,
@@ -2298,8 +2727,8 @@ function deleteCategory(config, params, context) {
  * Returns list of Versions/Milestones in the project.
  */
 function getVersionMilestoneList(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/versions",
         params,
@@ -2312,8 +2741,8 @@ function getVersionMilestoneList(config, params, context) {
  * Adds new Version/Milestone to the project.
  */
 function addVersionMilestone(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPost)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPost)({
         config,
         path: "projects/:projectIdOrKey/versions",
         params,
@@ -2326,8 +2755,8 @@ function addVersionMilestone(config, params, context) {
  * Updates information about Version/Milestone.
  */
 function updateVersionMilestone(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiPatch)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiPatch)({
         config,
         path: "projects/:projectIdOrKey/versions/:id",
         params,
@@ -2340,8 +2769,8 @@ function updateVersionMilestone(config, params, context) {
  * Deletes Version.
  */
 function deleteVersion(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiDelete)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey/versions/:id",
         params,
@@ -2355,7 +2784,7 @@ function deleteVersion(config, params, context) {
  *
  */
 function getCustomFieldList(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Add Custom Field カスタム属性の追加
@@ -2363,7 +2792,7 @@ function getCustomFieldList(config, params, context) {
  * Adds new Custom Field to the project.
  */
 function addCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Update Custom Field カスタム属性の更新
@@ -2371,7 +2800,7 @@ function addCustomField(config, params, context) {
  * Updates Custom Field.
  */
 function updateCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Delete Custom Field カスタム属性の削除
@@ -2379,7 +2808,7 @@ function updateCustomField(config, params, context) {
  * Deletes Custom Field.
  */
 function deleteCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Add List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の追加
@@ -2389,7 +2818,7 @@ function deleteCustomField(config, params, context) {
  * Calling API fails if specified custom field’s type is not a list.
  */
 function addListItemForListTypeCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Update List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の更新
@@ -2397,7 +2826,7 @@ function addListItemForListTypeCustomField(config, params, context) {
  * Updates list item for list type custom field. Calling API fails if specified custom field’s type is not a list.
  */
 function updateListItemForListTypeCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Delete List Item for List Type Custom Field 選択リストカスタム属性のリスト項目の削除
@@ -2405,7 +2834,7 @@ function updateListItemForListTypeCustomField(config, params, context) {
  * Deletes list item for list type custom field. Calling API fails if specified custom field’s type is not a list.
  */
 function deleteListItemForListTypeCustomField(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError("Method not implemented.");
 }
 /**
  * Get List of Shared Files 共有ファイル一覧の取得
@@ -2413,8 +2842,8 @@ function deleteListItemForListTypeCustomField(config, params, context) {
  * Gets list of Shared Files.
  */
 function getListOfSharedFiles(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/files/metadata/:path",
         params,
@@ -2427,8 +2856,8 @@ function getListOfSharedFiles(config, params, context) {
  * Downloads the file.
  */
 function getFile(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGetFile)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGetFile)({
         config,
         path: "projects/:projectIdOrKey/files/:sharedFileId",
         params,
@@ -2441,8 +2870,8 @@ function getFile(config, params, context) {
  * Returns information about project disk usage.
  */
 function getProjectDiskUsage(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(params);
-    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_1__.requestApiGet)({
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_2__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/diskUsage",
         params,
@@ -2474,6 +2903,7 @@ function getRateLimit(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "rateLimit",
+        params: undefined,
         context,
     });
 }
@@ -2739,6 +3169,7 @@ function getSpace(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "space",
+        params: undefined,
         context,
     });
 }
@@ -2764,6 +3195,7 @@ function getSpaceLogo(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGetFile)({
         config,
         path: "space/image",
+        params: undefined,
         context,
     });
 }
@@ -2776,6 +3208,7 @@ function getSpaceNotification(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "space/notification",
+        params: undefined,
         context,
     });
 }
@@ -2802,6 +3235,7 @@ function getSpaceDiskUsage(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "space/diskUsage",
+        params: undefined,
         context,
     });
 }
@@ -2815,14 +3249,8 @@ function getSpaceDiskUsage(config, context) {
 function postAttachmentFile(config, params, context) {
     (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
     const data = new FormData();
-    let contents;
-    if (params.contents instanceof Blob) {
-        contents = params.contents;
-    }
-    else {
-        contents = new Blob([params.contents], { type: "text/plain" });
-    }
-    data.append("file", contents, params.filename);
+    const { contents, filename } = (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.createUploadParam)({ params });
+    data.append("file", contents, filename);
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiPostData)({
         config,
         path: "space/attachment",
@@ -2885,7 +3313,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   updateTeam: () => (/* binding */ updateTeam)
 /* harmony export */ });
 /* harmony import */ var _api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../api/BacklogApiEndpoint */ "./src/api/BacklogApiEndpoint.ts");
-/* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
+/* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+
 
 
 /**
@@ -2908,7 +3338,7 @@ function getListOfTeams(config, params, context) {
  *
  */
 function addTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__.BacklogError("not supported.");
 }
 /**
  * Get Team チーム情報の取得
@@ -2916,7 +3346,7 @@ function addTeam(config, params, context) {
  * Returns information about team.
  */
 function getTeam(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_2__.assert)(params);
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "teams/:teamId",
@@ -2931,7 +3361,7 @@ function getTeam(config, params, context) {
  *
  */
 function updateTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__.BacklogError("not supported.");
 }
 /**
  * Delete Team チームの削除
@@ -2940,7 +3370,7 @@ function updateTeam(config, params, context) {
  *
  */
 function deleteTeam(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_1__.BacklogError("not supported.");
 }
 /**
  * Get Team Icon チームアイコンの取得
@@ -2948,7 +3378,7 @@ function deleteTeam(config, params, context) {
  * Downloads team icon.
  */
 function getTeamIcon(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_2__.assert)(params);
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGetFile)({
         config,
         path: "teams/:teamId/icon",
@@ -2962,7 +3392,7 @@ function getTeamIcon(config, params, context) {
  * Returns list of project teams.
  */
 function getProjectTeamList(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_2__.assert)(params);
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "projects/:projectIdOrKey/teams",
@@ -2976,7 +3406,7 @@ function getProjectTeamList(config, params, context) {
  * Add team to project.
  */
 function addProjectTeam(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_2__.assert)(params);
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiPost)({
         config,
         path: "projects/:projectIdOrKey/teams",
@@ -2990,7 +3420,7 @@ function addProjectTeam(config, params, context) {
  * Removes a team from the project.
  */
 function deleteProjectTeam(config, params, context) {
-    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__.assert)(params);
+    (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_2__.assert)(params);
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiDelete)({
         config,
         path: "projects/:projectIdOrKey/teams",
@@ -3027,7 +3457,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   updateUser: () => (/* binding */ updateUser)
 /* harmony export */ });
 /* harmony import */ var _api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../api/BacklogApiEndpoint */ "./src/api/BacklogApiEndpoint.ts");
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../errors/BacklogError */ "./src/errors/BacklogError.ts");
 /* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
+
 
 
 /**
@@ -3039,6 +3471,7 @@ function getUserList(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "users",
+        params: undefined,
         context,
     });
 }
@@ -3063,7 +3496,7 @@ function getUser(config, params, context) {
  *
  */
 function addUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_2__.BacklogError("not supported.");
 }
 /**
  * Update User ユーザーの更新
@@ -3072,7 +3505,7 @@ function addUser(config, params, context) {
  *
  */
 function updateUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_2__.BacklogError("not supported.");
 }
 /**
  * Delete User ユーザーの削除
@@ -3081,7 +3514,7 @@ function updateUser(config, params, context) {
  *
  */
 function deleteUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_2__.BacklogError("not supported.");
 }
 /**
  * Get Own User 認証ユーザー情報の取得
@@ -3092,6 +3525,7 @@ function getOwnUser(config, context) {
     return (0,_api_BacklogApiEndpoint__WEBPACK_IMPORTED_MODULE_0__.requestApiGet)({
         config,
         path: "users/myself",
+        params: undefined,
         context: context,
     });
 }
@@ -3391,7 +3825,7 @@ function addWebhook(config, params, context) {
     });
 }
 /**
- * Get Webhook Webhook一覧の取得
+ * Get Webhook Webhookの取得
  *
  * Returns information about webhook.
  */
@@ -4396,7 +4830,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BacklogApiAbortError: () => (/* binding */ BacklogApiAbortError)
 /* harmony export */ });
-class BacklogApiAbortError extends Error {
+/* harmony import */ var _BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogError */ "./src/errors/BacklogError.ts");
+
+class BacklogApiAbortError extends _BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError {
     constructor(options) {
         super("BacklogApiAbortError");
         this.url = options.url;
@@ -4493,7 +4929,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BacklogApiBaseError: () => (/* binding */ BacklogApiBaseError)
 /* harmony export */ });
-class BacklogApiBaseError extends Error {
+/* harmony import */ var _BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogError */ "./src/errors/BacklogError.ts");
+
+class BacklogApiBaseError extends _BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError {
     constructor(options) {
         super(options.message);
         this.options = options;
@@ -4622,7 +5060,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BacklogAssertionError: () => (/* binding */ BacklogAssertionError)
 /* harmony export */ });
-class BacklogAssertionError extends Error {
+/* harmony import */ var _BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogError */ "./src/errors/BacklogError.ts");
+
+class BacklogAssertionError extends _BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError {
+}
+
+
+/***/ }),
+
+/***/ "./src/errors/BacklogError.ts":
+/*!************************************!*\
+  !*** ./src/errors/BacklogError.ts ***!
+  \************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BacklogError: () => (/* binding */ BacklogError)
+/* harmony export */ });
+class BacklogError extends Error {
 }
 
 
@@ -4832,6 +5288,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+
 /***/ }),
 
 /***/ "./src/utils/BacklogHttpFetcher.ts":
@@ -4883,24 +5340,30 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   initBacklogService: () => (/* binding */ initBacklogService)
 /* harmony export */ });
-/* harmony import */ var _api_BacklogAuthRequestResolver__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../api/BacklogAuthRequestResolver */ "./src/api/BacklogAuthRequestResolver.ts");
-/* harmony import */ var _api_BacklogHttpResponse__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../api/BacklogHttpResponse */ "./src/api/BacklogHttpResponse.ts");
-/* harmony import */ var _api_BacklogRequest__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../api/BacklogRequest */ "./src/api/BacklogRequest.ts");
-/* harmony import */ var _BacklogHttpFetcher__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogHttpFetcher */ "./src/utils/BacklogHttpFetcher.ts");
-/* harmony import */ var _BacklogUtil__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./BacklogUtil */ "./src/utils/BacklogUtil.ts");
+/* harmony import */ var _api_BacklogAuthRequestResolver__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../api/BacklogAuthRequestResolver */ "./src/api/BacklogAuthRequestResolver.ts");
+/* harmony import */ var _api_BacklogDataValidator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../api/BacklogDataValidator */ "./src/api/BacklogDataValidator.ts");
+/* harmony import */ var _api_BacklogHttpResponse__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../api/BacklogHttpResponse */ "./src/api/BacklogHttpResponse.ts");
+/* harmony import */ var _api_BacklogRequest__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../api/BacklogRequest */ "./src/api/BacklogRequest.ts");
+/* harmony import */ var _BacklogHttpFetcher__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BacklogHttpFetcher */ "./src/utils/BacklogHttpFetcher.ts");
+/* harmony import */ var _BacklogUtil__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./BacklogUtil */ "./src/utils/BacklogUtil.ts");
+/* harmony import */ var _metadata_BacklogMetadata__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./metadata/BacklogMetadata */ "./src/utils/metadata/BacklogMetadata.ts");
+
+
 
 
 
 
 
 function initBacklogService(container) {
-    bind(container, "BacklogHttpFetcher", _BacklogHttpFetcher__WEBPACK_IMPORTED_MODULE_0__.BacklogHttpFetcher);
-    bind(container, "BacklogHttpResponse", _api_BacklogHttpResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogHttpResponse);
-    bind(container, "BacklogRequestResolver", _api_BacklogAuthRequestResolver__WEBPACK_IMPORTED_MODULE_2__.BacklogAuthRequestResolver);
-    bind(container, "BacklogRequest", _api_BacklogRequest__WEBPACK_IMPORTED_MODULE_3__.BacklogRequest, {
+    bind(container, "BacklogDataValidator", _api_BacklogDataValidator__WEBPACK_IMPORTED_MODULE_0__.BacklogDataValidator);
+    bind(container, "BacklogHttpFetcher", _BacklogHttpFetcher__WEBPACK_IMPORTED_MODULE_1__.BacklogHttpFetcher);
+    bind(container, "BacklogHttpResponse", _api_BacklogHttpResponse__WEBPACK_IMPORTED_MODULE_2__.BacklogHttpResponse);
+    bind(container, "BacklogMetadata", _metadata_BacklogMetadata__WEBPACK_IMPORTED_MODULE_3__.BacklogMetadata);
+    bind(container, "BacklogRequest", _api_BacklogRequest__WEBPACK_IMPORTED_MODULE_4__.BacklogRequest, {
         // request_resolver: () => container.resolve("BacklogRequestResolver"),
-        fetcher: () => (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_4__.resolveBacklogContainer)("BacklogHttpFetcher"),
+        fetcher: () => (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_5__.resolveBacklogContainer)("BacklogHttpFetcher"),
     });
+    bind(container, "BacklogRequestResolver", _api_BacklogAuthRequestResolver__WEBPACK_IMPORTED_MODULE_6__.BacklogAuthRequestResolver);
 }
 function bind(container, className, classRef, dependencies) {
     container.bind(className, classRef, dependencies);
@@ -4922,12 +5385,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   cloneHeader: () => (/* binding */ cloneHeader),
 /* harmony export */   createURLSearchParams: () => (/* binding */ createURLSearchParams),
 /* harmony export */   joinUrlPath: () => (/* binding */ joinUrlPath),
+/* harmony export */   loadBacklogMetadata: () => (/* binding */ loadBacklogMetadata),
 /* harmony export */   parseHttpContentType: () => (/* binding */ parseHttpContentType),
 /* harmony export */   parseHttpWWWAuthenticate: () => (/* binding */ parseHttpWWWAuthenticate),
 /* harmony export */   resolveBacklogContainer: () => (/* binding */ resolveBacklogContainer)
 /* harmony export */ });
 /* harmony import */ var _errors_BacklogAssertionError__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../errors/BacklogAssertionError */ "./src/errors/BacklogAssertionError.ts");
 /* harmony import */ var _di_BacklogInstantiation__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./di/BacklogInstantiation */ "./src/utils/di/BacklogInstantiation.ts");
+/* harmony import */ var _metadata_loader_MetaLoader__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./metadata/loader/MetaLoader */ "./src/utils/metadata/loader/MetaLoader.ts");
+
 
 
 /**
@@ -5032,6 +5498,9 @@ function assert(condition) {
         throw new _errors_BacklogAssertionError__WEBPACK_IMPORTED_MODULE_1__.BacklogAssertionError();
     }
 }
+function loadBacklogMetadata() {
+    (0,_metadata_loader_MetaLoader__WEBPACK_IMPORTED_MODULE_2__.loadMetadata)();
+}
 // export function isBrowser(){
 // 	return ![typeof window, typeof document].includes('undefined');
 // }
@@ -5069,6 +5538,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   createContainer: () => (/* binding */ createContainer)
 /* harmony export */ });
+/* harmony import */ var _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../errors/BacklogError */ "./src/errors/BacklogError.ts");
+
 function createContainer() {
     return new BacklogContainer();
 }
@@ -5083,7 +5554,7 @@ class BacklogContainer {
     resolve(className, overrides) {
         const classInfo = this.classMap.get(className);
         if (!classInfo) {
-            throw new Error(`Class ${className} not found`);
+            throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError(`Class ${className} not found`);
         }
         const opt = overrides !== null && overrides !== void 0 ? overrides : {};
         const { classRef, dependencies } = classInfo;
@@ -5145,10 +5616,473 @@ function bind(className, classRef, dependencies) {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   bindBacklogContainer: () => (/* reexport safe */ _BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.bindBacklogContainer),
+/* harmony export */   loadBacklogMetadata: () => (/* reexport safe */ _BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.loadBacklogMetadata),
 /* harmony export */   resolveBacklogContainer: () => (/* reexport safe */ _BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)
 /* harmony export */ });
 /* harmony import */ var _BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogUtil */ "./src/utils/BacklogUtil.ts");
 
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/BacklogApiSpec.ts":
+/*!**********************************************!*\
+  !*** ./src/utils/metadata/BacklogApiSpec.ts ***!
+  \**********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BacklogApiSpec: () => (/* binding */ BacklogApiSpec)
+/* harmony export */ });
+/* harmony import */ var _BacklogMetaUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogMetaUtil */ "./src/utils/metadata/BacklogMetaUtil.ts");
+
+class BacklogApiSpec {
+    constructor(info) {
+        this.info = info;
+        // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+        const path = this.info.entity_path;
+        this.entity_key = (0,_BacklogMetaUtil__WEBPACK_IMPORTED_MODULE_0__.getMetaTypeKey)(path);
+    }
+    getEntityTypeKey() {
+        return this.entity_key;
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/BacklogEntityMetadata.ts":
+/*!*****************************************************!*\
+  !*** ./src/utils/metadata/BacklogEntityMetadata.ts ***!
+  \*****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BacklogEntityMetadata: () => (/* binding */ BacklogEntityMetadata)
+/* harmony export */ });
+class BacklogEntityMetadata {
+    constructor(key, type_name, type_info_list) {
+        this.key = key;
+        this.type_name = type_name;
+        this.type_info_list = type_info_list;
+    }
+    isArrayType() {
+        return this.key.isArrayType();
+    }
+    isUnionType() {
+        return 2 <= this.type_info_list.length;
+    }
+    getPath() {
+        return this.key.getMetaDataPath();
+    }
+    getTypeName() {
+        return this.type_name;
+    }
+    validate(value, options) {
+        if (this.isArrayType()) {
+            if ((options === null || options === void 0 ? void 0 : options.strict) && !Array.isArray(value)) {
+                return false;
+            }
+            if (Array.isArray(value)) {
+                for (const d of value) {
+                    if (!this.matchType(d, options)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+        }
+        return this.matchType(value, options);
+    }
+    matchType(value, options) {
+        for (const type_info of this.type_info_list) {
+            if (type_info.matchType(value, options)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    getTypeInfo(value, options) {
+        return this.type_info_list.filter((v) => v.matchType(value, options));
+    }
+    getAllTypeInfo() {
+        return [...this.type_info_list];
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/BacklogMetaUtil.ts":
+/*!***********************************************!*\
+  !*** ./src/utils/metadata/BacklogMetaUtil.ts ***!
+  \***********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   getMetaTypeKey: () => (/* binding */ getMetaTypeKey)
+/* harmony export */ });
+/* harmony import */ var _MetaTypeKey__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./MetaTypeKey */ "./src/utils/metadata/MetaTypeKey.ts");
+
+const getMetaTypeKey = (path) => {
+    return new _MetaTypeKey__WEBPACK_IMPORTED_MODULE_0__.MetaTypeKey(path);
+};
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/BacklogMetadata.ts":
+/*!***********************************************!*\
+  !*** ./src/utils/metadata/BacklogMetadata.ts ***!
+  \***********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   BacklogMetadata: () => (/* binding */ BacklogMetadata)
+/* harmony export */ });
+/* harmony import */ var _metadata_ApiSpec__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../_metadata/ApiSpec */ "./src/_metadata/ApiSpec.ts");
+/* harmony import */ var _metadata_PropertyInfoMap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../_metadata/PropertyInfoMap */ "./src/_metadata/PropertyInfoMap.ts");
+/* harmony import */ var _BacklogApiSpec__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./BacklogApiSpec */ "./src/utils/metadata/BacklogApiSpec.ts");
+/* harmony import */ var _BacklogEntityMetadata__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BacklogEntityMetadata */ "./src/utils/metadata/BacklogEntityMetadata.ts");
+/* harmony import */ var _MetaTypeKey__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./MetaTypeKey */ "./src/utils/metadata/MetaTypeKey.ts");
+
+
+
+
+
+class BacklogMetadata {
+    getEntityMetadata(key) {
+        const meta = (0,_metadata_PropertyInfoMap__WEBPACK_IMPORTED_MODULE_0__.getEntityPropertyMetadata)();
+        const prop = meta.getEntityProperty(key.getMetaDataPath());
+        if (!prop) {
+            return this.createEmptyEntityMetadata(key);
+        }
+        const type_info_list = meta.createMetadataTypeInfo(prop.type_info_list);
+        return new _BacklogEntityMetadata__WEBPACK_IMPORTED_MODULE_1__.BacklogEntityMetadata(key, prop.type_name, type_info_list);
+    }
+    createEmptyEntityMetadata(key) {
+        return new _BacklogEntityMetadata__WEBPACK_IMPORTED_MODULE_1__.BacklogEntityMetadata(key !== null && key !== void 0 ? key : new _MetaTypeKey__WEBPACK_IMPORTED_MODULE_2__.MetaTypeKey(""), "", []);
+    }
+    getApiSpec(endpoint, method) {
+        const meta = (0,_metadata_ApiSpec__WEBPACK_IMPORTED_MODULE_3__.getApiSpecMetadata)();
+        const spec = meta.getApiSpec(endpoint, method);
+        if (!spec) {
+            return undefined;
+        }
+        const api_spec_info = meta.createMetadataApiSpecInfo(spec);
+        return new _BacklogApiSpec__WEBPACK_IMPORTED_MODULE_4__.BacklogApiSpec(api_spec_info);
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/MetaTypeKey.ts":
+/*!*******************************************!*\
+  !*** ./src/utils/metadata/MetaTypeKey.ts ***!
+  \*******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MetaTypeKey: () => (/* binding */ MetaTypeKey)
+/* harmony export */ });
+class MetaTypeKey {
+    constructor(path) {
+        this.path = path;
+        this._dummy = null;
+    }
+    isArrayType() {
+        return this.path.endsWith("[]");
+    }
+    getMetaDataPath() {
+        return this.path.replace(/\[\]$/, "");
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/MetadataApiSpecInfo.ts":
+/*!***************************************************!*\
+  !*** ./src/utils/metadata/MetadataApiSpecInfo.ts ***!
+  \***************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MetadataApiSpecInfo: () => (/* binding */ MetadataApiSpecInfo)
+/* harmony export */ });
+class MetadataApiSpecInfo {
+    constructor(options) {
+        this.options = options;
+    }
+    get doc_url() {
+        return this.options.doc_url;
+    }
+    get name() {
+        return this.options.name;
+    }
+    get title() {
+        return this.options.title;
+    }
+    get role() {
+        return [...this.options.role];
+    }
+    get method() {
+        return this.options.method;
+    }
+    get endpoint() {
+        return this.options.endpoint;
+    }
+    get deprecated() {
+        return this.options.deprecated;
+    }
+    get entity_path() {
+        return this.options.entity_path;
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/MetadataPropertyInfo.ts":
+/*!****************************************************!*\
+  !*** ./src/utils/metadata/MetadataPropertyInfo.ts ***!
+  \****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MetadataPropertyInfo: () => (/* binding */ MetadataPropertyInfo)
+/* harmony export */ });
+class MetadataPropertyInfo {
+    constructor(name, types, optional) {
+        this.name = name;
+        this.types = types;
+        this.optional = optional;
+    }
+    getName() {
+        return this.name;
+    }
+    isOptional() {
+        return this.optional;
+    }
+    matchProperty(value) {
+        for (const type of this.types) {
+            if (type.matchType(value)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    toString() {
+        return `${String(this.name)}${this.isOptional() ? "?" : ""}: ${this.types.join("|")}`;
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/MetadataPropertyInfoTypeType.ts":
+/*!************************************************************!*\
+  !*** ./src/utils/metadata/MetadataPropertyInfoTypeType.ts ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MetadataPropertyInfoTypeType: () => (/* binding */ MetadataPropertyInfoTypeType)
+/* harmony export */ });
+class MetadataPropertyInfoTypeType {
+    constructor(type) {
+        this.type = type;
+    }
+    matchType(value) {
+        switch (this.type) {
+            case "unknown":
+                // any
+                return true;
+            case "null":
+                return value === null;
+            case "undefined":
+                return value === undefined;
+            case "boolean":
+                return typeof value === "boolean";
+            case "number":
+                return typeof value === "number";
+            case "string":
+                return typeof value === "string";
+            case "array":
+                return Array.isArray(value);
+            case "object":
+                return typeof value === "object";
+        }
+    }
+    toString() {
+        return this.type;
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/MetadataTypeInfo.ts":
+/*!************************************************!*\
+  !*** ./src/utils/metadata/MetadataTypeInfo.ts ***!
+  \************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   MetadataTypeInfo: () => (/* binding */ MetadataTypeInfo)
+/* harmony export */ });
+//
+class MetadataTypeInfo {
+    constructor(properties) {
+        this.properties = properties;
+        this.props = new Map(this.properties.map((v) => [String(v.getName()), v]));
+    }
+    matchType(value, options) {
+        const match = this.matchTypeDetail(value);
+        if (options === null || options === void 0 ? void 0 : options.strict) {
+            return match.matchStrict;
+        }
+        return match.match;
+    }
+    matchTypeDetail(value) {
+        // const defkeys = this.properties.map((v) => `${String(v.getName())}`);
+        if (value == null || typeof value !== "object") {
+            return {
+                match: false,
+                matchStrict: false,
+                extraKeys: [],
+                missingKeys: Array.from(this.props.keys()),
+                differenceKeys: [],
+            };
+        }
+        const extra_keys = new Set();
+        const missing_keys = new Set();
+        const difference_keys = [];
+        const all_keys = new Set([
+            ...this.props.keys(),
+            ...Object.keys(value),
+        ]);
+        for (const datakey of all_keys) {
+            const prop = this.props.get(datakey);
+            if (!prop) {
+                extra_keys.add(datakey);
+                continue;
+            }
+            if (!(datakey in value)) {
+                if (!prop.isOptional()) {
+                    missing_keys.add(datakey);
+                }
+                continue;
+            }
+            const val = value[datakey];
+            if (prop.matchProperty(val)) {
+                continue;
+            }
+            difference_keys.push({
+                key: datakey,
+                expected: `${prop}`,
+                actual: val,
+            });
+        }
+        return {
+            match: missing_keys.size === 0 && difference_keys.length === 0,
+            matchStrict: missing_keys.size === 0 &&
+                extra_keys.size === 0 &&
+                difference_keys.length === 0,
+            extraKeys: Array.from(extra_keys),
+            missingKeys: Array.from(missing_keys),
+            differenceKeys: difference_keys,
+        };
+    }
+    getPropertyInfoByName(prop_name) {
+        for (const element of this.properties) {
+            if (`${String(element.getName())}` === `${String(prop_name)}`) {
+                return element;
+            }
+        }
+        return undefined;
+    }
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/loader/LoadApiSpecList.ts":
+/*!******************************************************!*\
+  !*** ./src/utils/metadata/loader/LoadApiSpecList.ts ***!
+  \******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadApiSpecList: () => (/* binding */ loadApiSpecList)
+/* harmony export */ });
+/* harmony import */ var _metadata_ApiSpecList__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../_metadata/ApiSpecList */ "./src/_metadata/ApiSpecList.ts");
+
+let init = false;
+function loadApiSpecList() {
+    if (init) {
+        return;
+    }
+    init = true;
+    (0,_metadata_ApiSpecList__WEBPACK_IMPORTED_MODULE_0__.loadMetaData)();
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/loader/LoadEntityPropertyMap.ts":
+/*!************************************************************!*\
+  !*** ./src/utils/metadata/loader/LoadEntityPropertyMap.ts ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadEntityPropertyMap: () => (/* binding */ loadEntityPropertyMap)
+/* harmony export */ });
+/* harmony import */ var _metadata_EntityPropertyMap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../_metadata/EntityPropertyMap */ "./src/_metadata/EntityPropertyMap.ts");
+
+let init = false;
+function loadEntityPropertyMap() {
+    if (init) {
+        return;
+    }
+    init = true;
+    (0,_metadata_EntityPropertyMap__WEBPACK_IMPORTED_MODULE_0__.loadMetaData)();
+}
+
+
+/***/ }),
+
+/***/ "./src/utils/metadata/loader/MetaLoader.ts":
+/*!*************************************************!*\
+  !*** ./src/utils/metadata/loader/MetaLoader.ts ***!
+  \*************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   loadMetadata: () => (/* binding */ loadMetadata)
+/* harmony export */ });
+/* harmony import */ var _LoadApiSpecList__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./LoadApiSpecList */ "./src/utils/metadata/loader/LoadApiSpecList.ts");
+/* harmony import */ var _LoadEntityPropertyMap__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LoadEntityPropertyMap */ "./src/utils/metadata/loader/LoadEntityPropertyMap.ts");
+
+
+function loadMetadata() {
+    (0,_LoadEntityPropertyMap__WEBPACK_IMPORTED_MODULE_0__.loadEntityPropertyMap)();
+    (0,_LoadApiSpecList__WEBPACK_IMPORTED_MODULE_1__.loadApiSpecList)();
+}
 
 
 /***/ })

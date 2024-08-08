@@ -1,4 +1,5 @@
 import { requestApiGet, requestApiGetFile, requestApiPost, } from "../api/BacklogApiEndpoint";
+import { BacklogError } from "../errors/BacklogError";
 import { assert } from "../utils/BacklogUtil";
 /**
  * Get User List ユーザー一覧の取得
@@ -9,6 +10,7 @@ export function getUserList(config, context) {
     return requestApiGet({
         config,
         path: "users",
+        params: undefined,
         context,
     });
 }
@@ -33,7 +35,7 @@ export function getUser(config, params, context) {
  *
  */
 export function addUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Update User ユーザーの更新
@@ -42,7 +44,7 @@ export function addUser(config, params, context) {
  *
  */
 export function updateUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Delete User ユーザーの削除
@@ -51,7 +53,7 @@ export function updateUser(config, params, context) {
  *
  */
 export function deleteUser(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Get Own User 認証ユーザー情報の取得
@@ -62,6 +64,7 @@ export function getOwnUser(config, context) {
     return requestApiGet({
         config,
         path: "users/myself",
+        params: undefined,
         context: context,
     });
 }

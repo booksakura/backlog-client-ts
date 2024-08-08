@@ -1,4 +1,5 @@
-export class BacklogApiBaseError extends Error {
+import { BacklogError } from "./BacklogError";
+export class BacklogApiBaseError extends BacklogError {
     constructor(options) {
         super(options.message);
         this.options = options;

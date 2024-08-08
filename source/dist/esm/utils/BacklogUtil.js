@@ -1,5 +1,6 @@
 import { BacklogAssertionError } from "../errors/BacklogAssertionError";
 import { bind, resolve } from "./di/BacklogInstantiation";
+import { loadMetadata } from "./metadata/loader/MetaLoader";
 /**
  * join url path
  * @param pathnames url path
@@ -101,6 +102,9 @@ export function assert(condition) {
     if (!condition) {
         throw new BacklogAssertionError();
     }
+}
+export function loadBacklogMetadata() {
+    loadMetadata();
 }
 // export function isBrowser(){
 // 	return ![typeof window, typeof document].includes('undefined');

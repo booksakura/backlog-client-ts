@@ -1,3 +1,4 @@
+import { BacklogError } from "../errors/BacklogError";
 /**
  * Get List of Groups グループ一覧の取得
  *
@@ -6,7 +7,7 @@
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get List of Teams.
  */
 export function getListOfGroups(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Add Group グループの追加
@@ -16,7 +17,7 @@ export function getListOfGroups(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Add Team.
  */
 export function addGroup(config, params, context) {
-    throw new Error("not supported.");
+    throw new BacklogError("not supported.");
 }
 /**
  * Get Group グループ情報の取得
@@ -26,7 +27,7 @@ export function addGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Team.
  */
 export function getGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Update Group グループ情報の更新
@@ -36,7 +37,7 @@ export function getGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Update Team.
  */
 export function updateGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Delete Group グループの削除
@@ -46,7 +47,7 @@ export function updateGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Delete Team.
  */
 export function deleteGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Get Project Group List プロジェクトグループ一覧の取得
@@ -56,7 +57,7 @@ export function deleteGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Project Team List.
  */
 export function getProjectGroupList(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Add Project Group プロジェクトグループの追加
@@ -66,7 +67,7 @@ export function getProjectGroupList(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Add Project Team.
  */
 export function addProjectGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Delete Project Group プロジェクトグループの削除
@@ -76,7 +77,7 @@ export function addProjectGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Delete Project Team.
  */
 export function deleteProjectGroup(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 /**
  * Get Group Icon グループアイコンの取得
@@ -86,6 +87,6 @@ export function deleteProjectGroup(config, params, context) {
  * @deprecated This API has been deprecated and is no longer recommended for use. Please replace it with Get Team Icon.
  */
 export function getGroupIcon(config, params, context) {
-    throw new Error("Method not implemented.");
+    throw new BacklogError("Method not implemented.");
 }
 //# sourceMappingURL=BacklogGroupApi.js.map

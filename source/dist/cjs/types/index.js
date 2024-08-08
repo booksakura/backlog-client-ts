@@ -27,6 +27,7 @@ __exportStar(require("./IssueTypeColor"), exports);
 __exportStar(require("./Language"), exports);
 __exportStar(require("./ProjectStatusColor"), exports);
 __exportStar(require("./PullRequestStatusType"), exports);
+__exportStar(require("./RequestMethod"), exports);
 __exportStar(require("./RoleType"), exports);
 __exportStar(require("./TextFormattingRule"), exports);
 __exportStar(require("./TimeString"), exports);
