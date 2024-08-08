@@ -1,5 +1,5 @@
 // automatically generated
-import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
+import type { MetaTypeKey } from "../contracts/utils/metadata/MetaTypeKey";
 import type { Project as entities_Project } from "../entities/Project";
 import type { ActivityProject as entities_ActivityProject } from "../entities/ActivityProject";
 import type { NulabAccount as entities_NulabAccount } from "../entities/NulabAccount";

@@ -1,21 +1,50 @@
+import type { MetaRoleType } from "../../contracts/utils/metadata/MetaRoleType";
+import type { MetadataApiSpecInfo as MetadataApiSpecInfoContract } from "../../contracts/utils/metadata/MetadataApiSpecInfo";
 import type { RequestMethod } from "../../types/RequestMethod";
 
-export class MetadataApiSpecInfo {
+export class MetadataApiSpecInfo implements MetadataApiSpecInfoContract {
 	constructor(
-		public readonly doc_url: string,
-		public readonly name: string,
-		public readonly title: string,
-		public readonly role: (
-			| "All"
-			| "Administrator"
-			| "Project Administrator"
-			| "Normal User"
-			| "Reporter"
-			| "Guest Reporter"
-		)[],
-		public readonly method: RequestMethod,
-		public readonly endpoint: string,
-		public readonly deprecated: boolean,
-		public readonly entity_path: string,
+		private options: {
+			doc_url: string;
+			name: string;
+			title: string;
+			role: MetaRoleType[];
+			method: RequestMethod;
+			endpoint: string;
+			deprecated: boolean;
+			entity_path: string;
+		},
 	) {}
+
+	get doc_url(): string {
+		return this.options.doc_url;
+	}
+
+	get name(): string {
+		return this.options.name;
+	}
+
+	get title(): string {
+		return this.options.title;
+	}
+
+	get role(): MetaRoleType[] {
+		return [...this.options.role];
+	}
+
+	get method(): RequestMethod {
+		return this.options.method;
+	}
+
+	get endpoint(): string {
+		return this.options.endpoint;
+	}
+
+	get deprecated(): boolean {
+		return this.options.deprecated;
+	}
+
+	get entity_path(): string {
+		return this.options.entity_path;
+	}
 }

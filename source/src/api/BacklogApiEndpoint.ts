@@ -6,14 +6,12 @@ import type { BacklogResponseFile } from "../contracts/api/BacklogResponseFile";
 import type { BacklogResponseNoContent } from "../contracts/api/BacklogResponseNoContent";
 import type { PostAttachmentFileParams } from "../endpoints/params/PostAttachmentFileParams";
 import { BacklogError } from "../errors/BacklogError";
-import type { RequestMethod } from "../types/RequestMethod";
 import {
 	assert,
 	createURLSearchParams,
 	joinUrlPath,
 	resolveBacklogContainer,
 } from "../utils/BacklogUtil";
-import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
 
 function v2path(path: string): string {
 	return joinUrlPath("/api/v2/", path);

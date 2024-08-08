@@ -1,4 +1,3 @@
-export * as metadata from "./metadata";
 export {
 	bindBacklogContainer,
 	loadBacklogMetadata,

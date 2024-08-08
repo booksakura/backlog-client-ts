@@ -1,4 +1,4 @@
-import type { BacklogApiSpec } from "../../utils/metadata/BacklogApiSpec";
+import type { BacklogApiSpec } from "../utils/metadata/BacklogApiSpec";
 import type { BacklogDataValidator } from "./BacklogDataValidator";
 import type { BacklogHttpResponse } from "./BacklogHttpResponse";
 

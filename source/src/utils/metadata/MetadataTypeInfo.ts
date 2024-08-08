@@ -1,21 +1,10 @@
-import type { MetadataPropertyInfo } from "./MetadataPropertyInfo";
-
-export interface MatchDetail {
-	match: boolean;
-	matchStrict: boolean;
-	extraKeys: string[];
-	missingKeys: string[];
-	differenceKeys: MatchDetailDifferenceKey[];
-}
-
-export interface MatchDetailDifferenceKey {
-	key: string;
-	actual: unknown;
-	expected: string;
-}
+import type { MatchDetail } from "../../contracts/utils/metadata/MatchDetail";
+import type { MatchDetailDifferenceKey } from "../../contracts/utils/metadata/MatchDetailDifferenceKey";
+import type { MetadataPropertyInfo } from "../../contracts/utils/metadata/MetadataPropertyInfo";
+import type { MetadataTypeInfo as MetadataTypeInfoContract } from "../../contracts/utils/metadata/MetadataTypeInfo";
 
 //
-export class MetadataTypeInfo<T> {
+export class MetadataTypeInfo<T> implements MetadataTypeInfoContract<T> {
 	private readonly props: Map<string, MetadataPropertyInfo<T>>;
 	constructor(private readonly properties: MetadataPropertyInfo<T>[]) {
 		this.props = new Map<string, MetadataPropertyInfo<T>>(
@@ -26,7 +15,7 @@ export class MetadataTypeInfo<T> {
 	matchType(
 		value: unknown,
 		options?: { strict: boolean },
-	): value is MetadataTypeInfo<T> {
+	): value is MetadataTypeInfoContract<T> {
 		const match = this.matchTypeDetail(value);
 		if (options?.strict) {
 			return match.matchStrict;

@@ -105,7 +105,7 @@ export function loadMetaData() {
 		}
 
 		const file_content = `// automatically generated
-import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
+import type { MetaTypeKey } from "../contracts/utils/metadata/MetaTypeKey";
 ${import_statements.join("\n")}
 
 export type EntityPath2TypeSignature = {

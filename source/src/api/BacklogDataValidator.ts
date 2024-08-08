@@ -4,11 +4,10 @@ import type {
 } from "../contracts/api/BacklogDataValidationResult";
 import type { BacklogDataValidator as BacklogDataValidatorContract } from "../contracts/api/BacklogDataValidator";
 import type { BacklogResponse } from "../contracts/api/BacklogResponse";
-import { assert } from "../utils/BacklogUtil";
-import type { BacklogEntityMetadata } from "../utils/metadata/BacklogEntityMetadata";
-import { BacklogMetadata } from "../utils/metadata/BacklogMetadata";
-import type { MetaTypeKey } from "../utils/metadata/MetaTypeKey";
-import type { MatchDetail } from "../utils/metadata/MetadataTypeInfo";
+import type { BacklogEntityMetadata } from "../contracts/utils/metadata/BacklogEntityMetadata";
+import type { MatchDetail } from "../contracts/utils/metadata/MatchDetail";
+import type { MetaTypeKey } from "../contracts/utils/metadata/MetaTypeKey";
+import { assert, resolveBacklogContainer } from "../utils/BacklogUtil";
 
 export class BacklogDataValidator<T extends object>
 	implements BacklogDataValidatorContract<T>
@@ -28,7 +27,8 @@ export class BacklogDataValidator<T extends object>
 	}
 
 	getEntityMetadata(): BacklogEntityMetadata<T> {
-		const meta = new BacklogMetadata<T>();
+		const meta = resolveBacklogContainer<T>("BacklogMetadata");
+		assert(meta);
 		const metadata = meta.getEntityMetadata(
 			this.options.validate.entity_type_key,
 		);

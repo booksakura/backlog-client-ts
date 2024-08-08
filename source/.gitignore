@@ -1,9 +1,6 @@
 # node modules
 node_modules
 # build path
-dist
 docs
-LICENSE
-README.md
 # environmental variables
 .env

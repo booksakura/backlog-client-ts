@@ -2,11 +2,10 @@ import type { BacklogDataValidator as BacklogDataValidatorContract } from "../co
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
 import type { BacklogRequestOption } from "../contracts/api/BacklogRequestOption";
 import type { BacklogResponse as BacklogResponseContract } from "../contracts/api/BacklogResponse";
+import type { BacklogApiSpec } from "../contracts/utils/metadata/BacklogApiSpec";
 import { BacklogError } from "../errors/BacklogError";
 import type { RequestMethod } from "../types/RequestMethod";
-import { resolveBacklogContainer } from "../utils/BacklogUtil";
-import type { BacklogApiSpec } from "../utils/metadata/BacklogApiSpec";
-import { BacklogMetadata } from "../utils/metadata/BacklogMetadata";
+import { assert, resolveBacklogContainer } from "../utils/BacklogUtil";
 
 export class BacklogResponse<T extends object>
 	implements BacklogResponseContract<T>
@@ -24,7 +23,12 @@ export class BacklogResponse<T extends object>
 				method: RequestMethod;
 			};
 		},
-	) {}
+	) {
+		assert(options);
+		assert(options.request);
+		assert(options.response);
+		assert(options.spec);
+	}
 
 	data(): T {
 		return this.options.data;
@@ -45,7 +49,8 @@ export class BacklogResponse<T extends object>
 	}
 
 	getSpec(): BacklogApiSpec<T> {
-		const meta = new BacklogMetadata<T>();
+		const meta = resolveBacklogContainer<T>("BacklogMetadata");
+		assert(meta);
 		if (this.options.spec.endpoint && this.options.spec.method) {
 			const spec = meta.getApiSpec(
 				this.options.spec.endpoint,

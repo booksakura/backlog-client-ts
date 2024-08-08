@@ -1,4 +1,4 @@
-import type { BacklogEntityMetadata } from "../../utils/metadata/BacklogEntityMetadata";
+import type { BacklogEntityMetadata } from "../utils/metadata/BacklogEntityMetadata";
 import type { BacklogDataValidationResult } from "./BacklogDataValidationResult";
 
 export interface BacklogDataValidator<T extends object> {

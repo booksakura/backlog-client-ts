@@ -1,6 +1,7 @@
-import { MetadataPropertyInfo } from "../utils/metadata/MetadataPropertyInfo";
+import type { MetadataTypeInfo } from "../contracts/utils/metadata/MetadataTypeInfo";
+import { MetadataPropertyInfo as MetadataPropertyInfoImpl } from "../utils/metadata/MetadataPropertyInfo";
 import { MetadataPropertyInfoTypeType } from "../utils/metadata/MetadataPropertyInfoTypeType";
-import { MetadataTypeInfo } from "../utils/metadata/MetadataTypeInfo";
+import { MetadataTypeInfo as MetadataTypeInfoImpl } from "../utils/metadata/MetadataTypeInfo";
 import type { EntityMetadataJson, MetadataJsonTypeInfo } from "./MetadataJson";
 
 let entity_property = new Map<string, EntityMetadataJson>();
@@ -23,10 +24,10 @@ export function createMetadataTypeInfo<T>(
 ): MetadataTypeInfo<T>[] {
 	return type_info_list.map(
 		(v) =>
-			new MetadataTypeInfo(
+			new MetadataTypeInfoImpl(
 				v.properties.map(
 					(p) =>
-						new MetadataPropertyInfo(
+						new MetadataPropertyInfoImpl(
 							p.name as keyof T,
 							p.types.map((t) => new MetadataPropertyInfoTypeType(t)),
 							p.optional,

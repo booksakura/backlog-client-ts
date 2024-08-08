@@ -1,5 +1,6 @@
+import type { MetadataApiSpecInfo } from "../contracts/utils/metadata/MetadataApiSpecInfo";
 import type { RequestMethod } from "../types/RequestMethod";
-import { MetadataApiSpecInfo } from "../utils/metadata/MetadataApiSpecInfo";
+import { MetadataApiSpecInfo as MetadataApiSpecInfoImpl } from "../utils/metadata/MetadataApiSpecInfo";
 import type { ApiSpecMetadataJson } from "./MetadataJson";
 
 const api_spec_list: ApiSpecMetadataJson[] = [];
@@ -23,14 +24,5 @@ export function getApiSpec(
 export function createMetadataApiSpecInfo(
 	api_spec: ApiSpecMetadataJson,
 ): MetadataApiSpecInfo {
-	return new MetadataApiSpecInfo(
-		api_spec.doc_url,
-		api_spec.name,
-		api_spec.title,
-		api_spec.role,
-		api_spec.method,
-		api_spec.endpoint,
-		api_spec.deprecated,
-		api_spec.entity_path,
-	);
+	return new MetadataApiSpecInfoImpl(api_spec);
 }
