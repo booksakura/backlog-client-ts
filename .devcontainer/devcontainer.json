@@ -23,7 +23,8 @@
 				"eamodio.gitlens",
 				"oderwat.indent-rainbow",
 				"humao.rest-client",
-				"ms-vscode.live-server"
+				"ms-vscode.live-server",
+				"mechatroner.rainbow-csv"
 			]
 		}
 	}
