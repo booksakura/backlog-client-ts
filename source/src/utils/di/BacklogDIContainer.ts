@@ -1,3 +1,5 @@
+import { BacklogError } from "../../errors/BacklogError";
+
 export type BacklogDependenciesType = {
 	[key: string]: () => unknown;
 };
@@ -41,7 +43,7 @@ class BacklogContainer implements BacklogDIContainer {
 	public resolve<T>(className: string, overrides?: unknown): T {
 		const classInfo = this.classMap.get(className);
 		if (!classInfo) {
-			throw new Error(`Class ${className} not found`);
+			throw new BacklogError(`Class ${className} not found`);
 		}
 
 		const opt = overrides ?? {};

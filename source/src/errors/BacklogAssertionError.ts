@@ -1,1 +1,3 @@
-export class BacklogAssertionError extends Error {}
+import { BacklogError } from "./BacklogError";
+
+export class BacklogAssertionError extends BacklogError {}
