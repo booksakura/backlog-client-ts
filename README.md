@@ -263,7 +263,7 @@ To use metadata, you need to call `loadBacklogMetadata()` beforehand.
 Note that if you use `BacklogApiClient`, `loadBacklogMetadata()` is implicitly called.
 
 ```js
-const { loadBacklogMetadata, getSpace } = require("@booksakura/backlog-client-ts");
+const { getSpace, utils: { loadBacklogMetadata } } = require("@booksakura/backlog-client-ts");
 
 // Call once at the beginning
 loadBacklogMetadata();
