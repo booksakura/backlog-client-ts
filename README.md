@@ -40,6 +40,10 @@ npm install --save @booksakura/backlog-client-ts
 #### CDN
 
 ```html
+<!-- esm.sh -->
+<script type="module">
+import { BacklogConfig, BacklogApiClient } from "https://esm.sh/@booksakura/backlog-client-ts";
+</script>
 <!-- UNPKG -->
 <script src="https://unpkg.com/@booksakura/backlog-client-ts/dist/umd/backlog-client-ts.min.js"></script>
 <!-- jsDelivr -->
@@ -136,6 +140,31 @@ fetchSpace();
 ```
 
 ### Browser
+
+#### esm.sh
+
+```html
+<script type="module">
+import { BacklogConfig, BacklogApiClient } from "https://esm.sh/@booksakura/backlog-client-ts";
+
+window.addEventListener("load", async () => {
+  const config = new BacklogConfig({
+    host: "****.backlog.com",
+    apiKey: "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+  });
+
+  const client = new BacklogApiClient({
+    config: config
+  });
+
+  const space = await client.getSpace();
+  console.log(space.data());
+});
+
+</script>
+```
+
+#### UMD
 
 After loading the UMD build in your HTML, use it as follows:
 

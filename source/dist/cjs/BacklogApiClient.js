@@ -21,6 +21,8 @@ const BacklogWikiApi_1 = require("./endpoints/BacklogWikiApi");
 const BacklogUtil_1 = require("./utils/BacklogUtil");
 class BacklogApiClient {
     constructor(options) {
+        (0, BacklogUtil_1.assert)(options);
+        (0, BacklogUtil_1.assert)(options.config);
         this.config = options.config;
         (0, BacklogUtil_1.loadBacklogMetadata)();
     }

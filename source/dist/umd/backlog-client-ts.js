@@ -58,6 +58,8 @@ __webpack_require__.r(__webpack_exports__);
 
 class BacklogApiClient {
     constructor(options) {
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
+        (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.config);
         this.config = options.config;
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.loadBacklogMetadata)();
     }

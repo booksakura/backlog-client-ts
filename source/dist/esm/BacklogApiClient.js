@@ -15,9 +15,11 @@ import { getUserIcon } from "./endpoints/BacklogUserApi";
 import { addWatching, countWatching, deleteWatching, getWatching, getWatchingList, markWatchingAsRead, updateWatching, } from "./endpoints/BacklogWatchingApi";
 import { addWebhook, deleteWebhook, getListOfWebhooks, getWebhook, updateWebhook, } from "./endpoints/BacklogWebhookApi";
 import { addWikiPage, attachFileToWiki, countWikiPage, deleteWikiPage, getListOfSharedFilesOnWiki, getListOfWikiAttachments, getWikiPage, getWikiPageAttachment, getWikiPageHistory, getWikiPageList, getWikiPageStar, getWikiPageTagList, linkSharedFilesToWiki, removeLinkToSharedFileFromWiki, removeWikiAttachment, updateWikiPage, } from "./endpoints/BacklogWikiApi";
-import { loadBacklogMetadata } from "./utils/BacklogUtil";
+import { assert, loadBacklogMetadata } from "./utils/BacklogUtil";
 export class BacklogApiClient {
     constructor(options) {
+        assert(options);
+        assert(options.config);
         this.config = options.config;
         loadBacklogMetadata();
     }
