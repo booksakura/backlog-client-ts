@@ -22,7 +22,7 @@ main() {
     mkdir -p /workspace
   fi
 
-  chown node:node /home/node/.vscode-server
+  chown -R node:node /home/node/.vscode-server
 
   loop
   exit 0

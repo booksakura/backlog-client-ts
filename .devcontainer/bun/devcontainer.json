@@ -3,7 +3,15 @@
 {
 	"name": "Backlog Client TS Bun",
 	"dockerComposeFile": [
-		"../../container/docker/compose.yaml"
+		"../../container/docker/compose.yaml",
+		"../compose.yaml"
+	],
+	"mounts": [
+		{
+			"type": "volume",
+			"source": "dev-bun-ext",
+			"target": "/root/.vscode-server/extensions"
+		}
 	],
 	"service": "bun",
 	"workspaceFolder": "/workspace",

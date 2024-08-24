@@ -10,7 +10,6 @@ services:
       - ../../:/workspace/
       - node-modules:/workspace/source/node_modules
       - node-modules2:/workspace/sample/node_modules
-      - vscode:/home/node/.vscode-server
 
   sample:
     build:
@@ -22,7 +21,6 @@ services:
       - ../../:/workspace/
       - node-modules:/workspace/source/node_modules
       - node-modules2:/workspace/sample/node_modules
-      - vscode2:/home/node/.vscode-server
 
   node:
     build:
@@ -31,7 +29,6 @@ services:
     networks:
       - default
     volumes:
-      - node-vscode:/home/node/.vscode-server
       - node-workspace:/workspace
 
   deno:
@@ -41,7 +38,6 @@ services:
     networks:
       - default
     volumes:
-      - deno-vscode:/home/deno/.vscode-server
       - deno-workspace:/workspace
 
   bun:
@@ -51,19 +47,13 @@ services:
     networks:
       - default
     volumes:
-      - bun-vscode:/home/bun/.vscode-server
       - bun-workspace:/workspace
 
 volumes:
   node-modules:
   node-modules2:
-  vscode:
-  vscode2:
-  node-vscode:
   node-workspace:
-  deno-vscode:
   deno-workspace:
-  bun-vscode:
   bun-workspace:
 
 networks:

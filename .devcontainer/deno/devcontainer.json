@@ -3,7 +3,15 @@
 {
 	"name": "Backlog Client TS Deno",
 	"dockerComposeFile": [
-		"../../container/docker/compose.yaml"
+		"../../container/docker/compose.yaml",
+		"../compose.yaml"
+	],
+	"mounts": [
+		{
+			"type": "volume",
+			"source": "dev-deno-ext",
+			"target": "/root/.vscode-server/extensions"
+		}
 	],
 	"service": "deno",
 	"workspaceFolder": "/workspace",

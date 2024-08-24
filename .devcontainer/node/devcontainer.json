@@ -3,7 +3,15 @@
 {
 	"name": "Backlog Client TS Node",
 	"dockerComposeFile": [
-		"../../container/docker/compose.yaml"
+		"../../container/docker/compose.yaml",
+		"../compose.yaml"
+	],
+	"mounts": [
+		{
+			"type": "volume",
+			"source": "dev-node-ext",
+			"target": "/root/.vscode-server/extensions"
+		}
 	],
 	"service": "node",
 	"workspaceFolder": "/workspace",
