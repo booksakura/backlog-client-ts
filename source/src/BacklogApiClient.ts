@@ -355,7 +355,7 @@ import type { TailType } from "./utils/TailType";
 
 export class BacklogApiClient {
 	private readonly config: BacklogConfig;
-	constructor(options: { config?: BacklogConfig }) {
+	constructor(options: { config: BacklogConfig }) {
 		assert(options);
 		assert(options.config);
 		this.config = options.config;
