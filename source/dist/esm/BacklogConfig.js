@@ -1,4 +1,5 @@
 export class BacklogConfig {
+    options;
     constructor(options) {
         this.options = options;
     }

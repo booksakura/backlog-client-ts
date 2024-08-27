@@ -3,11 +3,12 @@ export function createContainer() {
     return new BacklogContainer();
 }
 class BacklogContainer {
+    classMap;
     constructor() {
         this.classMap = new Map();
     }
     bind(className, classRef, dependencies) {
-        const dep = dependencies !== null && dependencies !== void 0 ? dependencies : {};
+        const dep = dependencies ?? {};
         this.classMap.set(className, { classRef, dependencies: dep });
     }
     resolve(className, overrides) {
@@ -15,7 +16,7 @@ class BacklogContainer {
         if (!classInfo) {
             throw new BacklogError(`Class ${className} not found`);
         }
-        const opt = overrides !== null && overrides !== void 0 ? overrides : {};
+        const opt = overrides ?? {};
         const { classRef, dependencies } = classInfo;
         const resolved_dependencies = Object.keys(dependencies)
             .filter((k) => !Object.keys(opt).includes(k))

@@ -1,10 +1,8 @@
 import { BacklogError } from "../errors/BacklogError";
 import { MetadataApiSpecInfo as MetadataApiSpecInfoImpl } from "../utils/metadata/MetadataApiSpecInfo";
 const api_spec_list_metadata = new (class {
-    constructor() {
-        this.init = false;
-        this.api_spec_list = [];
-    }
+    init = false;
+    api_spec_list = [];
     addApiSpec(api_spec_list) {
         this.api_spec_list.push(...api_spec_list);
         this.init = true;

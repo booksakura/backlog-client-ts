@@ -1,4 +1,5 @@
 export class BacklogResponseNoContent {
+    options;
     constructor(options) {
         this.options = options;
     }

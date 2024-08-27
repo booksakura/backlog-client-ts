@@ -57,6 +57,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 class BacklogApiClient {
+    config;
     constructor(options) {
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options.config);
@@ -554,6 +555,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BacklogConfig: () => (/* binding */ BacklogConfig)
 /* harmony export */ });
 class BacklogConfig {
+    options;
     constructor(options) {
         this.options = options;
     }
@@ -593,10 +595,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const api_spec_list_metadata = new (class {
-    constructor() {
-        this.init = false;
-        this.api_spec_list = [];
-    }
+    init = false;
+    api_spec_list = [];
     addApiSpec(api_spec_list) {
         this.api_spec_list.push(...api_spec_list);
         this.init = true;
@@ -690,10 +690,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 const entity_property_metadata = new (class {
-    constructor() {
-        this.init = false;
-        this.entity_property = new Map();
-    }
+    init = false;
+    entity_property = new Map();
     addEntityProperty(entity_property) {
         this.entity_property = new Map([
             ...this.entity_property,
@@ -954,6 +952,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
 
 class BacklogAuthRequestResolver {
+    options;
     constructor(options) {
         this.options = options;
     }
@@ -999,17 +998,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BacklogDataValidator: () => (/* binding */ BacklogDataValidator)
 /* harmony export */ });
 /* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
-var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 
 class BacklogDataValidator {
+    options;
     constructor(options) {
         this.options = options;
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -1023,14 +1014,12 @@ class BacklogDataValidator {
         const metadata = meta.getEntityMetadata(this.options.validate.entity_type_key);
         return metadata;
     }
-    validate(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const errors = this._validate(options);
-            return {
-                isValid: errors.length === 0,
-                errors: errors,
-            };
-        });
+    async validate(options) {
+        const errors = this._validate(options);
+        return {
+            isValid: errors.length === 0,
+            errors: errors,
+        };
     }
     _validate(options) {
         const errors = [];
@@ -1058,7 +1047,7 @@ class BacklogDataValidator {
             const msgs = [];
             for (const type_info of type_info_list) {
                 const c = type_info.matchTypeDetail(d);
-                if (options === null || options === void 0 ? void 0 : options.strict) {
+                if (options?.strict) {
                     if (c.matchStrict) {
                         return [];
                     }
@@ -1087,7 +1076,10 @@ class BacklogDataValidator {
                         const d = data[index];
                         const msgs = checkMessage(d);
                         errors.push(...msgs.map((v) => {
-                            return Object.assign({ message: `${metadata.getTypeName()}[${index}]` }, v);
+                            return {
+                                ...{ message: `${metadata.getTypeName()}[${index}]` },
+                                ...v,
+                            };
                         }));
                     }
                 }
@@ -1099,7 +1091,10 @@ class BacklogDataValidator {
             }
             else {
                 errors.push(...checkMessage(data).map((v) => {
-                    return Object.assign({ message: `${metadata.getTypeName()}` }, v);
+                    return {
+                        ...{ message: `${metadata.getTypeName()}` },
+                        ...v,
+                    };
                 }));
             }
         }
@@ -1128,6 +1123,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../utils/BacklogUtil */ "./src/utils/BacklogUtil.ts");
 
 class BacklogHttpResponse {
+    options;
+    ok;
+    headers;
     constructor(options) {
         this.options = options;
         this.ok = options.response.ok;
@@ -1192,15 +1190,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BacklogResponse */ "./src/api/BacklogResponse.ts");
 /* harmony import */ var _BacklogResponseFile__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./BacklogResponseFile */ "./src/api/BacklogResponseFile.ts");
 /* harmony import */ var _BacklogResponseNoContent__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./BacklogResponseNoContent */ "./src/api/BacklogResponseNoContent.ts");
-var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 
 
 
@@ -1213,234 +1202,239 @@ var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _argume
 
 
 class BacklogRequest {
+    options;
+    request_resolver;
+    fetcher;
     constructor(options) {
-        var _a, _b;
         this.options = options;
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(this.options);
         this.request_resolver =
-            (_a = this.options.request_resolver) !== null && _a !== void 0 ? _a : (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogRequestResolver", {
-                config: this.options.config,
-            });
+            this.options.request_resolver ??
+                (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogRequestResolver", {
+                    config: this.options.config,
+                });
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(this.request_resolver);
         this.fetcher =
-            (_b = this.options.fetcher) !== null && _b !== void 0 ? _b : (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogHttpFetcher");
+            this.options.fetcher ?? (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogHttpFetcher");
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(this.fetcher);
     }
-    get(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options: opt, } = yield this.request({
-                method: "GET",
-                path: options.path,
-                query: options.query,
-                context: options.context,
-            });
-            const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("GET", options)), {
+    async get(options) {
+        const { response, url, options: opt, } = await this.request({
+            method: "GET",
+            path: options.path,
+            query: options.query,
+            context: options.context,
+        });
+        const t = await this.convertJson(response);
+        return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
+            ...this.createInternal("GET", options),
+            ...{
                 request: { url, options: opt },
                 response,
                 data: t,
-            }));
+            },
         });
     }
-    convertJson(res) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const content_type = res.getContentType();
-            if (content_type.mediaType !== "application/json") {
-                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
-            }
-            return (yield res.json());
-        });
+    async convertJson(res) {
+        const content_type = res.getContentType();
+        if (content_type.mediaType !== "application/json") {
+            throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+        }
+        return (await res.json());
     }
-    getFile(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options: opt, } = yield this.request({
-                method: "GET",
-                path: options.path,
-                context: options.context,
-            });
-            const f = new _BacklogResponseFile__WEBPACK_IMPORTED_MODULE_3__.BacklogResponseFile({
-                response: response,
-            });
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("GET", options)), {
+    async getFile(options) {
+        const { response, url, options: opt, } = await this.request({
+            method: "GET",
+            path: options.path,
+            context: options.context,
+        });
+        const f = new _BacklogResponseFile__WEBPACK_IMPORTED_MODULE_3__.BacklogResponseFile({
+            response: response,
+        });
+        return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
+            ...this.createInternal("GET", options),
+            ...{
                 request: { url, options: opt },
                 response,
                 data: f,
-            }));
+            },
         });
     }
-    post(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options: opt, } = yield this.request({
-                method: "POST",
-                path: options.path,
-                query: options.query,
-                body: options.body,
-                context: options.context,
-            });
-            const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("POST", options)), {
+    async post(options) {
+        const { response, url, options: opt, } = await this.request({
+            method: "POST",
+            path: options.path,
+            query: options.query,
+            body: options.body,
+            context: options.context,
+        });
+        const t = await this.convertJson(response);
+        return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
+            ...this.createInternal("POST", options),
+            ...{
                 request: { url, options: opt },
                 response,
                 data: t,
-            }));
+            },
         });
     }
-    postNoContent(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options: opt, } = yield this.request({
-                method: "POST",
-                path: options.path,
-                query: options.query,
-                body: options.body,
-                context: options.context,
-            });
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("POST", options)), {
+    async postNoContent(options) {
+        const { response, url, options: opt, } = await this.request({
+            method: "POST",
+            path: options.path,
+            query: options.query,
+            body: options.body,
+            context: options.context,
+        });
+        return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
+            ...this.createInternal("POST", options),
+            ...{
                 request: { url, options: opt },
                 response,
                 data: new _BacklogResponseNoContent__WEBPACK_IMPORTED_MODULE_4__.BacklogResponseNoContent({ response }),
-            }));
+            },
         });
     }
-    put(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options: opt, } = yield this.request({
-                method: "PUT",
-                path: options.path,
-                query: options.query,
-                body: options.body,
-                context: options.context,
-            });
-            const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("PUT", options)), {
+    async put(options) {
+        const { response, url, options: opt, } = await this.request({
+            method: "PUT",
+            path: options.path,
+            query: options.query,
+            body: options.body,
+            context: options.context,
+        });
+        const t = await this.convertJson(response);
+        return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
+            ...this.createInternal("PUT", options),
+            ...{
                 request: { url, options: opt },
                 response,
                 data: t,
-            }));
+            },
         });
     }
-    patch(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options: opt, } = yield this.request({
-                method: "PATCH",
-                path: options.path,
-                query: options.query,
-                body: options.body,
-                context: options.context,
-            });
-            const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("PATCH", options)), {
+    async patch(options) {
+        const { response, url, options: opt, } = await this.request({
+            method: "PATCH",
+            path: options.path,
+            query: options.query,
+            body: options.body,
+            context: options.context,
+        });
+        const t = await this.convertJson(response);
+        return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
+            ...this.createInternal("PATCH", options),
+            ...{
                 request: { url, options: opt },
                 response,
                 data: t,
-            }));
+            },
         });
     }
-    delete(options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const { response, url, options: opt, } = yield this.request({
-                method: "DELETE",
-                path: options.path,
-                query: options.query,
-                body: options.body,
-                context: options.context,
-            });
-            const t = yield this.convertJson(response);
-            return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse(Object.assign(Object.assign({}, this.createInternal("DELETE", options)), {
+    async delete(options) {
+        const { response, url, options: opt, } = await this.request({
+            method: "DELETE",
+            path: options.path,
+            query: options.query,
+            body: options.body,
+            context: options.context,
+        });
+        const t = await this.convertJson(response);
+        return new _BacklogResponse__WEBPACK_IMPORTED_MODULE_1__.BacklogResponse({
+            ...this.createInternal("DELETE", options),
+            ...{
                 request: { url, options: opt },
                 response,
                 data: t,
-            }));
+            },
         });
     }
-    request(args) {
-        return __awaiter(this, void 0, void 0, function* () {
-            var _a, _b, _c;
-            const context_request_option = (_b = (_a = args === null || args === void 0 ? void 0 : args.context) === null || _a === void 0 ? void 0 : _a.requestOptions) !== null && _b !== void 0 ? _b : {};
-            const base_options = Object.assign(Object.assign(Object.assign(Object.assign({}, ((_c = this.options.config.getDefaultRequestOptions()) !== null && _c !== void 0 ? _c : {})), context_request_option), {
+    async request(args) {
+        const context_request_option = args?.context?.requestOptions ?? {};
+        const base_options = {
+            ...(this.options.config.getDefaultRequestOptions() ?? {}),
+            ...context_request_option,
+            // force overwrites
+            ...{
                 method: args.method,
                 body: args.body,
-            }), {
+            },
+            // clone Headers object
+            ...{
                 headers: this.createHeader(context_request_option.headers),
-            });
-            const { url, options } = this.request_resolver.resolve({
-                path: args.path,
-                options: base_options,
-                query: args.query,
-                body: args.body,
-            });
-            try {
-                const response = yield this.requestFetch(url, options);
-                return { response, url, options };
-            }
-            catch (e) {
-                this.throwError(e, url, options);
-            }
+            },
+        };
+        const { url, options } = this.request_resolver.resolve({
+            path: args.path,
+            options: base_options,
+            query: args.query,
+            body: args.body,
         });
+        try {
+            const response = await this.requestFetch(url, options);
+            return { response, url, options };
+        }
+        catch (e) {
+            this.throwError(e, url, options);
+        }
     }
     createHeader(context_request_option_headers) {
-        var _a;
         if (context_request_option_headers) {
             return (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.cloneHeader)(context_request_option_headers);
         }
-        const default_request_options = (_a = this.options.config.getDefaultRequestOptions()) !== null && _a !== void 0 ? _a : {};
+        const default_request_options = this.options.config.getDefaultRequestOptions() ?? {};
         if (default_request_options.headers) {
             return (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.cloneHeader)(default_request_options.headers);
         }
         return new Headers();
     }
-    requestFetch(url, options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const fetch_response = this.fetch(url, options);
-            const response = yield fetch_response;
-            yield this.checkStatus(response);
-            return response;
-        });
+    async requestFetch(url, options) {
+        const fetch_response = this.fetch(url, options);
+        const response = await fetch_response;
+        await this.checkStatus(response);
+        return response;
     }
-    fetch(url, options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            const res = this.fetcher.fetch(url, options);
-            return res;
-        });
+    async fetch(url, options) {
+        const res = this.fetcher.fetch(url, options);
+        return res;
     }
-    checkStatus(res) {
-        return __awaiter(this, void 0, void 0, function* () {
-            if (res.ok) {
-                return;
-            }
-            const content_type = res.getContentType();
-            if (content_type.mediaType !== "application/json") {
-                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
-            }
-            const data = yield res.json();
-            if (!(typeof data === "object")) {
-                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
-            }
-            if (data == null) {
-                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
-            }
-            if (!("errors" in data)) {
-                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
-            }
-            if (!Array.isArray(data.errors)) {
-                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
-            }
-            if (data.errors.length < 1) {
-                throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
-            }
-            const error_list = data.errors;
-            if (res.getStatus() === 401) {
-                this.throwAuthenticationError(res, error_list);
-            }
-            if (res.getStatus() === 429) {
-                throw new _errors_BacklogApiTooManyRequestsError__WEBPACK_IMPORTED_MODULE_5__.BacklogApiTooManyRequestsError({
-                    response: res,
-                    error_details: error_list,
-                });
-            }
-            throw new _errors_BacklogApiError__WEBPACK_IMPORTED_MODULE_6__.BacklogApiError({
+    async checkStatus(res) {
+        if (res.ok) {
+            return;
+        }
+        const content_type = res.getContentType();
+        if (content_type.mediaType !== "application/json") {
+            throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+        }
+        const data = await res.json();
+        if (!(typeof data === "object")) {
+            throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+        }
+        if (data == null) {
+            throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+        }
+        if (!("errors" in data)) {
+            throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+        }
+        if (!Array.isArray(data.errors)) {
+            throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+        }
+        if (data.errors.length < 1) {
+            throw new _errors_BacklogApiUnexpectedError__WEBPACK_IMPORTED_MODULE_2__.BacklogApiUnexpectedError({ response: res });
+        }
+        const error_list = data.errors;
+        if (res.getStatus() === 401) {
+            this.throwAuthenticationError(res, error_list);
+        }
+        if (res.getStatus() === 429) {
+            throw new _errors_BacklogApiTooManyRequestsError__WEBPACK_IMPORTED_MODULE_5__.BacklogApiTooManyRequestsError({
                 response: res,
                 error_details: error_list,
             });
+        }
+        throw new _errors_BacklogApiError__WEBPACK_IMPORTED_MODULE_6__.BacklogApiError({
+            response: res,
+            error_details: error_list,
         });
     }
     throwError(error, url, options) {
@@ -1455,10 +1449,9 @@ class BacklogRequest {
         throw error;
     }
     throwAuthenticationError(res, error_list) {
-        var _a;
         const { scheme, params } = res.getWWWAuthenticate();
         if (scheme.toLocaleLowerCase() === "bearer" &&
-            ((_a = params.get("error")) === null || _a === void 0 ? void 0 : _a.toLocaleLowerCase()) === "invalid_token") {
+            params.get("error")?.toLocaleLowerCase() === "invalid_token") {
             const error_description = (params.get("error_description") || "").toLocaleLowerCase();
             if (error_description.includes("expired")) {
                 throw new _errors_BacklogApiAuthenticationTokenExpiredError__WEBPACK_IMPORTED_MODULE_8__.BacklogApiAuthenticationTokenExpiredError({
@@ -1506,6 +1499,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 class BacklogResponse {
+    options;
     constructor(options) {
         this.options = options;
         (0,_utils_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
@@ -1555,6 +1549,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BacklogResponseFile: () => (/* binding */ BacklogResponseFile)
 /* harmony export */ });
 class BacklogResponseFile {
+    options;
     constructor(options) {
         this.options = options;
     }
@@ -1586,6 +1581,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BacklogResponseNoContent: () => (/* binding */ BacklogResponseNoContent)
 /* harmony export */ });
 class BacklogResponseNoContent {
+    options;
     constructor(options) {
         this.options = options;
     }
@@ -4835,6 +4831,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogError */ "./src/errors/BacklogError.ts");
 
 class BacklogApiAbortError extends _BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError {
+    url;
+    options;
     constructor(options) {
         super("BacklogApiAbortError");
         this.url = options.url;
@@ -4859,11 +4857,10 @@ __webpack_require__.r(__webpack_exports__);
 
 class BacklogApiAuthenticationError extends _BacklogApiError__WEBPACK_IMPORTED_MODULE_0__.BacklogApiError {
     constructor(options) {
-        var _a;
         super({
             response: options.response,
             error_details: options.error_details,
-            message: (_a = options.message) !== null && _a !== void 0 ? _a : "BacklogApiAuthenticationError",
+            message: options.message ?? "BacklogApiAuthenticationError",
         });
     }
 }
@@ -4934,6 +4931,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _BacklogError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogError */ "./src/errors/BacklogError.ts");
 
 class BacklogApiBaseError extends _BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError {
+    options;
+    response;
     constructor(options) {
         super(options.message);
         this.options = options;
@@ -4957,11 +4956,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _BacklogApiBaseError__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogApiBaseError */ "./src/errors/BacklogApiBaseError.ts");
 
 class BacklogApiError extends _BacklogApiBaseError__WEBPACK_IMPORTED_MODULE_0__.BacklogApiBaseError {
+    error_details;
     constructor(options) {
-        var _a;
         super({
             response: options.response,
-            message: (_a = options.message) !== null && _a !== void 0 ? _a : "BacklogApiError",
+            message: options.message ?? "BacklogApiError",
         });
         this.error_details = options.error_details;
     }
@@ -4990,6 +4989,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BacklogApiErrorDetail: () => (/* binding */ BacklogApiErrorDetail)
 /* harmony export */ });
 class BacklogApiErrorDetail {
+    message;
+    code;
+    moreInfo;
     constructor(options) {
         this.message = options.message;
         this.code = options.code;
@@ -5304,28 +5306,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BacklogHttpFetcher: () => (/* binding */ BacklogHttpFetcher)
 /* harmony export */ });
 /* harmony import */ var _BacklogUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogUtil */ "./src/utils/BacklogUtil.ts");
-var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
 
 class BacklogHttpFetcher {
-    fetch(url, options) {
-        return __awaiter(this, void 0, void 0, function* () {
-            (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(url);
-            (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
-            const fetch_response = yield fetch(url, options);
-            const response = (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogHttpResponse", {
-                response: fetch_response,
-            });
-            (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(response);
-            return response;
+    async fetch(url, options) {
+        (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(url);
+        (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(options);
+        const fetch_response = await fetch(url, options);
+        const response = (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.resolveBacklogContainer)("BacklogHttpResponse", {
+            response: fetch_response,
         });
+        (0,_BacklogUtil__WEBPACK_IMPORTED_MODULE_0__.assert)(response);
+        return response;
     }
 }
 
@@ -5412,7 +5403,6 @@ function joinUrlPath(...pathnames) {
     return `/${path}`;
 }
 function parseHttpWWWAuthenticate(http_www_authenticate_header) {
-    var _a, _b;
     const pattern = /^\s*([^\s+]+)(\s+.+)?$/;
     const match = (http_www_authenticate_header || "").match(pattern);
     if (!match) {
@@ -5422,7 +5412,7 @@ function parseHttpWWWAuthenticate(http_www_authenticate_header) {
         };
     }
     const scheme = match[1];
-    const params_string = ((_a = match[2]) === null || _a === void 0 ? void 0 : _a.trim()) || "";
+    const params_string = match[2]?.trim() || "";
     const params_pattern = /([^\s+=,]+)(?:\=("[^"]*"|[^\s+=,]*))?/g;
     const params = new Map();
     let lastIndex = -1;
@@ -5432,7 +5422,7 @@ function parseHttpWWWAuthenticate(http_www_authenticate_header) {
             break;
         }
         lastIndex = params_pattern.lastIndex;
-        params.set(param_match[1], (_b = param_match[2]) !== null && _b !== void 0 ? _b : "");
+        params.set(param_match[1], param_match[2] ?? "");
     }
     return {
         scheme: scheme,
@@ -5466,7 +5456,7 @@ function parseHttpContentType(http_content_type_header) {
 }
 function createURLSearchParams(condition, exclude) {
     const param = new URLSearchParams();
-    const exclude_prop = exclude !== null && exclude !== void 0 ? exclude : [];
+    const exclude_prop = exclude ?? [];
     Object.keys(condition).forEach((key, _) => {
         if (!exclude_prop.includes(key)) {
             const value = condition[key];
@@ -5546,11 +5536,12 @@ function createContainer() {
     return new BacklogContainer();
 }
 class BacklogContainer {
+    classMap;
     constructor() {
         this.classMap = new Map();
     }
     bind(className, classRef, dependencies) {
-        const dep = dependencies !== null && dependencies !== void 0 ? dependencies : {};
+        const dep = dependencies ?? {};
         this.classMap.set(className, { classRef, dependencies: dep });
     }
     resolve(className, overrides) {
@@ -5558,7 +5549,7 @@ class BacklogContainer {
         if (!classInfo) {
             throw new _errors_BacklogError__WEBPACK_IMPORTED_MODULE_0__.BacklogError(`Class ${className} not found`);
         }
-        const opt = overrides !== null && overrides !== void 0 ? overrides : {};
+        const opt = overrides ?? {};
         const { classRef, dependencies } = classInfo;
         const resolved_dependencies = Object.keys(dependencies)
             .filter((k) => !Object.keys(opt).includes(k))
@@ -5640,6 +5631,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _BacklogMetaUtil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BacklogMetaUtil */ "./src/utils/metadata/BacklogMetaUtil.ts");
 
 class BacklogApiSpec {
+    info;
+    entity_key;
     constructor(info) {
         this.info = info;
         // biome-ignore lint/suspicious/noExplicitAny: <explanation>
@@ -5665,6 +5658,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BacklogEntityMetadata: () => (/* binding */ BacklogEntityMetadata)
 /* harmony export */ });
 class BacklogEntityMetadata {
+    key;
+    type_name;
+    type_info_list;
     constructor(key, type_name, type_info_list) {
         this.key = key;
         this.type_name = type_name;
@@ -5684,7 +5680,7 @@ class BacklogEntityMetadata {
     }
     validate(value, options) {
         if (this.isArrayType()) {
-            if ((options === null || options === void 0 ? void 0 : options.strict) && !Array.isArray(value)) {
+            if (options?.strict && !Array.isArray(value)) {
                 return false;
             }
             if (Array.isArray(value)) {
@@ -5767,7 +5763,7 @@ class BacklogMetadata {
         return new _BacklogEntityMetadata__WEBPACK_IMPORTED_MODULE_1__.BacklogEntityMetadata(key, prop.type_name, type_info_list);
     }
     createEmptyEntityMetadata(key) {
-        return new _BacklogEntityMetadata__WEBPACK_IMPORTED_MODULE_1__.BacklogEntityMetadata(key !== null && key !== void 0 ? key : new _MetaTypeKey__WEBPACK_IMPORTED_MODULE_2__.MetaTypeKey(""), "", []);
+        return new _BacklogEntityMetadata__WEBPACK_IMPORTED_MODULE_1__.BacklogEntityMetadata(key ?? new _MetaTypeKey__WEBPACK_IMPORTED_MODULE_2__.MetaTypeKey(""), "", []);
     }
     getApiSpec(endpoint, method) {
         const meta = (0,_metadata_ApiSpec__WEBPACK_IMPORTED_MODULE_3__.getApiSpecMetadata)();
@@ -5794,6 +5790,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   MetaTypeKey: () => (/* binding */ MetaTypeKey)
 /* harmony export */ });
 class MetaTypeKey {
+    path;
+    _dummy;
     constructor(path) {
         this.path = path;
         this._dummy = null;
@@ -5820,6 +5818,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   MetadataApiSpecInfo: () => (/* binding */ MetadataApiSpecInfo)
 /* harmony export */ });
 class MetadataApiSpecInfo {
+    options;
     constructor(options) {
         this.options = options;
     }
@@ -5863,6 +5862,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   MetadataPropertyInfo: () => (/* binding */ MetadataPropertyInfo)
 /* harmony export */ });
 class MetadataPropertyInfo {
+    name;
+    types;
+    optional;
     constructor(name, types, optional) {
         this.name = name;
         this.types = types;
@@ -5901,6 +5903,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   MetadataPropertyInfoTypeType: () => (/* binding */ MetadataPropertyInfoTypeType)
 /* harmony export */ });
 class MetadataPropertyInfoTypeType {
+    type;
     constructor(type) {
         this.type = type;
     }
@@ -5945,13 +5948,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 //
 class MetadataTypeInfo {
+    properties;
+    props;
     constructor(properties) {
         this.properties = properties;
         this.props = new Map(this.properties.map((v) => [String(v.getName()), v]));
     }
     matchType(value, options) {
         const match = this.matchTypeDetail(value);
-        if (options === null || options === void 0 ? void 0 : options.strict) {
+        if (options?.strict) {
             return match.matchStrict;
         }
         return match.match;

@@ -1,12 +1,14 @@
 //
 export class MetadataTypeInfo {
+    properties;
+    props;
     constructor(properties) {
         this.properties = properties;
         this.props = new Map(this.properties.map((v) => [String(v.getName()), v]));
     }
     matchType(value, options) {
         const match = this.matchTypeDetail(value);
-        if (options === null || options === void 0 ? void 0 : options.strict) {
+        if (options?.strict) {
             return match.matchStrict;
         }
         return match.match;

@@ -1,6 +1,7 @@
 import { BacklogError } from "../errors/BacklogError";
 import { assert, resolveBacklogContainer } from "../utils/BacklogUtil";
 export class BacklogResponse {
+    options;
     constructor(options) {
         this.options = options;
         assert(options);

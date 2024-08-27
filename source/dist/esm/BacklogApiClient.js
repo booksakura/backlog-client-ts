@@ -17,6 +17,7 @@ import { addWebhook, deleteWebhook, getListOfWebhooks, getWebhook, updateWebhook
 import { addWikiPage, attachFileToWiki, countWikiPage, deleteWikiPage, getListOfSharedFilesOnWiki, getListOfWikiAttachments, getWikiPage, getWikiPageAttachment, getWikiPageHistory, getWikiPageList, getWikiPageStar, getWikiPageTagList, linkSharedFilesToWiki, removeLinkToSharedFileFromWiki, removeWikiAttachment, updateWikiPage, } from "./endpoints/BacklogWikiApi";
 import { assert, loadBacklogMetadata } from "./utils/BacklogUtil";
 export class BacklogApiClient {
+    config;
     constructor(options) {
         assert(options);
         assert(options.config);

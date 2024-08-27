@@ -1,4 +1,5 @@
 export class MetadataApiSpecInfo {
+    options;
     constructor(options) {
         this.options = options;
     }

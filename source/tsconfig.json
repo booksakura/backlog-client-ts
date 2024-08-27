@@ -1,0 +1,4 @@
+{
+  // IED
+  "extends": "./tsconfig.base.json"
+}

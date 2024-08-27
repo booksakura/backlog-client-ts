@@ -3,6 +3,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.BacklogHttpResponse = void 0;
 const BacklogUtil_1 = require("../utils/BacklogUtil");
 class BacklogHttpResponse {
+    options;
+    ok;
+    headers;
     constructor(options) {
         this.options = options;
         this.ok = options.response.ok;

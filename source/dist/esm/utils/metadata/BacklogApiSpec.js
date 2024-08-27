@@ -1,5 +1,7 @@
 import { getMetaTypeKey } from "./BacklogMetaUtil";
 export class BacklogApiSpec {
+    info;
+    entity_key;
     constructor(info) {
         this.info = info;
         // biome-ignore lint/suspicious/noExplicitAny: <explanation>

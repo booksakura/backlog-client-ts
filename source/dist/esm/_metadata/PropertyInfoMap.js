@@ -3,10 +3,8 @@ import { MetadataPropertyInfo as MetadataPropertyInfoImpl } from "../utils/metad
 import { MetadataPropertyInfoTypeType } from "../utils/metadata/MetadataPropertyInfoTypeType";
 import { MetadataTypeInfo as MetadataTypeInfoImpl } from "../utils/metadata/MetadataTypeInfo";
 const entity_property_metadata = new (class {
-    constructor() {
-        this.init = false;
-        this.entity_property = new Map();
-    }
+    init = false;
+    entity_property = new Map();
     addEntityProperty(entity_property) {
         this.entity_property = new Map([
             ...this.entity_property,

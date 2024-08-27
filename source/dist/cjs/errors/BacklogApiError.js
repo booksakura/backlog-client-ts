@@ -3,11 +3,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.BacklogApiError = void 0;
 const BacklogApiBaseError_1 = require("./BacklogApiBaseError");
 class BacklogApiError extends BacklogApiBaseError_1.BacklogApiBaseError {
+    error_details;
     constructor(options) {
-        var _a;
         super({
             response: options.response,
-            message: (_a = options.message) !== null && _a !== void 0 ? _a : "BacklogApiError",
+            message: options.message ?? "BacklogApiError",
         });
         this.error_details = options.error_details;
     }

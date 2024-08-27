@@ -1,4 +1,6 @@
 export class MetaTypeKey {
+    path;
+    _dummy;
     constructor(path) {
         this.path = path;
         this._dummy = null;
