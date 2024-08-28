@@ -1,4 +1,7 @@
 export class BacklogEntityMetadata {
+    key;
+    type_name;
+    type_info_list;
     constructor(key, type_name, type_info_list) {
         this.key = key;
         this.type_name = type_name;
@@ -18,7 +21,7 @@ export class BacklogEntityMetadata {
     }
     validate(value, options) {
         if (this.isArrayType()) {
-            if ((options === null || options === void 0 ? void 0 : options.strict) && !Array.isArray(value)) {
+            if (options?.strict && !Array.isArray(value)) {
                 return false;
             }
             if (Array.isArray(value)) {

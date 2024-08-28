@@ -7,10 +7,8 @@ const MetadataPropertyInfo_1 = require("../utils/metadata/MetadataPropertyInfo")
 const MetadataPropertyInfoTypeType_1 = require("../utils/metadata/MetadataPropertyInfoTypeType");
 const MetadataTypeInfo_1 = require("../utils/metadata/MetadataTypeInfo");
 const entity_property_metadata = new (class {
-    constructor() {
-        this.init = false;
-        this.entity_property = new Map();
-    }
+    init = false;
+    entity_property = new Map();
     addEntityProperty(entity_property) {
         this.entity_property = new Map([
             ...this.entity_property,

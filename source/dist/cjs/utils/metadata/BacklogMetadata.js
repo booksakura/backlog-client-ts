@@ -17,7 +17,7 @@ class BacklogMetadata {
         return new BacklogEntityMetadata_1.BacklogEntityMetadata(key, prop.type_name, type_info_list);
     }
     createEmptyEntityMetadata(key) {
-        return new BacklogEntityMetadata_1.BacklogEntityMetadata(key !== null && key !== void 0 ? key : new MetaTypeKey_1.MetaTypeKey(""), "", []);
+        return new BacklogEntityMetadata_1.BacklogEntityMetadata(key ?? new MetaTypeKey_1.MetaTypeKey(""), "", []);
     }
     getApiSpec(endpoint, method) {
         const meta = (0, ApiSpec_1.getApiSpecMetadata)();

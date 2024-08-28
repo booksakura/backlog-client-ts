@@ -1,5 +1,6 @@
 import { joinUrlPath } from "../utils/BacklogUtil";
 export class BacklogAuthRequestResolver {
+    options;
     constructor(options) {
         this.options = options;
     }

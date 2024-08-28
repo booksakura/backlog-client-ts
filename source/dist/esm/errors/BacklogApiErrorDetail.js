@@ -1,4 +1,7 @@
 export class BacklogApiErrorDetail {
+    message;
+    code;
+    moreInfo;
     constructor(options) {
         this.message = options.message;
         this.code = options.code;

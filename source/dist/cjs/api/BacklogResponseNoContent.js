@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BacklogResponseNoContent = void 0;
 class BacklogResponseNoContent {
+    options;
     constructor(options) {
         this.options = options;
     }

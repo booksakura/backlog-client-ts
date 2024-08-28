@@ -1,5 +1,7 @@
 import { BacklogError } from "./BacklogError";
 export class BacklogApiAbortError extends BacklogError {
+    url;
+    options;
     constructor(options) {
         super("BacklogApiAbortError");
         this.url = options.url;

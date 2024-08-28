@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.BacklogAuthRequestResolver = void 0;
 const BacklogUtil_1 = require("../utils/BacklogUtil");
 class BacklogAuthRequestResolver {
+    options;
     constructor(options) {
         this.options = options;
     }

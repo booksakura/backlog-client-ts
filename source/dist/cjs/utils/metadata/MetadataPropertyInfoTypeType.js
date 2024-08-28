@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MetadataPropertyInfoTypeType = void 0;
 class MetadataPropertyInfoTypeType {
+    type;
     constructor(type) {
         this.type = type;
     }

@@ -1,5 +1,8 @@
 import { parseHttpContentType, parseHttpWWWAuthenticate, } from "../utils/BacklogUtil";
 export class BacklogHttpResponse {
+    options;
+    ok;
+    headers;
     constructor(options) {
         this.options = options;
         this.ok = options.response.ok;

@@ -15,7 +15,6 @@ export function joinUrlPath(...pathnames) {
     return `/${path}`;
 }
 export function parseHttpWWWAuthenticate(http_www_authenticate_header) {
-    var _a, _b;
     const pattern = /^\s*([^\s+]+)(\s+.+)?$/;
     const match = (http_www_authenticate_header || "").match(pattern);
     if (!match) {
@@ -25,7 +24,7 @@ export function parseHttpWWWAuthenticate(http_www_authenticate_header) {
         };
     }
     const scheme = match[1];
-    const params_string = ((_a = match[2]) === null || _a === void 0 ? void 0 : _a.trim()) || "";
+    const params_string = match[2]?.trim() || "";
     const params_pattern = /([^\s+=,]+)(?:\=("[^"]*"|[^\s+=,]*))?/g;
     const params = new Map();
     let lastIndex = -1;
@@ -35,7 +34,7 @@ export function parseHttpWWWAuthenticate(http_www_authenticate_header) {
             break;
         }
         lastIndex = params_pattern.lastIndex;
-        params.set(param_match[1], (_b = param_match[2]) !== null && _b !== void 0 ? _b : "");
+        params.set(param_match[1], param_match[2] ?? "");
     }
     return {
         scheme: scheme,
@@ -69,7 +68,7 @@ export function parseHttpContentType(http_content_type_header) {
 }
 export function createURLSearchParams(condition, exclude) {
     const param = new URLSearchParams();
-    const exclude_prop = exclude !== null && exclude !== void 0 ? exclude : [];
+    const exclude_prop = exclude ?? [];
     Object.keys(condition).forEach((key, _) => {
         if (!exclude_prop.includes(key)) {
             const value = condition[key];

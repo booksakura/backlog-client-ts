@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MetadataApiSpecInfo = void 0;
 class MetadataApiSpecInfo {
+    options;
     constructor(options) {
         this.options = options;
     }

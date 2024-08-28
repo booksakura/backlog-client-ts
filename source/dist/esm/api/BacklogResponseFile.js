@@ -1,4 +1,5 @@
 export class BacklogResponseFile {
+    options;
     constructor(options) {
         this.options = options;
     }

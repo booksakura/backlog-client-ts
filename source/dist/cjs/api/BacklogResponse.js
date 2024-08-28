@@ -4,6 +4,7 @@ exports.BacklogResponse = void 0;
 const BacklogError_1 = require("../errors/BacklogError");
 const BacklogUtil_1 = require("../utils/BacklogUtil");
 class BacklogResponse {
+    options;
     constructor(options) {
         this.options = options;
         (0, BacklogUtil_1.assert)(options);

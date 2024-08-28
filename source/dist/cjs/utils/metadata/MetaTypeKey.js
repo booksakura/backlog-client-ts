@@ -2,6 +2,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MetaTypeKey = void 0;
 class MetaTypeKey {
+    path;
+    _dummy;
     constructor(path) {
         this.path = path;
         this._dummy = null;
