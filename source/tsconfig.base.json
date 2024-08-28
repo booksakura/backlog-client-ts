@@ -30,6 +30,7 @@
   ],
   "exclude": [
     "dist",
+    "out",
     "node_modules",
     "src/**/*.test.ts",
     "tests",
