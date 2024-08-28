@@ -1,4 +1,4 @@
 {
-  // IED
+  // Not used: for IDE
   "extends": "./tsconfig.base.json"
 }
