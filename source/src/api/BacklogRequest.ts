@@ -1,3 +1,4 @@
+import { BacklogError } from "src/errors/BacklogError";
 import type { BacklogConfig } from "../contracts/BacklogConfig";
 import type { BacklogApiContext } from "../contracts/api/BacklogApiContext";
 import type { BacklogHttpResponse } from "../contracts/api/BacklogHttpResponse";
@@ -387,7 +388,9 @@ export class BacklogRequest implements BacklogRequestContract {
 		options: BacklogRequestOption,
 	): never {
 		if (!(error instanceof Error)) {
-			throw error;
+			throw new BacklogError("Unknown Error", {
+				cause: error,
+			});
 		}
 
 		if (options.signal) {
@@ -396,7 +399,21 @@ export class BacklogRequest implements BacklogRequestContract {
 			}
 		}
 
-		throw error;
+		let message = error.message;
+		// undici throws a TypeError for network errors
+		// and puts the error message in `error.cause`
+		// https://github.com/nodejs/undici/blob/e5c9d703e63cd5ad691b8ce26e3f9a81c598f2e3/lib/fetch/index.js#L227
+		if (error.name === "TypeError" && "cause" in error) {
+			if (error.cause instanceof Error) {
+				message = error.cause.message;
+			} else if (typeof error.cause === "string") {
+				message = error.cause;
+			}
+		}
+
+		throw new BacklogError(message, {
+			cause: error,
+		});
 	}
 
 	private throwAuthenticationError(
